@@ -1,0 +1,22 @@
+// Контент-планер: офлайн-кеш. Версія змінюється при кожній збірці.
+const CACHE = 'planer-0098a5bfb8';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
+  'fonts/manrope-cyrillic-400-normal.woff2', 'fonts/manrope-cyrillic-500-normal.woff2', 'fonts/manrope-cyrillic-700-normal.woff2',
+  'fonts/manrope-latin-400-normal.woff2', 'fonts/manrope-latin-500-normal.woff2', 'fonts/manrope-latin-700-normal.woff2',
+  'fonts/unbounded-cyrillic-500-normal.woff2', 'fonts/unbounded-cyrillic-600-normal.woff2',
+  'fonts/unbounded-latin-500-normal.woff2', 'fonts/unbounded-latin-600-normal.woff2'];
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
+self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('planer-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  if (req.mode === 'navigate') {
+    // сторінка: миттєво з кешу; нова версія приходить через оновлення воркера (плашка «Оновити»)
+    e.respondWith(caches.match('index.html').then(hit => hit || fetch(req)));
+    return;
+  }
+  e.respondWith(caches.match(req).then(hit => hit || fetch(req)));
+});
