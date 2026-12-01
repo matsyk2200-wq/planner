@@ -216,6 +216,7 @@ footer .sp{flex:1 1 240px}
 .st-work{background:color-mix(in srgb,#f2b705 20%,transparent);color:light-dark(#8a6400,#ffd45c)}
 .st-ready{background:color-mix(in srgb,#1c7ed6 20%,transparent);color:light-dark(#1864ab,#74c0fc)}
 .ap{background:transparent;border-color:color-mix(in srgb,#e03131 40%,transparent);color:light-dark(#c92a2a,#ff8787)}
+.ap.none{border:1px dashed var(--line);color:var(--mute);opacity:.75;font-weight:600}.ap.none:hover{opacity:1}
 .ap.yes{background:color-mix(in srgb,#2bb673 18%,transparent);border-color:transparent;color:light-dark(#1d7a4c,#6fe0a6)}
 .card h4.op{cursor:pointer}
 .ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:20px}
@@ -447,6 +448,8 @@ const AP=['Сторіс','Рілс','Карусель','Пост','Публік�
 const SO=['plan','work','shot','edited','ready'],si=x=>Math.max(0,SO.indexOf(x||'plan'));
 const stages=e=>e.done?[]:[['shot',e.dShot,'Зняти','зйомка',2],['edited',e.dEdit,'Змонтувати','монтаж',3]].filter(a=>a[1]&&si(e.status)<a[4]).map(([k,d,v,n])=>({k,d,v,n}));
 const dsh=k=>{const d=parse(k);return pad(d.getDate())+'.'+pad(d.getMonth()+1)};
+const apS=e=>e.approved?'ok':e.needAp?'need':'none';
+const apChip=(e,showNone)=>{const k=apS(e);if(k==='none'&&!showNone)return'';return `<button class="ap ${k==='ok'?'yes':k==='none'?'none':''}" data-ap="${esc(e.id)}" title="Натисни, щоб змінити">${k==='ok'?'Узгоджено':k==='need'?'Не узгоджено':'+ узгодження'}</button>`};
 const ST={plan:'Заплановано',work:'В розробці',shot:'Знято',edited:'Змонтовано',ready:'Готово'},STN={plan:'work',work:'shot',shot:'edited',edited:'ready',ready:'plan'};
 const safeUrl=u=>{u=String(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;return /^https:\/\/[^\s<>"']+$/i.test(u)?u:''};
 const LINKI='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
@@ -492,7 +495,7 @@ function band(){
   const ent=[];S.events.forEach(e=>{if(und(e))ent.push({e,d:e.date});stages(e).forEach(st=>ent.push({e,d:st.d,st}))});
   ent.sort((a,b)=>(a.d+(a.st?'0':(a.e.time||'99'))).localeCompare(b.d+(b.st?'0':(b.e.time||'99'))));
   const over=ent.filter(x=>x.d<t),tod=ent.filter(x=>x.d===t),tom=ent.filter(x=>x.d===tm);
-  const appr=S.events.filter(e=>und(e)&&e.date>=t&&!e.approved&&AP.includes(e.type)&&P(e.projectId)?.approval).sort(byTime);
+  const appr=S.events.filter(e=>und(e)&&e.date>=t&&e.needAp&&!e.approved&&AP.includes(e.type)&&P(e.projectId)?.approval).sort(byTime);
   const hot=over.length+tod.length+tom.length;
   updBadge(hot);
   const dshort=k=>{const d=parse(k);return pad(d.getDate())+'.'+pad(d.getMonth()+1)};
@@ -531,7 +534,7 @@ function evRow(e){
   const p=P(e.projectId),c=C(e.clientId);
   const sk=e.status&&CT.includes(e.type)?e.status:'';const op=openAg.has(e.id);
   return `<div class="ev ${e.done?'done':''} ${op?'open':''}" style="--pc:${esc(p?.color||'transparent')}"><button type="button" class="esum" data-atog="${esc(e.id)}" aria-expanded="${op}"><span class="et ${e.time?'':'nt'}">${e.time?esc(e.time):'весь<br>день'}</span><span class="stt"><strong>${esc(e.title)}</strong><small>${e.type?`<i style="background:${TC[e.type]||'#999'}"></i>${esc(e.type)}`:''}${p?' · '+esc(p.name):''}</small></span>${e.done?'<span class="edn">✓</span>':sk?`<span class="st st-${esc(sk)}">${esc(ST[sk])}</span>`:''}<svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="t ${e.time?'':'nt'}">${esc(e.time||'весь день')}</div>
-  <div class="eb"><h4>${esc(e.title)}</h4><div class="meta">${stages(e).map(st=>`<span class="stg ${st.d<key(new Date())?'late':''}">${esc(st.n)} до ${esc(dsh(st.d))}</span>`).join('')}${e.type?`<span class="ty"><i style="background:${TC[e.type]||'#999'}"></i>${esc(e.type)}</span>`:''}${e.status&&CT.includes(e.type)?`<button class="st st-${esc(e.status)}" data-st="${esc(e.id)}">${esc(ST[e.status]||'')}</button>`:''}${p?.approval&&AP.includes(e.type)?`<button class="ap ${e.approved?'yes':''}" data-ap="${esc(e.id)}">${e.approved?'Узгоджено':'Не узгоджено'}</button>`:''}${c?`<span>${esc(c.name)}</span>`:''}${p?`<span class="pj"><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.name)}</span>`:''}${num(e.price)?`<button class="pay ${e.paid?'ok':''}" data-pay="${esc(e.id)}" title="Позначити оплату">${esc(money(num(e.price)))} · ${e.paid?'оплачено':'чекаю оплату'}</button>`:''}</div>${e.notes?`<div class="note">${esc(e.notes)}</div>`:''}</div>
+  <div class="eb"><h4>${esc(e.title)}</h4><div class="meta">${stages(e).map(st=>`<span class="stg ${st.d<key(new Date())?'late':''}">${esc(st.n)} до ${esc(dsh(st.d))}</span>`).join('')}${e.type?`<span class="ty"><i style="background:${TC[e.type]||'#999'}"></i>${esc(e.type)}</span>`:''}${e.status&&CT.includes(e.type)?`<button class="st st-${esc(e.status)}" data-st="${esc(e.id)}">${esc(ST[e.status]||'')}</button>`:''}${p?.approval&&AP.includes(e.type)?apChip(e,false):''}${c?`<span>${esc(c.name)}</span>`:''}${p?`<span class="pj"><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.name)}</span>`:''}${num(e.price)?`<button class="pay ${e.paid?'ok':''}" data-pay="${esc(e.id)}" title="Позначити оплату">${esc(money(num(e.price)))} · ${e.paid?'оплачено':'чекаю оплату'}</button>`:''}</div>${e.notes?`<div class="note">${esc(e.notes)}</div>`:''}</div>
   <div class="acts"><button class="chk" data-done="${esc(e.id)}" aria-label="Виконано">${e.done?'✓':''}</button>${e.type==='Зйомка'?`<button class="btn sm" data-sc="${esc(e.id)}">Сценарії${e.scripts?.length?' · '+e.scripts.length:''}</button>`:''}${safeUrl(e.link)?`<a class="btn sm ghost ico" href="${esc(safeUrl(e.link))}" target="_blank" rel="noopener" aria-label="Відкрити посилання" title="Відкрити посилання">${LINKI}</a>`:''}<button class="btn sm" data-ics="${esc(e.id)}">В календар</button><button class="btn sm ghost" data-edit="${esc(e.id)}">Змінити</button><button class="btn sm ghost ico" data-del="${esc(e.id)}" aria-label="Видалити подію" title="Видалити"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div></div>`;
 }
 function dayGroups(list){
@@ -613,7 +616,7 @@ function prow(e,p,same){
    <select class="ifm" data-f="type" aria-label="Формат">${TYPES.map(t=>`<option ${t===e.type?'selected':''}>${t}</option>`).join('')}</select>
    <div class="idsc"><textarea class="itx ititle" data-f="title" rows="1" maxlength="200" placeholder="Назва" aria-label="Назва">${esc(e.title)}</textarea><textarea class="itx inote" data-f="notes" rows="1" maxlength="6000" placeholder="Опис / сценарій ідеї" aria-label="Опис або сценарій">${esc(e.notes)}</textarea></div>
    <div class="ilk"><div class="ilv">${linkChips(e.refs)}${u?`<a class="ilc ilok" href="${esc(u)}" target="_blank" rel="noopener">${LINKI}Готовий контент</a>`:''}${!urls(e.refs).length&&!u?'<span class="ilp">Додати посилання</span>':''}<button type="button" class="ile" aria-label="Редагувати посилання">✎</button></div><textarea class="ilx" data-f="refs" rows="2" maxlength="2000" placeholder="Посилання на ідею (кілька — з нового рядка)" hidden>${esc(e.refs)}</textarea></div>
-   <div class="ists"><select class="ist st-${k}" data-f="status" aria-label="Статус">${Object.entries(ST).map(([a,b])=>`<option value="${a}" ${a===k?'selected':''}>${b}</option>`).join('')}</select>${p.approval&&AP.includes(e.type)?`<button class="ap ${e.approved?'yes':''}" data-ap="${esc(e.id)}">${e.approved?'Узгоджено':'Не узгоджено'}</button>`:''}${e.type==='Зйомка'?`<button type="button" class="btn sm" data-sc="${esc(e.id)}">Сценарії${e.scripts?.length?' · '+e.scripts.length:''}</button>`:''}</div>
+   <div class="ists"><select class="ist st-${k}" data-f="status" aria-label="Статус">${Object.entries(ST).map(([a,b])=>`<option value="${a}" ${a===k?'selected':''}>${b}</option>`).join('')}</select>${p.approval&&AP.includes(e.type)?apChip(e,true):''}${e.type==='Зйомка'?`<button type="button" class="btn sm" data-sc="${esc(e.id)}">Сценарії${e.scripts?.length?' · '+e.scripts.length:''}</button>`:''}</div>
    <textarea class="ipr" data-f="props" rows="1" maxlength="300" placeholder="Реквізит" aria-label="Реквізит">${esc(e.props)}</textarea>
    <div class="ia"><button type="button" class="btn sm ghost ico" data-edit="${esc(e.id)}" aria-label="Усі поля" title="Усі поля">⋯</button><button type="button" class="btn sm ghost ico" data-del="${esc(e.id)}" aria-label="Видалити" title="Видалити"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div></div>`;
 }
@@ -715,7 +718,7 @@ function evForm(e={}){
   <div class="two"><div class="f"><label for="fp">Проєкт</label><select id="fp">${opts(S.projects,e.projectId??fProj,'Без проєкту')}</select></div>
   <div class="f"><label for="fty">Тип</label><select id="fty">${TYPES.map(t=>`<option ${t===(e.type||'Зйомка')?'selected':''}>${t}</option>`).join('')}</select></div></div>
   <div class="two"><div class="f"><label for="fst">Статус</label><select id="fst">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${k===(e.status||'plan')?'selected':''}>${v}</option>`).join('')}</select></div>
-  <label class="tg" id="fapw" ${P(e.projectId??fProj)?.approval?'':'hidden'}><input type="checkbox" id="fap" ${e.approved?'checked':''}><span>Узгоджено з клієнтом</span></label></div>
+  <div class="f" id="fapw" ${P(e.projectId??fProj)?.approval?'':'hidden'}><label for="fap">Узгодження</label><select id="fap"><option value="none" ${apS(e)==='none'?'selected':''}>Не потрібне</option><option value="need" ${apS(e)==='need'?'selected':''}>Чекає узгодження</option><option value="ok" ${apS(e)==='ok'?'selected':''}>Узгоджено</option></select></div></div>
   <div class="two"><div class="f"><label for="fds">Зняти до</label><input id="fds" type="date" value="${esc(e.dShot)}"></div><div class="f"><label for="fde">Змонтувати до</label><input id="fde" type="date" value="${esc(e.dEdit)}"></div></div>
   <div class="f"><label for="frf">Посилання на ідею</label><textarea id="frf" rows="2" maxlength="2000" placeholder="Instagram, TikTok… (кілька — з нового рядка)">${esc(e.refs)}</textarea></div>
   <div class="f"><label for="fpp">Реквізит</label><input id="fpp" maxlength="300" value="${esc(e.props)}"></div>
@@ -736,7 +739,7 @@ function evForm(e={}){
   $('#fm').onsubmit=ev=>{ev.preventDefault();
     let cid=$('#fc').value;
     if(cid==='__new'){const n=$('#fcn').value.trim();if(n){cid=uid();S.clients.push({id:cid,name:n,contact:'',projectId:$('#fp').value,notes:''})}else cid=''}
-    const o={...e,id:e.id||uid(),title:$('#ft').value.trim(),date:$('#fd').value,time:$('#fh').value,projectId:$('#fp').value,type:$('#fty').value,clientId:cid,price:$('#fpr').value.trim(),paid:$('#fpd').checked,notes:$('#fn').value.trim(),done:!!e.done,status:$('#fst').value,approved:$('#fap').checked,link:$('#flk').value.trim(),refs:$('#frf').value.trim(),props:$('#fpp').value.trim(),dShot:$('#fds').value,dEdit:$('#fde').value};
+    const o={...e,id:e.id||uid(),title:$('#ft').value.trim(),date:$('#fd').value,time:$('#fh').value,projectId:$('#fp').value,type:$('#fty').value,clientId:cid,price:$('#fpr').value.trim(),paid:$('#fpd').checked,notes:$('#fn').value.trim(),done:!!e.done,status:$('#fst').value,approved:$('#fap').value==='ok',needAp:$('#fap').value!=='none',link:$('#flk').value.trim(),refs:$('#frf').value.trim(),props:$('#fpp').value.trim(),dShot:$('#fds').value,dEdit:$('#fde').value};
     if(isNew)delete o.series;
     if(!o.title)return;
     let extra=0;
@@ -837,7 +840,7 @@ $('#view').addEventListener('click',e=>{
   else if(d.pv){fProj=d.pv;view='agenda';animNext=true;render()}
   else if(d.open){curProj=d.open;view='project';pType='';planM=new Date();animNext=true;render();$('#top').scrollIntoView({block:'start'})}
   else if(d.st){const x=S.events.find(v=>v.id===d.st);x.status=STN[x.status||'plan'];save()}
-  else if(d.ap){const x=S.events.find(v=>v.id===d.ap);x.approved=!x.approved;save()}
+  else if(d.ap){const x=S.events.find(v=>v.id===d.ap);const k=apS(x);if(k==='none'){x.needAp=true;x.approved=false}else if(k==='need'){x.approved=true}else{x.approved=false;x.needAp=false}save()}
   else if(d.sc)scriptsDlg(d.sc);
   else if('ptype' in d){pType=d.ptype;animNext=true;render()}
   else if(d.pm){planM=new Date(planM.getFullYear(),planM.getMonth()+Number(d.pm),1);animNext=true;render()}
@@ -872,7 +875,7 @@ async function unpack(s){let b=ub64(s.slice(1));
 async function shareLink(notes,rep){
   const p=P(curProj),mk=planM.getFullYear()+'-'+pad(planM.getMonth()+1);
   const it=S.events.filter(e=>e.projectId===p.id&&e.date.slice(0,7)===mk).sort(byTime)
-    .map(e=>[e.date,e.time||'',e.type||'Інше',e.title,notes?e.notes||'':'',e.status||'plan',p.approval&&AP.includes(e.type)?(e.approved?1:0):-1,safeUrl(e.link),e.done?1:0]);
+    .map(e=>[e.date,e.time||'',e.type||'Інше',e.title,notes?e.notes||'':'',e.status||'plan',p.approval&&AP.includes(e.type)&&apS(e)!=='none'?(e.approved?1:0):-1,safeUrl(e.link),e.done?1:0]);
   return SHARE_BASE+'#share='+await pack({v:1,r:rep?1:0,n:p.name,c:p.color,m:mk,t:key(new Date()),i:it})}
 function shareDlg(){
   const mn=cap(planM.toLocaleDateString('uk-UA',{month:'long',year:'numeric'}));
