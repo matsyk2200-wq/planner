@@ -208,6 +208,42 @@ footer .sp{flex:1 1 240px}
 .btn.ico{width:36px;padding:0;display:inline-grid;place-items:center;color:var(--mute)}.btn.ico:hover{color:#d62e4f}
 .dq{margin:0 0 10px;color:var(--mute)}
 #done1{background:#d62e4f}
+.ty{display:inline-flex;align-items:center;gap:5px}.ty i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.st,.ap{border:1px solid transparent;border-radius:8px;padding:2px 9px;font-size:13px;font-weight:700;min-height:28px;white-space:nowrap;transition:background .2s,color .2s}
+.st-plan{background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--mute)}
+.st-work{background:color-mix(in srgb,#f2b705 20%,transparent);color:light-dark(#8a6400,#ffd45c)}
+.st-ready{background:color-mix(in srgb,#2bb673 18%,transparent);color:light-dark(#1d7a4c,#6fe0a6)}
+.ap{background:transparent;border-color:color-mix(in srgb,#e03131 40%,transparent);color:light-dark(#c92a2a,#ff8787)}
+.ap.yes{background:color-mix(in srgb,#2bb673 18%,transparent);border-color:transparent;color:light-dark(#1d7a4c,#6fe0a6)}
+.card h4.op{cursor:pointer}
+.ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:20px}
+.ph h2{flex:1 1 200px;font-size:clamp(20px,3.4vw,28px);display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}.ph h2 .dot{width:14px;height:14px}
+.calhead .sub{font-size:13px;color:var(--mute);white-space:nowrap}
+.ptable{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.phd,.pr{display:grid;grid-template-columns:76px 96px minmax(0,1fr) 150px 120px;gap:12px;align-items:center}
+.ptable.wa .phd,.ptable.wa .pr{grid-template-columns:76px 96px minmax(0,1fr) 250px 120px}
+.phd{font-size:12px;font-weight:700;color:var(--mute);padding:0 14px 2px}
+.pr{position:relative;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--tc) 9%,var(--card));border:1px solid color-mix(in srgb,var(--tc) 22%,var(--line));transition:transform .25s,box-shadow .25s}
+.pr::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--tc)}
+.pr:hover{transform:translateY(-2px);box-shadow:var(--shH)}
+.pr.same{margin-top:-2px}.pr.same .pd b{opacity:.35}
+.pr.done{opacity:.6}
+.pd b{display:block;font-family:Unbounded,sans-serif;font-weight:500;font-size:17px}.pd small{color:var(--mute);font-size:12px;white-space:nowrap}
+.tchip{display:inline-block;background:var(--tc);color:#fff;font-size:12px;font-weight:700;border-radius:7px;padding:3px 9px;white-space:nowrap}
+.pdesc{all:unset;cursor:pointer;display:block;min-width:0;padding:4px 0;border-radius:8px}
+.pdesc:focus-visible{outline:3px solid var(--lime)}
+.pdesc strong{display:block;font-size:16px;overflow-wrap:anywhere}.pdesc span{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc{display:flex;gap:6px;flex-wrap:wrap}.pl{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+@media(max-width:760px){.phd{display:none}
+ .pr,.ptable.wa .pr{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"d t" "x x" "c l";row-gap:8px}
+ .pd{grid-area:d;display:flex;gap:8px;align-items:baseline}.pt{grid-area:t;justify-self:end}.pdesc{grid-area:x}.pc{grid-area:c}.pl{grid-area:l}
+ .pr.same .pd b{opacity:1}}
+.scr{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px;background:var(--card)}
+.scr.ok{border-color:color-mix(in srgb,#2bb673 50%,transparent)}
+.scrh{display:flex;gap:8px;align-items:center}.scrh b{font-family:Unbounded,sans-serif;font-weight:500;color:var(--berry)}
+.scr input:not([type=checkbox]),.scr textarea{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);font-size:16px;min-height:42px;width:100%}
+.scr .sct{font-weight:700;flex:1}.scr textarea{min-height:90px;resize:vertical}
+.scd{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600;white-space:nowrap}.scd input{width:20px;height:20px;accent-color:#2bb673}
 .notice{display:flex;align-items:center;gap:8px;width:100%;margin-top:14px;padding:12px 16px;border-radius:14px;border:1px solid color-mix(in srgb,#ff9f1c 35%,transparent);background:color-mix(in srgb,#ff9f1c 8%,transparent);font-size:14px;font-weight:600;text-align:left}
 .notice u{margin-left:auto;text-underline-offset:3px}
 .debt{color:light-dark(#b04a00,#ffb26b);font-weight:700}
@@ -279,13 +315,19 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 const fmtDay=k=>cap(parse(k).toLocaleDateString('uk-UA',{weekday:'long',day:'numeric',month:'long'}));
 const fmtShort=k=>cap(parse(k).toLocaleDateString('uk-UA',{weekday:'short',day:'numeric',month:'long'}));
-const TYPES=['Зйомка','Монтаж','Публікація','Зустріч','Дедлайн','Інше'];
+const TYPES=['Сторіс','Рілс','Пост','Зйомка','Монтаж','Публікація','Зустріч','Дедлайн','Інше'];
+const TC={'Сторіс':'#7048e8','Рілс':'#1c7ed6','Пост':'#12b886','Зйомка':'#e8590c','Монтаж':'#f2b705','Публікація':'#d6336c','Зустріч':'#495057','Дедлайн':'#e03131','Інше':'#868e96'};
+const CT=['Сторіс','Рілс','Пост','Зйомка','Монтаж','Публікація'];
+const AP=['Сторіс','Рілс','Пост','Публікація','Монтаж'];
+const ST={plan:'Заплановано',work:'В розробці',ready:'Готово'},STN={plan:'work',work:'ready',ready:'plan'};
+const safeUrl=u=>{u=String(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;return /^https:\/\/[^\s<>"']+$/i.test(u)?u:''};
+const LINKI='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
 const COLORS=['#b0164f','#e8590c','#f2b705','#2bb673','#1c7ed6','#7048e8','#d6336c','#495057'];
 const LS='content-planner-v1';
 
 let S={projects:[],clients:[],events:[]};
 let view='agenda',fProj='',q='',showPast=false,calM=new Date(),selDay=key(new Date());
-let lastBand='',animNext=true,sumM=new Date();
+let lastBand='',animNext=true,sumM=new Date(),curProj='',planM=new Date(),pType='',scT=null;
 let mode='local',ref=null,lastJson='',writing=false,pending=false,wTimer=null;
 
 function norm(o){return{projects:Array.isArray(o?.projects)?o.projects:[],clients:Array.isArray(o?.clients)?o.clients:[],events:Array.isArray(o?.events)?o.events:[]}}
@@ -338,8 +380,8 @@ function match(e){
 function evRow(e){
   const p=P(e.projectId),c=C(e.clientId);
   return `<div class="ev ${e.done?'done':''}" style="--pc:${esc(p?.color||'transparent')}"><div class="t ${e.time?'':'nt'}">${esc(e.time||'весь день')}</div>
-  <div><h4>${esc(e.title)}</h4><div class="meta">${e.type?`<span>${esc(e.type)}</span>`:''}${c?`<span>${esc(c.name)}</span>`:''}${p?`<span class="pj"><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.name)}</span>`:''}${num(e.price)?`<button class="pay ${e.paid?'ok':''}" data-pay="${esc(e.id)}" title="Позначити оплату">${esc(money(num(e.price)))} · ${e.paid?'оплачено':'чекаю оплату'}</button>`:''}</div>${e.notes?`<div class="note">${esc(e.notes)}</div>`:''}</div>
-  <div class="acts"><button class="chk" data-done="${esc(e.id)}" aria-label="Виконано">${e.done?'✓':''}</button><button class="btn sm" data-ics="${esc(e.id)}">В календар</button><button class="btn sm ghost" data-edit="${esc(e.id)}">Змінити</button><button class="btn sm ghost ico" data-del="${esc(e.id)}" aria-label="Видалити подію" title="Видалити"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div></div>`;
+  <div><h4>${esc(e.title)}</h4><div class="meta">${e.type?`<span class="ty"><i style="background:${TC[e.type]||'#999'}"></i>${esc(e.type)}</span>`:''}${e.status&&CT.includes(e.type)?`<button class="st st-${esc(e.status)}" data-st="${esc(e.id)}">${esc(ST[e.status]||'')}</button>`:''}${p?.approval&&AP.includes(e.type)?`<button class="ap ${e.approved?'yes':''}" data-ap="${esc(e.id)}">${e.approved?'Узгоджено':'Не узгоджено'}</button>`:''}${c?`<span>${esc(c.name)}</span>`:''}${p?`<span class="pj"><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.name)}</span>`:''}${num(e.price)?`<button class="pay ${e.paid?'ok':''}" data-pay="${esc(e.id)}" title="Позначити оплату">${esc(money(num(e.price)))} · ${e.paid?'оплачено':'чекаю оплату'}</button>`:''}</div>${e.notes?`<div class="note">${esc(e.notes)}</div>`:''}</div>
+  <div class="acts"><button class="chk" data-done="${esc(e.id)}" aria-label="Виконано">${e.done?'✓':''}</button>${e.type==='Зйомка'?`<button class="btn sm" data-sc="${esc(e.id)}">Сценарії${e.scripts?.length?' · '+e.scripts.length:''}</button>`:''}${safeUrl(e.link)?`<a class="btn sm ghost ico" href="${esc(safeUrl(e.link))}" target="_blank" rel="noopener" aria-label="Відкрити посилання" title="Відкрити посилання">${LINKI}</a>`:''}<button class="btn sm" data-ics="${esc(e.id)}">В календар</button><button class="btn sm ghost" data-edit="${esc(e.id)}">Змінити</button><button class="btn sm ghost ico" data-del="${esc(e.id)}" aria-label="Видалити подію" title="Видалити"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div></div>`;
 }
 function dayGroups(list){
   const t=key(new Date()),tm=key(addD(new Date(),1));const g={};
@@ -386,19 +428,60 @@ function projects(){
   const sum=`<div class="sum"><div class="sumh"><button class="btn sm ghost" data-sm="-1" aria-label="Попередній місяць">‹</button><b>${esc(cap(sumM.toLocaleDateString('uk-UA',{month:'long',year:'numeric'})))}</b><button class="btn sm ghost" data-sm="1" aria-label="Наступний місяць">›</button></div>
    ${plan?`<div class="sumn"><div><span>Заплановано</span><strong>${esc(money(plan))}</strong></div><div><span>Оплачено</span><strong>${esc(money(paid))}</strong></div><div><span>Очікується</span><strong>${esc(money(plan-paid))}</strong></div></div><div class="meter"><i style="width:${Math.round(paid/plan*100)}%"></i></div>`:'<div class="sub">У цьому місяці ще немає подій з оплатою.</div>'}</div>`;
   return `<div class="bar"><button class="btn main sm" data-act="proj">+ Проєкт</button></div>`+(S.projects.length||plan?sum:'')+(S.projects.length?`<div class="cards">${S.projects.map(p=>{const up=S.events.filter(e=>e.projectId===p.id&&e.date>=t&&!e.done).length;const cl=S.clients.filter(c=>c.projectId===p.id).length;
-    return `<div class="card" style="--pc:${esc(p.color)}"><h4><span class="dot" style="background:${esc(p.color)};width:14px;height:14px"></span>${esc(p.name)}</h4>${p.notes?`<div class="sub">${esc(p.notes)}</div>`:''}<div class="sub">${up} ${plural(up,'запланована подія','заплановані події','запланованих подій')} · ${cl} ${plural(cl,'клієнт','клієнти','клієнтів')}</div>${pm(p.id)?`<div class="sub">За місяць: ${esc(money(pm(p.id)))}</div>`:''}
-    <div class="row"><button class="btn sm" data-pv="${esc(p.id)}">Показати розклад</button><button class="btn sm ghost" data-ep="${esc(p.id)}">Змінити</button></div></div>`}).join('')}</div>`
+    return `<div class="card" style="--pc:${esc(p.color)}"><h4 class="op" data-open="${esc(p.id)}"><span class="dot" style="background:${esc(p.color)};width:14px;height:14px"></span>${esc(p.name)}</h4>${p.notes?`<div class="sub">${esc(p.notes)}</div>`:''}<div class="sub">${up} ${plural(up,'запланована подія','заплановані події','запланованих подій')} · ${cl} ${plural(cl,'клієнт','клієнти','клієнтів')}</div>${pm(p.id)?`<div class="sub">За місяць: ${esc(money(pm(p.id)))}</div>`:''}
+    <div class="row"><button class="btn sm main" data-open="${esc(p.id)}">Відкрити план</button><button class="btn sm ghost" data-ep="${esc(p.id)}">Змінити</button></div></div>`}).join('')}</div>`
     :`<div class="empty"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="8" y="14" width="56" height="50" rx="10"/><path d="M8 28h56M22 8v12M50 8v12"/><path d="M28 44l6 6 12-12"/></svg><h3>Створи свої проєкти</h3><p>Наприклад: блог, SMM для кав'ярні, весільні зйомки. Кожен отримає свій колір.</p></div>`);
+}
+function plan(){
+  const p=P(curProj);if(!p){view='projects';return projects()}
+  const mk=planM.getFullYear()+'-'+pad(planM.getMonth()+1);
+  const all=S.events.filter(e=>e.projectId===p.id&&e.date.slice(0,7)===mk);
+  const types=TYPES.filter(t=>all.some(e=>e.type===t));
+  if(pType&&!types.includes(pType))pType='';
+  const items=all.filter(e=>!pType||e.type===pType).sort(byTime);
+  const ready=all.filter(e=>e.status==='ready').length;
+  let prev='';
+  const rows=items.map(e=>{const d=parse(e.date),same=e.date===prev;prev=e.date;const u=safeUrl(e.link);
+    return `<div class="pr ${same?'same':''} ${e.done?'done':''}" style="--tc:${TC[e.type]||'#999'}">
+    <div class="pd"><b>${pad(d.getDate())}.${pad(d.getMonth()+1)}</b><small>${esc(d.toLocaleDateString('uk-UA',{weekday:'short'}))}${e.time?' · '+esc(e.time):''}</small></div>
+    <div class="pt"><span class="tchip">${esc(e.type||'Інше')}</span></div>
+    <button class="pdesc" data-edit="${esc(e.id)}"><strong>${esc(e.title)}</strong>${e.notes?`<span>${esc(e.notes)}</span>`:''}</button>
+    <div class="pc"><button class="st st-${esc(e.status||'plan')}" data-st="${esc(e.id)}">${esc(ST[e.status||'plan'])}</button>${p.approval&&AP.includes(e.type)?`<button class="ap ${e.approved?'yes':''}" data-ap="${esc(e.id)}">${e.approved?'Узгоджено':'Не узгоджено'}</button>`:''}</div>
+    <div class="pl">${e.type==='Зйомка'?`<button class="btn sm" data-sc="${esc(e.id)}">Сценарії${e.scripts?.length?' · '+e.scripts.length:''}</button>`:''}${u?`<a class="btn sm ghost ico" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Відкрити посилання" title="Відкрити посилання">${LINKI}</a>`:''}</div></div>`}).join('');
+  return `<div class="ph"><button class="btn sm ghost" data-act="back">‹ Проєкти</button><h2><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.name)}</h2><button class="btn sm ghost" data-ep="${esc(p.id)}">Налаштування</button><button class="btn sm main" data-act="addplan">+ Пункт</button></div>
+  <div class="calhead"><button class="btn sm" data-pm="-1" aria-label="Попередній місяць">‹</button><h3>${esc(cap(planM.toLocaleDateString('uk-UA',{month:'long',year:'numeric'})))}</h3><span class="sub">${all.length?ready+' з '+all.length+' готово':''}</span><button class="btn sm" data-pm="1" aria-label="Наступний місяць">›</button></div>
+  ${types.length>1?`<div class="bar" style="padding-top:0"><button class="chip ${pType?'':'on'}" data-ptype="">Усе</button>${types.map(t=>`<button class="chip ${pType===t?'on':''}" data-ptype="${esc(t)}"><span class="dot" style="background:${TC[t]}"></span>${esc(t)} · ${all.filter(e=>e.type===t).length}</button>`).join('')}</div>`:''}
+  ${items.length?`<div class="ptable ${p.approval?'wa':''}"><div class="phd"><span>Дата</span><span>Тип</span><span>Що</span><span>${p.approval?'Статус і узгодження':'Статус'}</span><span></span></div>${rows}</div>`
+   :`<div class="empty"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="8" y="14" width="56" height="50" rx="10"/><path d="M8 28h56M22 8v12M50 8v12"/><path d="M28 44l6 6 12-12"/></svg><h3>Контент-план на цей місяць порожній</h3><p>Додай сторіс, рілс чи зйомку, і вони з'являться тут рядками.</p><p><button class="btn main" data-act="addplan">+ Пункт</button></p></div>`}`;
+}
+function scriptsDlg(id){
+  const e=S.events.find(x=>x.id===id);if(!e)return;
+  if(!Array.isArray(e.scripts))e.scripts=[];
+  const later=()=>{clearTimeout(scT);scT=setTimeout(save,500)};
+  openDlg(`<h3>Сценарії зйомки</h3><p class="dq">${esc(e.title)}, ${esc(fmtShort(e.date))}</p><div id="scl"></div>
+  <button type="button" class="btn sm" id="scadd">+ Відео</button>
+  <div class="dact"><span class="sp"></span><button type="button" class="btn main" id="scok">Готово</button></div>`);
+  const box=$('#scl');
+  const draw=()=>{box.innerHTML=e.scripts.length?e.scripts.map((v,i)=>`<div class="scr ${v.done?'ok':''}" data-i="${i}">
+    <div class="scrh"><b>${i+1}</b><input class="sct" maxlength="120" placeholder="Відео ${i+1}: назва" value="${esc(v.title)}"><label class="scd"><input type="checkbox" ${v.done?'checked':''}>знято</label><button type="button" class="btn sm ghost ico scx" aria-label="Видалити відео">✕</button></div>
+    <input class="scp" maxlength="200" placeholder="Тема" value="${esc(v.topic)}"><textarea class="scs" maxlength="4000" placeholder="Сценарій: кадри, текст, що сказати">${esc(v.text)}</textarea></div>`).join(''):'<p class="note">Ще немає жодного відео. Додай перше і впиши тему та сценарій.</p>'};
+  draw();
+  box.addEventListener('input',ev=>{const w=ev.target.closest('.scr');if(!w)return;const v=e.scripts[+w.dataset.i];
+    if(ev.target.classList.contains('sct'))v.title=ev.target.value;else if(ev.target.classList.contains('scp'))v.topic=ev.target.value;else if(ev.target.classList.contains('scs'))v.text=ev.target.value;
+    else if(ev.target.type==='checkbox'){v.done=ev.target.checked;w.classList.toggle('ok',v.done)}later()});
+  box.addEventListener('click',ev=>{const x=ev.target.closest('.scx');if(!x)return;const i=+x.closest('.scr').dataset.i;e.scripts.splice(i,1);draw();later()});
+  $('#scadd').onclick=()=>{e.scripts.push({id:uid(),title:'',topic:'',text:'',done:false});draw();later();const l=box.querySelectorAll('.sct');l[l.length-1].focus()};
+  $('#scok').onclick=()=>{clearTimeout(scT);e.scripts=e.scripts.filter(v=>v.title||v.topic||v.text);closeDlg();save()};
 }
 function render(){
   band();
-  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===(view==='project'?'projects':view)));
   moveInd();
   const focused=document.activeElement?.id==='q',pos=focused?document.activeElement.selectionStart:0;
-  $('#view').innerHTML=view==='agenda'?agenda():view==='cal'?cal():view==='clients'?clients():projects();
+  $('#view').innerHTML=view==='agenda'?agenda():view==='cal'?cal():view==='clients'?clients():view==='project'?plan():projects();
   if(focused){const i=$('#q');i.focus();i.setSelectionRange(pos,pos)}
   const v=$('#view');v.classList.remove('anim');
-  if(animNext){animNext=false;void v.offsetWidth;v.querySelectorAll('.ev,.card,.cell,.empty,.day h3').forEach((el,i)=>el.style.animationDelay=Math.min(i,24)*28+'ms');v.classList.add('anim')}
+  if(animNext){animNext=false;void v.offsetWidth;v.querySelectorAll('.ev,.card,.cell,.empty,.day h3,.pr').forEach((el,i)=>el.style.animationDelay=Math.min(i,24)*28+'ms');v.classList.add('anim')}
 }
 function moveInd(){const b=document.querySelector('#tabs button.on'),ind=$('#ind');if(!b||!ind)return;ind.style.width=b.offsetWidth+'px';ind.style.transform='translateX('+b.offsetLeft+'px)'}
 addEventListener('resize',moveInd);
@@ -416,26 +499,32 @@ const opts=(arr,sel,empty)=>`<option value="">${empty}</option>`+arr.map(x=>`<op
 function evForm(e={}){
   const isNew=!e.id;
   openDlg(`<h3>${isNew?'Нова подія':'Редагувати подію'}</h3><form id="fm">
-  <div class="f"><label for="ft">Що</label><input id="ft" required maxlength="140" value="${esc(e.title)}" placeholder="Зйомка рілс, публікація, зустріч"></div>
+  <div class="f"><label for="ft">Що</label><input id="ft" required maxlength="140" value="${esc(e.title)}" placeholder="Сторіс з новим меню, рілс, зйомка"></div>
   <div class="two"><div class="f"><label for="fd">Дата</label><input id="fd" type="date" required value="${esc(e.date||selDay||key(new Date()))}"></div>
   <div class="f"><label for="fh">Час</label><input id="fh" type="time" value="${esc(e.time)}"></div></div>
   <div class="two"><div class="f"><label for="fp">Проєкт</label><select id="fp">${opts(S.projects,e.projectId??fProj,'Без проєкту')}</select></div>
   <div class="f"><label for="fty">Тип</label><select id="fty">${TYPES.map(t=>`<option ${t===(e.type||'Зйомка')?'selected':''}>${t}</option>`).join('')}</select></div></div>
+  <div class="two"><div class="f"><label for="fst">Статус</label><select id="fst">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${k===(e.status||'plan')?'selected':''}>${v}</option>`).join('')}</select></div>
+  <label class="tg" id="fapw" ${P(e.projectId??fProj)?.approval?'':'hidden'}><input type="checkbox" id="fap" ${e.approved?'checked':''}><span>Узгоджено з клієнтом</span></label></div>
+  <div class="f"><label for="flk">Посилання на контент</label><input id="flk" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="500" value="${esc(e.link)}" placeholder="https://drive.google.com/…"></div>
   <div class="f"><label for="fc">Клієнт</label><select id="fc">${opts(S.clients,e.clientId,'Без клієнта')}<option value="__new">+ Новий клієнт…</option></select></div>
   <div class="f" id="fnw" hidden><label for="fcn">Ім'я нового клієнта</label><input id="fcn" maxlength="80"></div>
   <div class="two"><div class="f"><label for="fpr">Оплата, ₴</label><input id="fpr" inputmode="decimal" maxlength="12" value="${esc(e.price)}" placeholder="необов'язково"></div>
   <label class="tg"><input type="checkbox" id="fpd" ${e.paid?'checked':''}><span>Вже оплачено</span></label></div>
   ${isNew?`<div class="f"><label for="frp">Повторювати</label><select id="frp"><option value="">Не повторювати</option><option value="w4">Щотижня, 4 рази</option><option value="w8">Щотижня, 8 разів</option><option value="m3">Щомісяця, 3 рази</option><option value="m6">Щомісяця, 6 разів</option></select></div>`:''}
   <div class="f"><label for="fn">Нотатки</label><textarea id="fn" maxlength="1000" placeholder="Локація, референси, що взяти">${esc(e.notes)}</textarea></div>
-  <div class="dact">${isNew?'':'<button type="button" class="btn danger" id="del">Видалити</button><button type="button" class="btn ghost" id="dup">Дублювати</button>'}<span class="sp"></span><button type="button" class="btn ghost" id="cn">Скасувати</button><button class="btn main">Зберегти</button></div></form>`);
+  <div class="dact">${isNew?'':'<button type="button" class="btn danger" id="del">Видалити</button><button type="button" class="btn ghost" id="dup">Дублювати</button>'}${!isNew&&e.type==='Зйомка'?'<button type="button" class="btn ghost" id="toSc">Сценарії</button>':''}<span class="sp"></span><button type="button" class="btn ghost" id="cn">Скасувати</button><button class="btn main">Зберегти</button></div></form>`);
   $('#fc').onchange=()=>{$('#fnw').hidden=$('#fc').value!=='__new'};
+  $('#fp').onchange=()=>{$('#fapw').hidden=!P($('#fp').value)?.approval};
+  if($('#toSc'))$('#toSc').onclick=()=>{closeDlg();scriptsDlg(e.id)};
   $('#cn').onclick=closeDlg;
   if(!isNew)$('#dup').onclick=()=>{const c={...e};delete c.id;c.done=false;c.paid=false;closeDlg();evForm(c);toast('Копія: зміни дату й збережи')};
   if(!isNew)$('#del').onclick=()=>askDelete(e.id);
   $('#fm').onsubmit=ev=>{ev.preventDefault();
     let cid=$('#fc').value;
     if(cid==='__new'){const n=$('#fcn').value.trim();if(n){cid=uid();S.clients.push({id:cid,name:n,contact:'',projectId:$('#fp').value,notes:''})}else cid=''}
-    const o={id:e.id||uid(),title:$('#ft').value.trim(),date:$('#fd').value,time:$('#fh').value,projectId:$('#fp').value,type:$('#fty').value,clientId:cid,price:$('#fpr').value.trim(),paid:$('#fpd').checked,notes:$('#fn').value.trim(),done:!!e.done};
+    const o={...e,id:e.id||uid(),title:$('#ft').value.trim(),date:$('#fd').value,time:$('#fh').value,projectId:$('#fp').value,type:$('#fty').value,clientId:cid,price:$('#fpr').value.trim(),paid:$('#fpd').checked,notes:$('#fn').value.trim(),done:!!e.done,status:$('#fst').value,approved:$('#fap').checked,link:$('#flk').value.trim()};
+    if(isNew)delete o.series;
     if(!o.title||!o.date)return;
     let extra=0;
     if(isNew){const rp=$('#frp')?.value;if(rp)o.series=o.id;S.events.push(o);
@@ -475,11 +564,12 @@ function projForm(p={}){
   <div class="f"><label for="pn">Назва</label><input id="pn" required maxlength="60" value="${esc(p.name)}" placeholder="Блог, SMM кав'ярні, весілля"></div>
   <div class="f"><label>Колір</label><div class="colors">${COLORS.map(c=>`<button type="button" data-c="${c}" class="${c===color?'on':''}" style="background:${c}" aria-label="Колір ${c}"></button>`).join('')}</div></div>
   <div class="f"><label for="pno">Опис</label><textarea id="pno" maxlength="500">${esc(p.notes)}</textarea></div>
+  <label class="tg" style="padding-top:0"><input type="checkbox" id="pap" ${p.approval?'checked':''}><span>Погоджую контент з клієнтом</span></label>
   <div class="dact">${isNew?'':'<button type="button" class="btn danger" id="del">Видалити</button>'}<span class="sp"></span><button type="button" class="btn ghost" id="cx">Скасувати</button><button class="btn main">Зберегти</button></div></form>`);
   dlg.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{color=b.dataset.c;dlg.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b))});
   $('#cx').onclick=closeDlg;
   if(!isNew)$('#del').onclick=()=>{const snap=JSON.stringify(S);S.projects=S.projects.filter(x=>x.id!==p.id);S.events.forEach(e=>{if(e.projectId===p.id)e.projectId=''});S.clients.forEach(c=>{if(c.projectId===p.id)c.projectId=''});if(fProj===p.id)fProj='';closeDlg();save();toast('Проєкт видалено',()=>{S=norm(JSON.parse(snap));save()})};
-  $('#fm').onsubmit=ev=>{ev.preventDefault();const o={id:p.id||uid(),name:$('#pn').value.trim(),color,notes:$('#pno').value.trim()};if(!o.name)return;
+  $('#fm').onsubmit=ev=>{ev.preventDefault();const o={...p,id:p.id||uid(),name:$('#pn').value.trim(),color,notes:$('#pno').value.trim(),approval:$('#pap').checked};if(!o.name)return;
     if(isNew)S.projects.push(o);else S.projects[S.projects.findIndex(x=>x.id===p.id)]=o;closeDlg();save();toast('Збережено')};
 }
 
@@ -517,7 +607,7 @@ $('#goCal').onclick=()=>{view='cal';animNext=true;render();$('#top').scrollIntoV
 $('#addEv').onclick=()=>evForm({date:view==='cal'?selDay:key(new Date())});
 $('#view').addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;render()}});
 $('#view').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  const b=e.target.closest('button,[data-open]');if(!b)return;const d=b.dataset;
   if('p' in d){fProj=d.p;animNext=true;render()}
   else if(d.pay){const x=S.events.find(v=>v.id===d.pay);x.paid=!x.paid;save();toast(x.paid?'Позначено як оплачено':'Позначено як неоплачено')}
   else if(d.sm){sumM=new Date(sumM.getFullYear(),sumM.getMonth()+Number(d.sm),1);render()}
@@ -532,6 +622,14 @@ $('#view').addEventListener('click',e=>{
   else if(d.ep)projForm(P(d.ep));
   else if(d.evfor){const c=C(d.evfor);evForm({clientId:c.id,projectId:c.projectId,date:key(new Date())})}
   else if(d.pv){fProj=d.pv;view='agenda';animNext=true;render()}
+  else if(d.open){curProj=d.open;view='project';pType='';planM=new Date();animNext=true;render();$('#top').scrollIntoView({block:'start'})}
+  else if(d.st){const x=S.events.find(v=>v.id===d.st);x.status=STN[x.status||'plan'];save()}
+  else if(d.ap){const x=S.events.find(v=>v.id===d.ap);x.approved=!x.approved;save()}
+  else if(d.sc)scriptsDlg(d.sc);
+  else if('ptype' in d){pType=d.ptype;animNext=true;render()}
+  else if(d.pm){planM=new Date(planM.getFullYear(),planM.getMonth()+Number(d.pm),1);animNext=true;render()}
+  else if(d.act==='back'){view='projects';animNext=true;render()}
+  else if(d.act==='addplan'){const t=key(new Date()),mk=planM.getFullYear()+'-'+pad(planM.getMonth()+1);evForm({projectId:curProj,type:pType||'Сторіс',status:'plan',date:t.slice(0,7)===mk?t:mk+'-01'})}
   else if(d.act==='ev')evForm({date:key(new Date())});
   else if(d.act==='evday')evForm({date:selDay});
   else if(d.act==='proj')projForm();
