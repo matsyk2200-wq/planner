@@ -335,6 +335,19 @@ body.viewer>.hero,body.viewer>.content,body.viewer>footer,body.viewer #upd{displ
  .ev.open .esum .st,.ev.open .esum .edn,.ev.open .esum .stt strong{display:none}
  .ev.open>.t{display:none!important}.ev.open .eb,.ev.open .acts{grid-column:1}
 }
+.tkg{font-size:12px;font-weight:700;opacity:.8;margin:8px 0 2px;letter-spacing:.01em}.tkg:first-child{margin-top:0}
+.tkg.od{color:#ffb26b;opacity:1}.tkg.apv{color:#ffd2dc}
+.tki{padding:0;gap:0;align-items:stretch}
+.tkc{flex:none;width:38px;border:0;background:none;display:grid;place-items:center;cursor:pointer;border-radius:14px 0 0 14px}
+.tkc::before{content:"";width:18px;height:18px;border-radius:6px;border:2px solid rgba(255,255,255,.6);transition:background .2s,border-color .2s}
+.tkc:hover::before{border-color:var(--lime);background:rgba(214,242,92,.25)}
+.tkb{all:unset;box-sizing:border-box;flex:1;min-width:0;display:flex;gap:12px;align-items:baseline;padding:10px 12px 10px 2px;cursor:pointer;border-radius:0 14px 14px 0}
+.tkb:focus-visible,.tkc:focus-visible{outline:3px solid var(--lime)}
+.tkb b{font-family:Unbounded,sans-serif;font-weight:500;font-size:15px;white-space:nowrap;color:var(--lime);min-width:44px}
+.tkb span{min-width:0;overflow-wrap:anywhere}.tkb small{display:block;opacity:.75;font-size:12px}
+.tkm{border:0;background:none;color:#fff;opacity:.8;font-size:13px;font-weight:700;text-align:left;padding:4px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tkap{margin-top:10px;width:100%;display:flex;align-items:center;gap:8px;min-height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:14px;padding:0 12px;cursor:pointer;text-align:left}.tkap .dot{background:#ffd2dc;width:8px;height:8px}.tkap span:last-child{margin-left:auto;opacity:.7;font-size:18px}
+.tkbadge{margin-top:14px;width:100%;min-height:40px;border-radius:12px;border:1px dashed rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
 .notice{display:flex;align-items:center;gap:8px;width:100%;margin-top:14px;padding:12px 16px;border-radius:14px;border:1px solid color-mix(in srgb,#ff9f1c 35%,transparent);background:color-mix(in srgb,#ff9f1c 8%,transparent);font-size:14px;font-weight:600;text-align:left}
 .notice u{margin-left:auto;text-underline-offset:3px}
 .debt{color:light-dark(#b04a00,#ffb26b);font-weight:700}
@@ -369,7 +382,7 @@ footer .wrap{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
     <div class="copy">
       <span class="kick reveal d1">Зйомки · клієнти · дедлайни</span>
       <h1 class="reveal d1">Контент-планер</h1>
-      <p class="reveal d2">Усі проєкти й клієнти в одному місці, а завтрашні зйомки завжди перед очима.</p>
+      <p class="reveal d2">Усі проєкти й клієнти в одному місці, а гарячі задачі завжди перед очима.</p>
       <div class="cta reveal d3"><button class="btn lime" id="addEv">+ Нова подія</button><button class="btn glass" id="goCal">Відкрити календар</button></div>
     </div>
     <div class="ticket reveal d2" id="band"></div>
@@ -453,15 +466,31 @@ const byTime=(a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99'))
 
 function band(){
   const t=key(new Date()),tm=key(addD(new Date(),1));
-  const tom=S.events.filter(e=>e.date===tm&&!e.done).sort(byTime);
-  const tod=S.events.filter(e=>e.date===t&&!e.done);
-  const items=tom.length?tom.map(e=>{const p=P(e.projectId),c=C(e.clientId);
-    return `<div class="tki"><b>${esc(e.time||'весь день')}</b><span>${esc(e.title)}<small>${esc([e.type,c?.name,p?.name].filter(Boolean).join(' · '))}</small></span></div>`}).join('')
-    :`<div class="free">Завтра нічого не заплановано. Можна видихнути або взяти нового клієнта.</div>`;
-  const h=`<div class="lbl"><span>Нагадування на завтра</span><span>${tom.length} ${plural(tom.length,'подія','події','подій')}</span></div><h2>${esc(fmtShort(tm))}</h2><div class="perf"></div>
-  <div class="tk">${items}</div><div class="today">${tod.length?'Сьогодні ще '+tod.length+' '+plural(tod.length,'подія','події','подій'):'На сьогодні все виконано'}</div>`;
-  if(h!==lastBand){lastBand=h;$('#band').innerHTML=h;$('#band').querySelectorAll('.tki').forEach((el,i)=>el.style.animationDelay=(i*80+150)+'ms')}
+  const und=e=>e.date&&!e.done;
+  const over=S.events.filter(e=>und(e)&&e.date<t).sort(byTime);
+  const tod=S.events.filter(e=>und(e)&&e.date===t).sort(byTime);
+  const tom=S.events.filter(e=>und(e)&&e.date===tm).sort(byTime);
+  const appr=S.events.filter(e=>und(e)&&e.date>=t&&!e.approved&&AP.includes(e.type)&&P(e.projectId)?.approval).sort(byTime);
+  const hot=over.length+tod.length+tom.length;
+  updBadge(hot);
+  const dshort=k=>{const d=parse(k);return pad(d.getDate())+'.'+pad(d.getMonth()+1)};
+  const item=(e,showDate)=>{const p=P(e.projectId);
+    return `<div class="tki"><button class="tkc" data-hdone="${esc(e.id)}" aria-label="Позначити виконаним" title="Виконано"></button><button class="tkb" data-hedit="${esc(e.id)}"><b>${esc(showDate?dshort(e.date):(e.time||'день'))}</b><span>${esc(e.title||'Без назви')}<small>${esc([e.type,p?.name].filter(Boolean).join(' · '))}</small></span></button></div>`};
+  const groups=[['Прострочено',over,'od',true,2],['Сьогодні',tod,'',false,3],['Завтра',tom,'',false,2]].filter(g=>g[1].length);
+  const body=(groups.length?groups.map(([n,l,c,sd,lim])=>`<div class="tkg ${c}">${n} · ${l.length}</div>${l.slice(0,lim).map(e=>item(e,sd)).join('')}${l.length>lim?`<button class="tkm" data-hmore="${c||'day'}">+ ще ${l.length-lim}</button>`:''}`).join('')
+    :`<div class="free">Нічого не горить: ні прострочених, ні термінових задач. Можна видихнути або взяти нового клієнта.</div>`)+(appr.length?`<button class="tkap" data-hmore="apv"><span class="dot"></span>Чекає узгодження клієнта · ${appr.length}<span>›</span></button>`:'');
+  const canBadge='setAppBadge' in navigator&&'Notification' in window&&Notification.permission==='default'&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone);
+  const h=`<div class="lbl"><span>Гаряче</span><span>${esc(fmtShort(t))}</span></div><h2>${hot?hot+' '+plural(hot,'гаряча задача','гарячі задачі','гарячих задач'):'Усе спокійно'}</h2><div class="perf"></div>
+  <div class="tk">${body}</div>${canBadge?'<button class="tkbadge" data-hbadge="1">Показувати кількість на іконці</button>':''}`;
+  if(h!==lastBand){lastBand=h;$('#band').innerHTML=h;$('#band').querySelectorAll('.tki').forEach((el,i)=>el.style.animationDelay=(i*70+150)+'ms')}
 }
+function updBadge(n){try{if(!('setAppBadge' in navigator))return;(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}catch(e){}}
+$('#band').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.hdone){const x=S.events.find(v=>v.id===d.hdone);if(!x)return;x.done=true;save();toast('Виконано: '+(x.title||''),()=>{x.done=false;save()})}
+  else if(d.hedit)evForm(S.events.find(v=>v.id===d.hedit));
+  else if(d.hmore){view='agenda';fProj='';q='';if(d.hmore==='od')showPast=true;animNext=true;render();$('#top').scrollIntoView({block:'start',behavior:'smooth'})}
+  else if(d.hbadge){Notification.requestPermission().then(p=>{lastBand='';band();toast(p==='granted'?'Готово: кількість гарячих задач буде на іконці':'Без дозволу iPhone не показує цифру на іконці')}).catch(()=>{})}
+});
 const num=v=>parseFloat(String(v||'').replace(/[\s ]/g,'').replace(',','.'))||0;
 const money=n=>Math.round(n).toLocaleString('uk-UA')+' ₴';
 const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
