@@ -298,7 +298,24 @@ body.viewer>.hero,body.viewer>.content,body.viewer>footer,body.viewer #upd{displ
 .ir select.ist.st-edited{background:#1b6e3d!important;color:#fff}
 .ir select.ist.st-ready{background:color-mix(in srgb,#1c7ed6 20%,transparent)!important}
 .idate{font-size:13px!important;padding:7px 6px!important}
-@media(max-width:860px){.ir .ists select.ist{width:auto!important;min-width:130px}.ir select.ifm{min-width:104px;width:auto}.idate{width:140px!important}}
+@media(max-width:860px){.ir .ists select.ist{width:auto!important;min-width:130px}.ir select.ifm{min-width:96px;width:auto;max-width:100%}.idate{width:132px!important}}
+.isum{display:none}
+@media(max-width:860px){
+ .ir{padding:0;overflow:hidden;row-gap:0}
+ .ir:not(.open)>*:not(.isum){display:none!important}
+ .isum{all:unset;box-sizing:border-box;grid-column:1/-1;display:grid;grid-template-columns:52px minmax(0,1fr) auto 18px;gap:10px;align-items:center;padding:12px 12px 12px 16px;cursor:pointer;width:100%}
+ .isum:focus-visible{outline:3px solid var(--lime);outline-offset:-3px;border-radius:14px}
+ .isum .sd b{display:block;font-family:Unbounded,sans-serif;font-weight:500;font-size:15px}.isum .sd small{font-size:11px;color:var(--mute);white-space:nowrap}
+ .isum .stt{min-width:0}.isum .stt strong{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .isum .stt small{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--mute)}.isum .stt i{width:8px;height:8px;border-radius:2px;background:var(--fc);display:inline-block}
+ .isum .st{font-size:12px;padding:2px 8px;min-height:24px;line-height:20px;display:inline-block}
+ .isum .chev{color:var(--mute);transition:transform .3s}
+ .ir.open .isum{border-bottom:1px solid var(--line);margin:0 -12px 10px;width:calc(100% + 24px)}.ir.open .isum .chev{transform:rotate(180deg)}
+ .ir.open .isum .st,.ir.open .isum .stt strong{display:none}
+ .ir.open{grid-template-areas:"h h h" "d f a" "s s s" "x x x" "l l l" "p p p";padding:0 12px 12px;row-gap:6px}
+ .ir.open .isum{grid-area:h}
+ .ir.same .isum .sd b{opacity:.35}
+}
 .notice{display:flex;align-items:center;gap:8px;width:100%;margin-top:14px;padding:12px 16px;border-radius:14px;border:1px solid color-mix(in srgb,#ff9f1c 35%,transparent);background:color-mix(in srgb,#ff9f1c 8%,transparent);font-size:14px;font-weight:600;text-align:left}
 .notice u{margin-left:auto;text-underline-offset:3px}
 .debt{color:light-dark(#b04a00,#ffb26b);font-weight:700}
@@ -383,7 +400,7 @@ const LS='content-planner-v1';
 
 let S={projects:[],clients:[],events:[]};
 let view='agenda',fProj='',q='',showPast=false,calM=new Date(),selDay=key(new Date());
-let ptab='plan',iFmt='',lastBand='',animNext=true,sumM=new Date(),curProj='',planM=new Date(),pType='',scT=null;
+const openRows=new Set();let ptab='plan',iFmt='',lastBand='',animNext=true,sumM=new Date(),curProj='',planM=new Date(),pType='',scT=null;
 let mode='local',ref=null,lastJson='',writing=false,pending=false,wTimer=null;
 
 function norm(o){const n={projects:Array.isArray(o?.projects)?o.projects:[],clients:Array.isArray(o?.clients)?o.clients:[],events:Array.isArray(o?.events)?o.events:[]};
@@ -516,7 +533,9 @@ function plan(){
 }
 function prow(e,p,same){
   const u=safeUrl(e.link);const k=ST[e.status]?e.status:'plan';
-  return `<div class="ir ${same?'same':''} ${e.done?'done':''}" data-eid="${esc(e.id)}" style="--fc:${TC[e.type]||'#868e96'}">
+  const dd=e.date?parse(e.date):null;
+  return `<div class="ir ${same?'same':''} ${e.done?'done':''} ${openRows.has(e.id)?'open':''}" data-eid="${esc(e.id)}" style="--fc:${TC[e.type]||'#868e96'}">
+   <button type="button" class="isum" data-tog="${esc(e.id)}" aria-expanded="${openRows.has(e.id)}"><span class="sd">${dd?`<b>${pad(dd.getDate())}.${pad(dd.getMonth()+1)}</b><small>${esc(dd.toLocaleDateString('uk-UA',{weekday:'short'}))}${e.time?' '+esc(e.time):''}</small>`:'<b>—</b><small>без дати</small>'}</span><span class="stt"><strong>${esc(e.title||'Без назви')}</strong><small><i></i>${esc(e.type||'Інше')}</small></span><span class="st st-${k}">${esc(ST[k])}</span><svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
    <div class="idt"><input type="date" class="idate" data-f="date" value="${esc(e.date)}" aria-label="Дата">${e.time?`<small>${esc(e.time)}</small>`:''}</div>
    <select class="ifm" data-f="type" aria-label="Формат">${TYPES.map(t=>`<option ${t===e.type?'selected':''}>${t}</option>`).join('')}</select>
    <div class="idsc"><textarea class="itx ititle" data-f="title" rows="1" maxlength="200" placeholder="Назва" aria-label="Назва">${esc(e.title)}</textarea><textarea class="itx inote" data-f="notes" rows="1" maxlength="6000" placeholder="Опис / сценарій ідеї" aria-label="Опис або сценарій">${esc(e.notes)}</textarea></div>
@@ -544,7 +563,7 @@ $('#view').addEventListener('click',ev=>{const b=ev.target.closest('.ile,.ilp');
 $('#view').addEventListener('focusout',ev=>{const t=ev.target;if(!t.classList||!t.classList.contains('ilx'))return;const {e}=evOf(t);if(e){clearTimeout(iT);e.refs=t.value;save()}});
 function addRow(undated){const p=P(curProj);if(!p)return;const t=key(new Date()),mk=planM.getFullYear()+'-'+pad(planM.getMonth()+1);
   const e={id:uid(),title:'',notes:'',date:undated?'':(t.slice(0,7)===mk?t:mk+'-01'),time:'',projectId:p.id,clientId:'',type:pType||'Рілс',status:'plan',refs:'',props:'',done:false};
-  S.events.push(e);save();const el=document.querySelector(`.ir[data-eid="${e.id}"] .ititle`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.focus({preventScroll:true})}}
+  openRows.add(e.id);S.events.push(e);save();const el=document.querySelector(`.ir[data-eid="${e.id}"] .ititle`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.focus({preventScroll:true})}}
 function parseTSV(t){const rows=[];let row=[],c='',q=false;t=t.replace(/\r\n?/g,'\n');
   for(let i=0;i<t.length;i++){const ch=t[i];
     if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
@@ -750,6 +769,7 @@ $('#view').addEventListener('click',e=>{
   else if(d.pm){planM=new Date(planM.getFullYear(),planM.getMonth()+Number(d.pm),1);animNext=true;render()}
   else if(d.act==='back'){view='projects';animNext=true;render()}
   else if(d.act==='share')shareDlg();
+  else if(d.tog){const w=b.closest('.ir');const o=!openRows.has(d.tog);o?openRows.add(d.tog):openRows.delete(d.tog);w.classList.toggle('open',o);b.setAttribute('aria-expanded',o);if(o)w.querySelectorAll('.itx,.ipr').forEach(autosize)}
   else if(d.act==='addidea')addRow(true);
   else if(d.act==='addrow')addRow(false);
   else if(d.act==='paste')pasteDlg();
