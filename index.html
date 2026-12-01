@@ -244,6 +244,11 @@ footer .sp{flex:1 1 240px}
 .scr input:not([type=checkbox]),.scr textarea{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);font-size:16px;min-height:42px;width:100%}
 .scr .sct{font-weight:700;flex:1}.scr textarea{min-height:90px;resize:vertical}
 .scd{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600;white-space:nowrap}.scd input{width:20px;height:20px;accent-color:#2bb673}
+body.viewer>.hero,body.viewer>.content,body.viewer>footer,body.viewer #upd{display:none!important}
+.svh .wrap{grid-template-columns:1fr;padding-bottom:clamp(48px,7vw,72px)}.svh h1{display:flex;align-items:center;gap:14px;font-size:clamp(30px,5.6vw,54px)}.svh h1 .dot{width:18px;height:18px;flex:none}
+.legend{padding-top:22px}.legend .chip{cursor:default}
+#sv .pdesc{cursor:default}#sv .pdesc .full{white-space:normal}
+#sv .st,#sv .ap{display:inline-block;line-height:22px}
 .notice{display:flex;align-items:center;gap:8px;width:100%;margin-top:14px;padding:12px 16px;border-radius:14px;border:1px solid color-mix(in srgb,#ff9f1c 35%,transparent);background:color-mix(in srgb,#ff9f1c 8%,transparent);font-size:14px;font-weight:600;text-align:left}
 .notice u{margin-left:auto;text-underline-offset:3px}
 .debt{color:light-dark(#b04a00,#ffb26b);font-weight:700}
@@ -299,6 +304,7 @@ footer .wrap{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
   <button class="btn sm" id="exp">Резервна копія</button>
   <label class="btn sm" style="display:inline-flex;align-items:center">Відновити<input type="file" id="imp" accept=".json,application/json" hidden></label>
 </div></footer>
+<main id="sv" hidden></main>
 <div class="ov" id="ov"><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
 <div id="upd" role="status"><span>Є нова версія</span><button id="updBtn">Оновити</button></div>
 <div class="toast" id="toast"><span id="tmsg"></span><button id="tundo">Скасувати</button></div>
@@ -448,7 +454,7 @@ function plan(){
     <button class="pdesc" data-edit="${esc(e.id)}"><strong>${esc(e.title)}</strong>${e.notes?`<span>${esc(e.notes)}</span>`:''}</button>
     <div class="pc"><button class="st st-${esc(e.status||'plan')}" data-st="${esc(e.id)}">${esc(ST[e.status||'plan'])}</button>${p.approval&&AP.includes(e.type)?`<button class="ap ${e.approved?'yes':''}" data-ap="${esc(e.id)}">${e.approved?'Узгоджено':'Не узгоджено'}</button>`:''}</div>
     <div class="pl">${e.type==='Зйомка'?`<button class="btn sm" data-sc="${esc(e.id)}">Сценарії${e.scripts?.length?' · '+e.scripts.length:''}</button>`:''}${u?`<a class="btn sm ghost ico" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Відкрити посилання" title="Відкрити посилання">${LINKI}</a>`:''}</div></div>`}).join('');
-  return `<div class="ph"><button class="btn sm ghost" data-act="back">‹ Проєкти</button><h2><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.name)}</h2><button class="btn sm ghost" data-ep="${esc(p.id)}">Налаштування</button><button class="btn sm main" data-act="addplan">+ Пункт</button></div>
+  return `<div class="ph"><button class="btn sm ghost" data-act="back">‹ Проєкти</button><h2><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.name)}</h2><button class="btn sm ghost" data-ep="${esc(p.id)}">Налаштування</button>${all.length?'<button class="btn sm" data-act="share">Поділитися з клієнтом</button>':''}<button class="btn sm main" data-act="addplan">+ Пункт</button></div>
   <div class="calhead"><button class="btn sm" data-pm="-1" aria-label="Попередній місяць">‹</button><h3>${esc(cap(planM.toLocaleDateString('uk-UA',{month:'long',year:'numeric'})))}</h3><span class="sub">${all.length?ready+' з '+all.length+' готово':''}</span><button class="btn sm" data-pm="1" aria-label="Наступний місяць">›</button></div>
   ${types.length>1?`<div class="bar" style="padding-top:0"><button class="chip ${pType?'':'on'}" data-ptype="">Усе</button>${types.map(t=>`<button class="chip ${pType===t?'on':''}" data-ptype="${esc(t)}"><span class="dot" style="background:${TC[t]}"></span>${esc(t)} · ${all.filter(e=>e.type===t).length}</button>`).join('')}</div>`:''}
   ${items.length?`<div class="ptable ${p.approval?'wa':''}"><div class="phd"><span>Дата</span><span>Тип</span><span>Що</span><span>${p.approval?'Статус і узгодження':'Статус'}</span><span></span></div>${rows}</div>`
@@ -629,6 +635,7 @@ $('#view').addEventListener('click',e=>{
   else if('ptype' in d){pType=d.ptype;animNext=true;render()}
   else if(d.pm){planM=new Date(planM.getFullYear(),planM.getMonth()+Number(d.pm),1);animNext=true;render()}
   else if(d.act==='back'){view='projects';animNext=true;render()}
+  else if(d.act==='share')shareDlg();
   else if(d.act==='addplan'){const t=key(new Date()),mk=planM.getFullYear()+'-'+pad(planM.getMonth()+1);evForm({projectId:curProj,type:pType||'Сторіс',status:'plan',date:t.slice(0,7)===mk?t:mk+'-01'})}
   else if(d.act==='ev')evForm({date:key(new Date())});
   else if(d.act==='evday')evForm({date:selDay});
@@ -640,6 +647,58 @@ $('#icsAll').onclick=()=>{const t=key(new Date());const list=S.events.filter(e=>
 $('#exp').onclick=()=>saveFile('kontent-planer-'+key(new Date())+'.json',JSON.stringify(S,null,1));
 $('#imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=norm(JSON.parse(await f.text()));const snap=JSON.stringify(S);S=o;save();toast('Дані відновлено',()=>{S=norm(JSON.parse(snap));save()})}catch(x){toast('Не вдалося прочитати файл')}e.target.value=''};
 
+/* share with client: read-only snapshot packed into the link (#share=...) */
+const SHARE_BASE=location.hostname.endsWith('github.io')?location.origin+location.pathname:'https://matsyk2200-wq.github.io/planner/';
+const b64u=b=>{let t='';for(let i=0;i<b.length;i+=8192)t+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');const t=atob(s+'==='.slice((s.length+3)%4));const b=new Uint8Array(t.length);for(let i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return b};
+async function pack(o){const j=new TextEncoder().encode(JSON.stringify(o));
+  if(window.CompressionStream){try{const z=new Uint8Array(await new Response(new Blob([j]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());return '1'+b64u(z)}catch(e){}}
+  return '0'+b64u(j)}
+async function unpack(s){let b=ub64(s.slice(1));
+  if(s[0]==='1')b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+  return JSON.parse(new TextDecoder().decode(b))}
+async function shareLink(notes){
+  const p=P(curProj),mk=planM.getFullYear()+'-'+pad(planM.getMonth()+1);
+  const it=S.events.filter(e=>e.projectId===p.id&&e.date.slice(0,7)===mk).sort(byTime)
+    .map(e=>[e.date,e.time||'',e.type||'Інше',e.title,notes?e.notes||'':'',e.status||'plan',p.approval&&AP.includes(e.type)?(e.approved?1:0):-1,safeUrl(e.link)]);
+  return SHARE_BASE+'#share='+await pack({v:1,n:p.name,c:p.color,m:mk,t:key(new Date()),i:it})}
+function shareDlg(){
+  const mn=cap(planM.toLocaleDateString('uk-UA',{month:'long',year:'numeric'}));
+  openDlg(`<h3>Поділитися з клієнтом</h3><p class="dq">Клієнт побачить план на ${esc(mn.toLowerCase())}: описи, статуси${P(curProj)?.approval?', узгодження':''} й посилання. Ціни, клієнти й сценарії не показуються, і змінити нічого не можна.</p>
+  <label class="tg" style="padding-top:0"><input type="checkbox" id="shn" checked><span>Показувати нотатки</span></label>
+  <div class="f"><label for="shl">Посилання</label><textarea id="shl" readonly rows="3" style="font-size:13px;min-height:70px"></textarea></div>
+  <p class="sub dq">Це знімок плану на зараз. Якщо щось зміниться, надішли посилання ще раз.</p>
+  <div class="dact"><a class="btn ghost" id="shv" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Переглянути</a><span class="sp"></span>${navigator.share?'<button type="button" class="btn" id="shs">Надіслати</button>':''}<button type="button" class="btn main" id="shc">Копіювати</button></div>`);
+  let link='';
+  const upd=async()=>{link=await shareLink($('#shn').checked);$('#shl').value=link;$('#shv').href=link};
+  upd();$('#shn').onchange=upd;
+  $('#shl').onclick=()=>$('#shl').select();
+  $('#shc').onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('Посилання скопійовано')}catch(e){$('#shl').select();toast('Виділила посилання: скопіюй його вручну')}};
+  if($('#shs'))$('#shs').onclick=async()=>{try{await navigator.share({title:'Контент-план: '+P(curProj).name,url:link})}catch(e){}};
+}
+async function viewer(){
+  const h=location.hash;if(!h.startsWith('#share='))return false;
+  document.body.classList.add('viewer');const sv=$('#sv');sv.hidden=false;
+  let d;try{d=await unpack(h.slice(7))}catch(e){sv.innerHTML='<div class="wrap"><div class="empty" style="margin-top:40px"><h3>Посилання пошкоджене</h3><p>Попроси надіслати його ще раз.</p></div></div>';return true}
+  const it=(d.i||[]).map(a=>({date:a[0],time:a[1],type:a[2],title:a[3],notes:a[4],status:a[5],ap:a[6],link:safeUrl(a[7])}));
+  const types=TYPES.filter(t=>it.some(e=>e.type===t));const ready=it.filter(e=>e.status==='ready').length;const wa=it.some(e=>e.ap>=0);
+  const [y,m]=String(d.m||'').split('-').map(Number);const mn=y?cap(new Date(y,m-1,1).toLocaleDateString('uk-UA',{month:'long',year:'numeric'})):'';
+  let prev='';
+  const rows=it.map(e=>{const dt=parse(e.date),same=e.date===prev;prev=e.date;
+    return `<div class="pr ${same?'same':''}" style="--tc:${TC[e.type]||'#999'}"><div class="pd"><b>${pad(dt.getDate())}.${pad(dt.getMonth()+1)}</b><small>${esc(dt.toLocaleDateString('uk-UA',{weekday:'short'}))}${e.time?' · '+esc(e.time):''}</small></div>
+    <div class="pt"><span class="tchip">${esc(e.type)}</span></div><div class="pdesc"><strong>${esc(e.title)}</strong>${e.notes?`<span class="full">${esc(e.notes)}</span>`:''}</div>
+    <div class="pc"><span class="st st-${esc(ST[e.status]?e.status:'plan')}">${esc(ST[e.status]||ST.plan)}</span>${e.ap>=0?`<span class="ap ${e.ap?'yes':''}">${e.ap?'Узгоджено':'Чекає узгодження'}</span>`:''}</div>
+    <div class="pl">${e.link?`<a class="btn sm" href="${esc(e.link)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none">${LINKI}Контент</a>`:''}</div></div>`}).join('');
+  document.title='Контент-план: '+(d.n||'');
+  sv.innerHTML=`<section class="hero svh"><span class="blob b1"></span><span class="blob b2"></span><div class="wrap"><div class="copy"><span class="kick">Контент-план${mn?' · '+esc(mn.toLowerCase()):''}</span><h1><span class="dot" style="background:${esc(/^#[0-9a-f]{6}$/i.test(d.c)?d.c:'#c21a5a')}"></span>${esc(d.n||'')}</h1>
+   <p>${it.length} ${plural(it.length,'пункт','пункти','пунктів')} · ${ready} готово${d.t?' · оновлено '+esc(parse(d.t).toLocaleDateString('uk-UA',{day:'numeric',month:'long'})):''}</p></div></div></section>
+   <div class="wrap content">${types.length?`<div class="bar legend">${types.map(t=>`<span class="chip"><span class="dot" style="background:${TC[t]}"></span>${esc(t)} · ${it.filter(e=>e.type===t).length}</span>`).join('')}</div>`:''}
+   ${it.length?`<div class="ptable ${wa?'wa':''}"><div class="phd"><span>Дата</span><span>Тип</span><span>Що</span><span>${wa?'Статус і узгодження':'Статус'}</span><span></span></div>${rows}</div>`:'<div class="empty"><h3>План поки порожній</h3></div>'}
+   <p class="note" style="margin:26px 0 40px;text-align:center">Це знімок плану на момент надсилання. Якщо щось зміниться, ви отримаєте нове посилання.</p></div>`;
+  return true;
+}
+viewer();
+addEventListener('hashchange',()=>{if(document.body.classList.contains('viewer')||location.hash.startsWith('#share='))location.reload()});
 setStatus('local','Збережено на телефоні');
 render();
 setInterval(()=>{if(!ov.classList.contains('open')&&document.activeElement?.id!=='q')render()},60000);
