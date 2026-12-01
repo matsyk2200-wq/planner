@@ -249,6 +249,36 @@ body.viewer>.hero,body.viewer>.content,body.viewer>footer,body.viewer #upd{displ
 .legend{padding-top:22px}.legend .chip{cursor:default}
 #sv .pdesc{cursor:default}#sv .pdesc .full{white-space:normal}
 #sv .st,#sv .ap{display:inline-block;line-height:22px}
+.ptabs{display:flex;gap:4px;margin-top:14px;border-bottom:1px solid var(--line)}
+.ptabs button{border:0;background:none;min-height:42px;padding:0 14px;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
+.ptabs button.on{color:var(--ink);border-bottom-color:var(--berry)}
+.itable{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.ihd,.ir{display:grid;grid-template-columns:28px 112px minmax(0,1.6fr) minmax(0,1fr) 132px minmax(0,.8fr) 124px;gap:10px;align-items:start}
+.ihd{font-size:12px;font-weight:700;color:var(--mute);padding:0 12px 2px}
+.ir{position:relative;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);transition:box-shadow .25s,border-color .25s}
+.ir::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--fc)}
+.ir:focus-within{border-color:color-mix(in srgb,var(--fc) 55%,var(--line));box-shadow:var(--shH)}
+.in{font-family:Unbounded,sans-serif;font-size:13px;color:var(--mute);padding-top:9px;text-align:center}
+.ir select,.ir input,.ir textarea{font:inherit;color:inherit;border:1px solid transparent;border-radius:10px;background:transparent;padding:7px 9px;min-height:38px;width:100%;transition:border-color .2s,background .2s}
+.ir textarea{resize:none;overflow:hidden;line-height:1.45;font-size:15px}
+.ir input:hover,.ir textarea:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.ir input:focus,.ir textarea:focus,.ir select:focus{outline:0;border-color:var(--berry);background:var(--bg)}
+.ifm{appearance:none;-webkit-appearance:none;background:var(--fc)!important;color:#fff;font-weight:700;font-size:13px!important;text-align:center;cursor:pointer;border-radius:999px!important;min-height:32px!important;padding:4px 10px!important;margin-top:3px}
+.ist{appearance:none;-webkit-appearance:none;font-weight:700;font-size:13px!important;text-align:center;cursor:pointer;border-radius:999px!important;min-height:32px!important;padding:4px 10px!important;margin-top:3px}
+.is0{background:color-mix(in srgb,#ff6b81 22%,transparent)!important;color:light-dark(#b02a44,#ff9bab)}
+.is1{background:color-mix(in srgb,#69db7c 30%,transparent)!important;color:light-dark(#22803a,#8ce99a)}
+.is2{background:#1b6e3d!important;color:#fff}
+.is3{background:color-mix(in srgb,#1c7ed6 20%,transparent)!important;color:light-dark(#1864ab,#74c0fc)}
+.ilk{min-width:0}.ilv{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding-top:5px}
+.ilc{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;background:color-mix(in srgb,var(--fc) 12%,transparent);border-radius:8px;padding:4px 8px;max-width:100%}
+.ilc:hover{background:color-mix(in srgb,var(--fc) 22%,transparent)}
+.ilp{font-size:13px;color:var(--mute);cursor:pointer;padding:4px 2px}
+.ile{border:0;background:none;color:var(--mute);min-height:30px;min-width:30px;border-radius:8px;cursor:pointer}.ile:hover{background:var(--line)}
+.ilx{font-size:13px!important}
+.ia{display:flex;gap:4px;justify-content:flex-end;padding-top:2px}.ia .btn{white-space:nowrap}
+@media(max-width:860px){.ihd{display:none}
+ .ir{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"n f s a" "x x x x" "l l l l" "p p p p";row-gap:4px}
+ .in{grid-area:n;padding-top:6px}.ifm{grid-area:f;width:auto}.ist{grid-area:s;width:auto;justify-self:start}.ia{grid-area:a}.itx{grid-area:x}.ilk{grid-area:l}.ipr{grid-area:p}}
 .notice{display:flex;align-items:center;gap:8px;width:100%;margin-top:14px;padding:12px 16px;border-radius:14px;border:1px solid color-mix(in srgb,#ff9f1c 35%,transparent);background:color-mix(in srgb,#ff9f1c 8%,transparent);font-size:14px;font-weight:600;text-align:left}
 .notice u{margin-left:auto;text-underline-offset:3px}
 .debt{color:light-dark(#b04a00,#ffb26b);font-weight:700}
@@ -321,10 +351,10 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 const fmtDay=k=>cap(parse(k).toLocaleDateString('uk-UA',{weekday:'long',day:'numeric',month:'long'}));
 const fmtShort=k=>cap(parse(k).toLocaleDateString('uk-UA',{weekday:'short',day:'numeric',month:'long'}));
-const TYPES=['Сторіс','Рілс','Пост','Зйомка','Монтаж','Публікація','Зустріч','Дедлайн','Інше'];
-const TC={'Сторіс':'#7048e8','Рілс':'#1c7ed6','Пост':'#12b886','Зйомка':'#e8590c','Монтаж':'#f2b705','Публікація':'#d6336c','Зустріч':'#495057','Дедлайн':'#e03131','Інше':'#868e96'};
-const CT=['Сторіс','Рілс','Пост','Зйомка','Монтаж','Публікація'];
-const AP=['Сторіс','Рілс','Пост','Публікація','Монтаж'];
+const TYPES=['Сторіс','Рілс','Карусель','Пост','Зйомка','Монтаж','Публікація','Зустріч','Дедлайн','Інше'];
+const TC={'Карусель':'#37b24d','Сторіс':'#7048e8','Рілс':'#1c7ed6','Пост':'#12b886','Зйомка':'#e8590c','Монтаж':'#f2b705','Публікація':'#d6336c','Зустріч':'#495057','Дедлайн':'#e03131','Інше':'#868e96'};
+const CT=['Сторіс','Рілс','Карусель','Пост','Зйомка','Монтаж','Публікація'];
+const AP=['Сторіс','Рілс','Карусель','Пост','Публікація','Монтаж'];
 const ST={plan:'Заплановано',work:'В розробці',ready:'Готово'},STN={plan:'work',work:'ready',ready:'plan'};
 const safeUrl=u=>{u=String(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;return /^https:\/\/[^\s<>"']+$/i.test(u)?u:''};
 const LINKI='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
@@ -333,18 +363,18 @@ const LS='content-planner-v1';
 
 let S={projects:[],clients:[],events:[]};
 let view='agenda',fProj='',q='',showPast=false,calM=new Date(),selDay=key(new Date());
-let lastBand='',animNext=true,sumM=new Date(),curProj='',planM=new Date(),pType='',scT=null;
+let ptab='plan',iFmt='',lastBand='',animNext=true,sumM=new Date(),curProj='',planM=new Date(),pType='',scT=null;
 let mode='local',ref=null,lastJson='',writing=false,pending=false,wTimer=null;
 
 function norm(o){return{projects:Array.isArray(o?.projects)?o.projects:[],clients:Array.isArray(o?.clients)?o.clients:[],events:Array.isArray(o?.events)?o.events:[]}}
 try{const r=localStorage.getItem(LS);if(r)S=norm(JSON.parse(r))}catch(e){}
 
 function setStatus(m,t){const s=$('#status');s.className='status '+m;s.querySelector('span').textContent=t}
-function save(){
+function save(quiet){
   const j=JSON.stringify(S);
   try{localStorage.setItem(LS,j)}catch(e){}
   if(mode==='cloud'&&ref){clearTimeout(wTimer);wTimer=setTimeout(flush,400)}
-  render();
+  if(!quiet)render();
 }
 async function flush(){
   if(writing){pending=true;return}
@@ -454,11 +484,80 @@ function plan(){
     <button class="pdesc" data-edit="${esc(e.id)}"><strong>${esc(e.title)}</strong>${e.notes?`<span>${esc(e.notes)}</span>`:''}</button>
     <div class="pc"><button class="st st-${esc(e.status||'plan')}" data-st="${esc(e.id)}">${esc(ST[e.status||'plan'])}</button>${p.approval&&AP.includes(e.type)?`<button class="ap ${e.approved?'yes':''}" data-ap="${esc(e.id)}">${e.approved?'Узгоджено':'Не узгоджено'}</button>`:''}</div>
     <div class="pl">${e.type==='Зйомка'?`<button class="btn sm" data-sc="${esc(e.id)}">Сценарії${e.scripts?.length?' · '+e.scripts.length:''}</button>`:''}${u?`<a class="btn sm ghost ico" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Відкрити посилання" title="Відкрити посилання">${LINKI}</a>`:''}</div></div>`}).join('');
-  return `<div class="ph"><button class="btn sm ghost" data-act="back">‹ Проєкти</button><h2><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.name)}</h2><button class="btn sm ghost" data-ep="${esc(p.id)}">Налаштування</button>${all.length?'<button class="btn sm" data-act="share">Поділитися з клієнтом</button>':''}<button class="btn sm main" data-act="addplan">+ Пункт</button></div>
-  <div class="calhead"><button class="btn sm" data-pm="-1" aria-label="Попередній місяць">‹</button><h3>${esc(cap(planM.toLocaleDateString('uk-UA',{month:'long',year:'numeric'})))}</h3><span class="sub">${all.length?ready+' з '+all.length+' готово':''}</span><button class="btn sm" data-pm="1" aria-label="Наступний місяць">›</button></div>
+  const ideas=p.ideas||[];
+  const head=`<div class="ph"><button class="btn sm ghost" data-act="back">‹ Проєкти</button><h2><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.name)}</h2><button class="btn sm ghost" data-ep="${esc(p.id)}">Налаштування</button>${ptab==='ideas'?'<button class="btn sm" data-act="paste">Вставити з таблиці</button><button class="btn sm main" data-act="addidea">+ Ідея</button>':(all.length?'<button class="btn sm" data-act="share">Поділитися з клієнтом</button>':'')+'<button class="btn sm main" data-act="addplan">+ Пункт</button>'}</div>
+  <div class="ptabs"><button class="${ptab==='plan'?'on':''}" data-ptab="plan">Контент-план</button><button class="${ptab==='ideas'?'on':''}" data-ptab="ideas">Ідеї${ideas.length?' · '+ideas.length:''}</button></div>`;
+  if(ptab==='ideas')return head+ideasView(p);
+  return head+`  <div class="calhead"><button class="btn sm" data-pm="-1" aria-label="Попередній місяць">‹</button><h3>${esc(cap(planM.toLocaleDateString('uk-UA',{month:'long',year:'numeric'})))}</h3><span class="sub">${all.length?ready+' з '+all.length+' готово':''}</span><button class="btn sm" data-pm="1" aria-label="Наступний місяць">›</button></div>
   ${types.length>1?`<div class="bar" style="padding-top:0"><button class="chip ${pType?'':'on'}" data-ptype="">Усе</button>${types.map(t=>`<button class="chip ${pType===t?'on':''}" data-ptype="${esc(t)}"><span class="dot" style="background:${TC[t]}"></span>${esc(t)} · ${all.filter(e=>e.type===t).length}</button>`).join('')}</div>`:''}
   ${items.length?`<div class="ptable ${p.approval?'wa':''}"><div class="phd"><span>Дата</span><span>Тип</span><span>Що</span><span>${p.approval?'Статус і узгодження':'Статус'}</span><span></span></div>${rows}</div>`
    :`<div class="empty"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="8" y="14" width="56" height="50" rx="10"/><path d="M8 28h56M22 8v12M50 8v12"/><path d="M28 44l6 6 12-12"/></svg><h3>Контент-план на цей місяць порожній</h3><p>Додай сторіс, рілс чи зйомку, і вони з'являться тут рядками.</p><p><button class="btn main" data-act="addplan">+ Пункт</button></p></div>`}`;
+}
+
+const IF=['Рілс','Карусель','Сторіс','Пост','Відео','Інше'];
+const IFC={'Рілс':'#1c7ed6','Карусель':'#37b24d','Сторіс':'#7048e8','Пост':'#12b886','Відео':'#e8590c','Інше':'#868e96'};
+const IS=['Заплановано','Знято','Змонтовано','Опубліковано'];
+const ISC={'Заплановано':'is0','Знято':'is1','Змонтовано':'is2','Опубліковано':'is3'};
+const urls=t=>(String(t||'').match(/(https?:\/\/[^\s<>"']+|(?:www\.)?(?:instagram|tiktok|youtube|youtu|drive\.google|docs\.google|pinterest|t)\.(?:com|be|me)\/[^\s<>"']+)/gi)||[]).map(safeUrl).filter(Boolean);
+const uLabel=u=>{const h=u.replace(/^https?:\/\/(www\.)?/,'');return /instagram/.test(h)?(/\/reel/.test(h)?'Instagram Reel':'Instagram'):/tiktok/.test(h)?'TikTok':/youtu/.test(h)?'YouTube':/drive\.google|docs\.google/.test(h)?'Google Диск':/pinterest/.test(h)?'Pinterest':h.split('/')[0]};
+function linkChips(t){const l=urls(t);return l.map(u=>`<a class="ilc" href="${esc(u)}" target="_blank" rel="noopener">${LINKI}${esc(uLabel(u))}</a>`).join('')}
+function ideasView(p){
+  const all=p.ideas||[];const fm=IF.filter(f=>all.some(i=>i.format===f));if(iFmt&&!fm.includes(iFmt))iFmt='';
+  const list=all.map((x,n)=>({x,n})).filter(o=>!iFmt||o.x.format===iFmt);
+  const done=all.filter(i=>i.status==='Змонтовано'||i.status==='Опубліковано').length;
+  const row=({x,n})=>`<div class="ir" data-iid="${esc(x.id)}" style="--fc:${IFC[x.format]||'#868e96'}">
+   <span class="in">${n+1}</span>
+   <select class="ifm" data-f="format" aria-label="Формат">${IF.map(f=>`<option ${f===x.format?'selected':''}>${f}</option>`).join('')}</select>
+   <textarea class="itx" data-f="text" rows="1" maxlength="6000" placeholder="Опиши ідею або сценарій" aria-label="Опис або сценарій">${esc(x.text)}</textarea>
+   <div class="ilk"><div class="ilv">${linkChips(x.links)||'<span class="ilp">Додати посилання</span>'}<button type="button" class="ile" aria-label="Редагувати посилання">✎</button></div><textarea class="ilx" data-f="links" rows="2" maxlength="2000" placeholder="Встав посилання (кілька — з нового рядка)" hidden>${esc(x.links)}</textarea></div>
+   <select class="ist ${ISC[x.status]||'is0'}" data-f="status" aria-label="Статус">${IS.map(v=>`<option ${v===x.status?'selected':''}>${v}</option>`).join('')}</select>
+   <textarea class="ipr" data-f="props" rows="1" maxlength="300" placeholder="Реквізит" aria-label="Реквізит">${esc(x.props)}</textarea>
+   <div class="ia"><button type="button" class="btn sm ghost" data-toplan="${esc(x.id)}" title="Додати в контент-план">В план</button><button type="button" class="btn sm ghost ico" data-idel="${esc(x.id)}" aria-label="Видалити ідею" title="Видалити"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div></div>`;
+  return `${fm.length>1?`<div class="bar" style="padding-top:14px"><button class="chip ${iFmt?'':'on'}" data-ifmt="">Усі</button>${fm.map(f=>`<button class="chip ${iFmt===f?'on':''}" data-ifmt="${esc(f)}"><span class="dot" style="background:${IFC[f]}"></span>${esc(f)} · ${all.filter(i=>i.format===f).length}</button>`).join('')}<span class="sub" style="margin-left:auto">${done} з ${all.length} змонтовано</span></div>`:''}
+  ${all.length?`<div class="itable"><div class="ihd"><span>#</span><span>Формат</span><span>Опис / сценарій ідеї</span><span>Посилання на ідею</span><span>Статус</span><span>Реквізит</span><span></span></div>${list.map(row).join('')}</div>
+   <div class="more"><button class="btn sm" data-act="addidea">+ Ще ідея</button></div>`
+   :`<div class="empty"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M36 8a20 20 0 0 0-12 36v8h24v-8A20 20 0 0 0 36 8z"/><path d="M28 60h16M31 66h10"/></svg><h3>Банк ідей порожній</h3><p>Записуй ідеї, сценарії й референси. Можна перенести готову таблицю з Google Sheets.</p><p><button class="btn main" data-act="addidea">+ Ідея</button> <button class="btn" data-act="paste">Вставити з таблиці</button></p></div>`}`;
+}
+const autosize=t=>{t.style.height='auto';t.style.height=Math.min(t.scrollHeight+2,640)+'px'};
+function ideaOf(el){const w=el.closest('.ir');const p=P(curProj);return w&&p?{w,p,x:(p.ideas||[]).find(i=>i.id===w.dataset.iid)}:{}}
+let iT=null;
+$('#view').addEventListener('input',e=>{const t=e.target;if(!t.dataset.f)return;const {w,x}=ideaOf(t);if(!x)return;
+  x[t.dataset.f]=t.value;if(t.tagName==='TEXTAREA')autosize(t);
+  if(t.dataset.f==='format')w.style.setProperty('--fc',IFC[t.value]||'#868e96');
+  if(t.dataset.f==='status')t.className='ist '+(ISC[t.value]||'is0');
+  clearTimeout(iT);iT=setTimeout(()=>save(true),400)});
+$('#view').addEventListener('click',e=>{const b=e.target.closest('.ile,.ilp');if(!b)return;const k=b.closest('.ilk');k.querySelector('.ilv').hidden=true;const t=k.querySelector('.ilx');t.hidden=false;autosize(t);t.focus()});
+$('#view').addEventListener('focusout',e=>{const t=e.target;if(!t.classList||!t.classList.contains('ilx'))return;const k=t.closest('.ilk');const v=k.querySelector('.ilv');
+  v.innerHTML=(linkChips(t.value)||'<span class="ilp">Додати посилання</span>')+'<button type="button" class="ile" aria-label="Редагувати посилання">✎</button>';t.hidden=true;v.hidden=false});
+function addIdea(){const p=P(curProj);if(!p)return;p.ideas=p.ideas||[];const x={id:uid(),format:iFmt||'Рілс',text:'',links:'',status:'Заплановано',props:''};p.ideas.push(x);save();
+  const el=document.querySelector(`.ir[data-iid="${x.id}"] .itx`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.focus({preventScroll:true})}}
+function delIdea(id){const p=P(curProj);const i=p.ideas.findIndex(x=>x.id===id);const old=p.ideas[i];p.ideas.splice(i,1);save();toast('Ідею видалено',()=>{p.ideas.splice(i,0,old);save()})}
+function ideaToPlan(id){const p=P(curProj);const x=p.ideas.find(i=>i.id===id);if(!x)return;
+  const first=(x.text||'').split('\n').find(l=>l.trim())||x.format;const t=first.trim().slice(0,120);
+  const typ=TYPES.includes(x.format)?x.format:(x.format==='Відео'?'Рілс':'Інше');
+  evForm({projectId:p.id,type:typ,title:t,notes:(x.text||'')+(x.props?'\nРеквізит: '+x.props:''),link:urls(x.links)[0]||'',status:x.status==='Змонтовано'||x.status==='Опубліковано'?'ready':x.status==='Знято'?'work':'plan',date:key(new Date())});
+  toast('Обери дату й збережи')}
+function parseTSV(t){const rows=[];let row=[],c='',q=false;t=t.replace(/\r\n?/g,'\n');
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+    else if(ch==='"'&&c===''){q=true}
+    else if(ch==='\t'){row.push(c);c=''}
+    else if(ch==='\n'){row.push(c);rows.push(row);row=[];c=''}
+    else c+=ch}
+  if(c!==''||row.length){row.push(c);rows.push(row)}
+  return rows.filter(r=>r.some(v=>v.trim()))}
+function pasteDlg(){
+  openDlg(`<h3>Вставити з таблиці</h3><p class="dq">У Google Таблиці виділи рядки з колонками <b>Формат · Опис · Посилання · Статус · Реквізит</b> (у такому порядку), скопіюй і встав сюди. Рядок із заголовками можна теж: його буде пропущено.</p>
+  <div class="f"><textarea id="tsv" rows="7" placeholder="Встав сюди скопійовані рядки"></textarea></div><p class="sub dq" id="tsvn"></p>
+  <div class="dact"><span class="sp"></span><button type="button" class="btn ghost" id="cx">Скасувати</button><button type="button" class="btn main" id="tsvok">Додати</button></div>`);
+  const prev=()=>{const r=parseTSV($('#tsv').value).filter(r=>!/формат/i.test(r[0]||''));$('#tsvn').textContent=r.length?'Знайдено рядків: '+r.length:'';return r};
+  $('#tsv').addEventListener('input',prev);$('#cx').onclick=closeDlg;
+  $('#tsvok').onclick=()=>{const rows=prev();if(!rows.length){toast('Нічого не знайдено');return}
+    const p=P(curProj);p.ideas=p.ideas||[];const snap=JSON.stringify(p.ideas);
+    const fmt=v=>IF.find(f=>f.toLowerCase()===String(v||'').trim().toLowerCase())||(/рілс|reel/i.test(v)?'Рілс':/карус/i.test(v)?'Карусель':/стор/i.test(v)?'Сторіс':/пост/i.test(v)?'Пост':/відео|video/i.test(v)?'Відео':'Інше');
+    const st=v=>IS.find(x=>x.toLowerCase()===String(v||'').trim().toLowerCase())||(/змонт/i.test(v)?'Змонтовано':/знят/i.test(v)?'Знято':/опубл/i.test(v)?'Опубліковано':'Заплановано');
+    rows.forEach(r=>p.ideas.push({id:uid(),format:fmt(r[0]),text:(r[1]||'').trim(),links:(r[2]||'').trim(),status:st(r[3]),props:(r[4]||'').trim()}));
+    closeDlg();save();toast('Додано ідей: '+rows.length,()=>{p.ideas=JSON.parse(snap);save()})};
 }
 function scriptsDlg(id){
   const e=S.events.find(x=>x.id===id);if(!e)return;
@@ -486,8 +585,9 @@ function render(){
   const focused=document.activeElement?.id==='q',pos=focused?document.activeElement.selectionStart:0;
   $('#view').innerHTML=view==='agenda'?agenda():view==='cal'?cal():view==='clients'?clients():view==='project'?plan():projects();
   if(focused){const i=$('#q');i.focus();i.setSelectionRange(pos,pos)}
+  document.querySelectorAll('#view .itx,#view .ipr').forEach(autosize);
   const v=$('#view');v.classList.remove('anim');
-  if(animNext){animNext=false;void v.offsetWidth;v.querySelectorAll('.ev,.card,.cell,.empty,.day h3,.pr').forEach((el,i)=>el.style.animationDelay=Math.min(i,24)*28+'ms');v.classList.add('anim')}
+  if(animNext){animNext=false;void v.offsetWidth;v.querySelectorAll('.ev,.card,.cell,.empty,.day h3,.pr,.ir').forEach((el,i)=>el.style.animationDelay=Math.min(i,24)*28+'ms');v.classList.add('anim')}
 }
 function moveInd(){const b=document.querySelector('#tabs button.on'),ind=$('#ind');if(!b||!ind)return;ind.style.width=b.offsetWidth+'px';ind.style.transform='translateX('+b.offsetLeft+'px)'}
 addEventListener('resize',moveInd);
@@ -628,7 +728,7 @@ $('#view').addEventListener('click',e=>{
   else if(d.ep)projForm(P(d.ep));
   else if(d.evfor){const c=C(d.evfor);evForm({clientId:c.id,projectId:c.projectId,date:key(new Date())})}
   else if(d.pv){fProj=d.pv;view='agenda';animNext=true;render()}
-  else if(d.open){curProj=d.open;view='project';pType='';planM=new Date();animNext=true;render();$('#top').scrollIntoView({block:'start'})}
+  else if(d.open){curProj=d.open;view='project';pType='';ptab='plan';iFmt='';planM=new Date();animNext=true;render();$('#top').scrollIntoView({block:'start'})}
   else if(d.st){const x=S.events.find(v=>v.id===d.st);x.status=STN[x.status||'plan'];save()}
   else if(d.ap){const x=S.events.find(v=>v.id===d.ap);x.approved=!x.approved;save()}
   else if(d.sc)scriptsDlg(d.sc);
@@ -636,6 +736,12 @@ $('#view').addEventListener('click',e=>{
   else if(d.pm){planM=new Date(planM.getFullYear(),planM.getMonth()+Number(d.pm),1);animNext=true;render()}
   else if(d.act==='back'){view='projects';animNext=true;render()}
   else if(d.act==='share')shareDlg();
+  else if(d.ptab){ptab=d.ptab;animNext=true;render()}
+  else if('ifmt' in d){iFmt=d.ifmt;animNext=true;render()}
+  else if(d.act==='addidea')addIdea();
+  else if(d.act==='paste')pasteDlg();
+  else if(d.idel)delIdea(d.idel);
+  else if(d.toplan)ideaToPlan(d.toplan);
   else if(d.act==='addplan'){const t=key(new Date()),mk=planM.getFullYear()+'-'+pad(planM.getMonth()+1);evForm({projectId:curProj,type:pType||'Сторіс',status:'plan',date:t.slice(0,7)===mk?t:mk+'-01'})}
   else if(d.act==='ev')evForm({date:key(new Date())});
   else if(d.act==='evday')evForm({date:selDay});
@@ -701,7 +807,7 @@ viewer();
 addEventListener('hashchange',()=>{if(document.body.classList.contains('viewer')||location.hash.startsWith('#share='))location.reload()});
 setStatus('local','Збережено на телефоні');
 render();
-setInterval(()=>{if(!ov.classList.contains('open')&&document.activeElement?.id!=='q')render()},60000);
+setInterval(()=>{if(!ov.classList.contains('open')&&!document.activeElement?.closest?.('#q,.ir'))render()},60000);
 
 /* offline + updates */
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
