@@ -334,6 +334,8 @@ body.viewer>.hero,body.viewer>.content,body.viewer>footer,body.viewer #upd{displ
  .ev.open .esum{border-bottom:1px solid var(--line);margin-bottom:10px}.ev.open .esum .chev{transform:rotate(180deg)}
  .ev.open .esum .st,.ev.open .esum .edn,.ev.open .esum .stt strong{display:none}
  .ev.open>.t{display:none!important}.ev.open .eb,.ev.open .acts{grid-column:1}
+ .ev.open .acts{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);justify-content:flex-start}
+ .ev.open .meta{row-gap:8px}
 }
 .tkg{font-size:12px;font-weight:700;opacity:.8;margin:8px 0 2px;letter-spacing:.01em}.tkg:first-child{margin-top:0}
 .tkg.od{color:#ffb26b;opacity:1}.tkg.apv{color:#ffd2dc}
@@ -343,7 +345,8 @@ body.viewer>.hero,body.viewer>.content,body.viewer>footer,body.viewer #upd{displ
 .tkc:hover::before{border-color:var(--lime);background:rgba(214,242,92,.25)}
 .tkb{all:unset;box-sizing:border-box;flex:1;min-width:0;display:flex;gap:12px;align-items:baseline;padding:10px 12px 10px 2px;cursor:pointer;border-radius:0 14px 14px 0}
 .tkb:focus-visible,.tkc:focus-visible{outline:3px solid var(--lime)}
-.tkb b{font-family:Unbounded,sans-serif;font-weight:500;font-size:15px;white-space:nowrap;color:var(--lime);min-width:44px}
+.tkb b{font-family:Unbounded,sans-serif;font-weight:500;font-size:15px;white-space:nowrap;color:var(--lime);min-width:48px}
+.tkb b.nt{font-family:Manrope,sans-serif;font-size:12px;font-weight:700;line-height:1.15;white-space:normal;align-self:center}
 .tkb span{min-width:0;overflow-wrap:anywhere}.tkb small{display:block;opacity:.75;font-size:12px}
 .tkm{border:0;background:none;color:#fff;opacity:.8;font-size:13px;font-weight:700;text-align:left;padding:4px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .tkap{margin-top:10px;width:100%;display:flex;align-items:center;gap:8px;min-height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:14px;padding:0 12px;cursor:pointer;text-align:left}.tkap .dot{background:#ffd2dc;width:8px;height:8px}.tkap span:last-child{margin-left:auto;opacity:.7;font-size:18px}
@@ -475,7 +478,7 @@ function band(){
   updBadge(hot);
   const dshort=k=>{const d=parse(k);return pad(d.getDate())+'.'+pad(d.getMonth()+1)};
   const item=(e,showDate)=>{const p=P(e.projectId);
-    return `<div class="tki"><button class="tkc" data-hdone="${esc(e.id)}" aria-label="Позначити виконаним" title="Виконано"></button><button class="tkb" data-hedit="${esc(e.id)}"><b>${esc(showDate?dshort(e.date):(e.time||'день'))}</b><span>${esc(e.title||'Без назви')}<small>${esc([e.type,p?.name].filter(Boolean).join(' · '))}</small></span></button></div>`};
+    return `<div class="tki"><button class="tkc" data-hdone="${esc(e.id)}" aria-label="Позначити виконаним" title="Виконано"></button><button class="tkb" data-hedit="${esc(e.id)}"><b class="${!showDate&&!e.time?'nt':''}">${showDate?esc(dshort(e.date)):e.time?esc(e.time):'весь<br>день'}</b><span>${esc(e.title||'Без назви')}<small>${esc([e.type,p?.name].filter(Boolean).join(' · '))}</small></span></button></div>`};
   const groups=[['Прострочено',over,'od',true,2],['Сьогодні',tod,'',false,3],['Завтра',tom,'',false,2]].filter(g=>g[1].length);
   const body=(groups.length?groups.map(([n,l,c,sd,lim])=>`<div class="tkg ${c}">${n} · ${l.length}</div>${l.slice(0,lim).map(e=>item(e,sd)).join('')}${l.length>lim?`<button class="tkm" data-hmore="${c||'day'}">+ ще ${l.length-lim}</button>`:''}`).join('')
     :`<div class="free">Нічого не горить: ні прострочених, ні термінових задач. Можна видихнути або взяти нового клієнта.</div>`)+(appr.length?`<button class="tkap" data-hmore="apv"><span class="dot"></span>Чекає узгодження клієнта · ${appr.length}<span>›</span></button>`:'');
