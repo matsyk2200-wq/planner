@@ -483,6 +483,8 @@ span.pubb{cursor:default;display:inline-block;line-height:22px}
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#2a0a1d;z-index:60;pointer-events:none}
 footer .wrap{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 .status.local i{background:#46e08f}
+.syc{display:flex;flex-direction:column;gap:10px;margin-top:14px}.syc .btn{flex-direction:column;align-items:flex-start;text-align:left;height:auto;padding:12px 16px;gap:2px}.syc small{font-weight:500;opacity:.75;font-size:13px}
+.sybox{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0 8px}.sybox b{flex:1 1 100%}.sybox span{flex:1;color:var(--mute);font-size:14px}
 .toast{bottom:calc(22px + env(safe-area-inset-bottom))}
 #upd{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-160%);z-index:40;display:flex;gap:12px;align-items:center;background:var(--lime);color:var(--limeInk);font-weight:700;font-size:14px;padding:8px 8px 8px 16px;border-radius:14px;box-shadow:var(--shH);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
 #upd.show{transform:translate(-50%,0)}#upd button{border:0;background:var(--limeInk);color:var(--lime);font-weight:700;border-radius:10px;min-height:34px;padding:0 14px}
@@ -638,7 +640,7 @@ function band(){
   const groups=[['Прострочено',over,'od',true,2],['Сьогодні',tod,'',false,3],['Завтра',tom,'',false,2]].filter(g=>g[1].length);
   let left=hotAll?999:4,hidden=0;
   const body=(groups.length?groups.map(([n,l,c,sd])=>{const sh=l.slice(0,Math.max(0,left));left-=sh.length;hidden+=l.length-sh.length;return sh.length?`<div class="tkg ${c}">${n} · ${l.length}</div>${sh.map(e=>item(e,sd)).join('')}`:''}).join('')+(hidden||hotAll&&hot>4?`<button class="tkm" data-hall="1">${hotAll?'Згорнути':'Показати всі · ще '+hidden}</button>`:'')
-    :`<div class="free">Нічого не горить: ні прострочених, ні термінових задач. Можна видихнути або взяти нового клієнта.</div>`)+((()=>{let lb='';try{lb=localStorage.getItem('last-backup')||''}catch(e){}const need=(S.events.length+S.projects.length)>3&&(!lb||lb<key(addD(new Date(),-14)));return need?`<button class="tkap tkbk" data-hbackup="1"><span class="dot"></span>${lb?'Остання резервна копія '+esc(dsh(lb)):'Ще не було резервної копії'} · Зробити<span>›</span></button>`:''})())+(appr.length?`<button class="tkap" data-hmore="apv"><span class="dot"></span>Чекає узгодження клієнта · ${appr.length}<span>›</span></button>`:'');
+    :`<div class="free">Нічого не горить: ні прострочених, ні термінових задач. Можна видихнути або взяти нового клієнта.</div>`)+(window.bandExtra?bandExtra():'')+((()=>{let lb='';try{lb=localStorage.getItem('last-backup')||''}catch(e){}const need=(S.events.length+S.projects.length)>3&&(!lb||lb<key(addD(new Date(),-14)));return need?`<button class="tkap tkbk" data-hbackup="1"><span class="dot"></span>${lb?'Остання резервна копія '+esc(dsh(lb)):'Ще не було резервної копії'} · Зробити<span>›</span></button>`:''})())+(appr.length?`<button class="tkap" data-hmore="apv"><span class="dot"></span>Чекає узгодження клієнта · ${appr.length}<span>›</span></button>`:'');
   const canBadge='setAppBadge' in navigator&&'Notification' in window&&Notification.permission==='default'&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone);
   const h=`<div class="lbl"><span>Гаряче</span><span>${esc(fmtShort(t))}</span></div><h2>${hot?hot+' '+plural(hot,'гаряча задача','гарячі задачі','гарячих задач'):'Усе спокійно'}</h2><div class="perf"></div>
   <div class="tk">${body}</div>${canBadge?'<button class="tkbadge" data-hbadge="1">Показувати кількість на іконці</button>':''}`;
@@ -655,6 +657,7 @@ $('#band').addEventListener('click',ev=>{const b=ev.target.closest('button');if(
   else if(d.hmore){view='agenda';fProj='';q='';if(d.hmore==='od')showPast=true;animNext=true;render();$('#top').scrollIntoView({block:'start',behavior:'smooth'})}
   else if(d.hall){hotAll=!hotAll;lastBand='';band()}
   else if(d.hbackup){$('#exp').click()}
+  else if(d.hpush){window.pushOn&&pushOn()}
   else if(d.hbadge){Notification.requestPermission().then(p=>{lastBand='';band();toast(p==='granted'?'Готово: кількість гарячих задач буде на іконці':'Без дозволу iPhone не показує цифру на іконці')}).catch(()=>{})}
 });
 const num=v=>parseFloat(String(v||'').replace(/[\s ]/g,'').replace(',','.'))||0;
@@ -1301,6 +1304,98 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     const chk=()=>reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});setInterval(chk,30*60*1000);
   }).catch(()=>{});
 }
+/* sync between devices + phone reminders (Firebase) */
+const FBC={apiKey:"AIzaSyCtbFWa5Ut5SeDJgHh9mWrIUX6ESiA69zA",authDomain:"planer-103da.firebaseapp.com",projectId:"planer-103da",storageBucket:"planer-103da.firebasestorage.app",messagingSenderId:"21554395951",appId:"1:21554395951:web:88f57642c42c93deec7fda"};
+const VAPID="BDx_fEKrfrCVKkwoxgHvSshETY3JUAm4K1aMzx7gTDeQ9pF3yWNw0dqgdSTof_Slx2vlam_HLCzmto2u_GS3eRU";
+const LOCAL_TXT='Збережено на телефоні';
+let fbApp=null,fbAuth=null,fbDb=null,fbUser=null,fbUnsub=null,fbReady=null,pushState='';
+const lsg=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},lss=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+function fbLoad(){if(window.FB)return Promise.resolve();return new Promise((ok,no)=>{const s=document.createElement('script');s.src='firebase.js';s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)})}
+function fbInit(){if(fbReady)return fbReady;fbReady=(async()=>{await fbLoad();
+  fbApp=FB.initializeApp(FBC);fbAuth=FB.getAuth(fbApp);
+  try{fbDb=FB.initializeFirestore(fbApp,{localCache:FB.persistentLocalCache({tabManager:FB.persistentMultipleTabManager()})})}catch(e){fbDb=FB.initializeFirestore(fbApp,{})}
+  await new Promise(res=>{let once=true;FB.onAuthStateChanged(fbAuth,u=>{fbUser=u;if(u)fbStart(u);else fbStop();if(once){once=false;res()}})});
+})();fbReady.catch(()=>{fbReady=null});return fbReady}
+const cnt=o=>(o.events||[]).length+(o.projects||[]).length+(o.clients||[]).length+(o.pays||[]).length;
+function merge(a,b){const o={};['projects','clients','events','subs','pays','tariffs'].forEach(k=>{const m=new Map();(a[k]||[]).forEach(x=>m.set(x.id,x));(b[k]||[]).forEach(x=>{if(!m.has(x.id))m.set(x.id,x)});o[k]=[...m.values()]});return o}
+function apply(j){try{S=norm(JSON.parse(j));lastJson=j;lss(LS,j);render()}catch(e){}}
+function fbStart(u){
+  if(fbUnsub)fbUnsub();
+  const d=FB.doc(fbDb,'users',u.uid,'planner','main');
+  ref={set:o=>FB.setDoc(d,o)};mode='cloud';lss('sync-on','1');setStatus('cloud','Синхронізація…');
+  let first=true;
+  fbUnsub=FB.onSnapshot(d,snap=>{
+    if(snap.metadata.hasPendingWrites)return;
+    if(first&&snap.metadata.fromCache&&!snap.exists())return;
+    const j=snap.exists()?snap.data().data:null;
+    if(first){first=false;
+      const mine=lsg('sync-uid')===u.uid,loc=JSON.stringify(S);
+      if(typeof j!=='string'){lss('sync-uid',u.uid);lastJson='';if(cnt(S))flush();setStatus('cloud','Збережено в хмарі')}
+      else if(j===loc||mine||!cnt(S)){lss('sync-uid',u.uid);if(j!==loc)apply(j);else lastJson=j;setStatus('cloud','Збережено в хмарі')}
+      else conflict(j,u);
+    }else if(typeof j==='string'&&j!==JSON.stringify(S)){apply(j)}
+    if(!snap.metadata.fromCache&&mode==='cloud'&&!writing)setStatus('cloud','Збережено в хмарі');
+  },err=>{setStatus('local','Хмара недоступна, дані на пристрої')});
+  pushAuto();render();
+}
+function conflict(j,u){let r={};try{r=JSON.parse(j)}catch(e){}
+  openDlg(`<h3>Об'єднати дані?</h3><p class="dq">У хмарі вже є планер (${cnt(r)} записів), і на цьому пристрої теж (${cnt(S)}). Що залишити?</p>
+  <div class="syc"><button type="button" class="btn main" data-sy="m">Об'єднати все <small>рекомендую: нічого не загубиться</small></button>
+  <button type="button" class="btn" data-sy="c">Взяти з хмари <small>дані цього пристрою буде замінено</small></button>
+  <button type="button" class="btn" data-sy="l">Залишити з цього пристрою <small>дані в хмарі буде замінено</small></button></div>`);
+  dlg.querySelectorAll('[data-sy]').forEach(b=>b.onclick=()=>{const k=b.dataset.sy;lss('sync-uid',u.uid);closeDlg();
+    if(k==='c')apply(j);else{if(k==='m')S=norm(merge(S,r));lastJson='';save();flush()}toast('Синхронізацію увімкнено')});
+}
+function fbStop(){if(fbUnsub){fbUnsub();fbUnsub=null}ref=null;mode='local';setStatus('local',LOCAL_TXT);render()}
+const AUTHERR={'auth/invalid-credential':'Невірна пошта або пароль','auth/wrong-password':'Невірна пошта або пароль','auth/user-not-found':'Такого акаунта ще немає. Натисни «Створити акаунт»','auth/email-already-in-use':'Ця пошта вже зареєстрована. Натисни «Увійти»','auth/weak-password':'Пароль має бути не коротший за 6 символів','auth/invalid-email':'Перевір адресу пошти','auth/network-request-failed':'Немає інтернету','auth/too-many-requests':'Забагато спроб. Спробуй за кілька хвилин','auth/operation-not-allowed':'Вхід через email ще не увімкнено у Firebase'};
+const authErr=e=>AUTHERR[e&&e.code]||'Не вдалося: '+((e&&e.code)||'помилка');
+/* push */
+const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ub=b=>{const p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
+async function pushSub(){const reg=await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();
+  if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ub(VAPID)});
+  const j=s.toJSON();const id=(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(j.endpoint)).then(h=>[...new Uint8Array(h)].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('')));
+  await FB.setDoc(FB.doc(fbDb,'users',fbUser.uid,'push',id),{sub:j,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'Europe/Kyiv',ua:navigator.userAgent.slice(0,160),at:new Date().toISOString()});
+  lss('push-on',fbUser.uid);pushState='on';render()}
+async function pushAuto(){if(!pushOK()||!fbUser)return;
+  if(Notification.permission==='granted'){try{await pushSub()}catch(e){pushState='err'}}
+  else pushState=Notification.permission==='denied'?'denied':'ask';render()}
+window.pushOn=async()=>{if(!pushOK()){toast(isIOS&&!standalone()?'Спершу додай планер на головний екран (Поділитися → На початковий екран)':'Цей браузер не підтримує сповіщення');return}
+  if(!fbUser){syncDlg();return}
+  try{const p=await Notification.requestPermission();if(p!=='granted'){pushState=p==='denied'?'denied':'ask';render();toast(p==='denied'?'Сповіщення заборонені в налаштуваннях телефона':'Нагадування не увімкнено');return}
+    await pushSub();toast('Нагадування увімкнено');
+    const reg=await navigator.serviceWorker.ready;reg.showNotification('Нагадування працюють 🎉',{body:'Сюди прийдуть події на завтра, оплати й підписки.',icon:'icon-192.png',badge:'icon-192.png',tag:'test'})}
+  catch(e){toast('Не вдалося увімкнути нагадування');pushState='err';render()}};
+window.bandExtra=()=>!fbUser&&!location.hash.startsWith('#share=')?`<button class="tkap tkbk" data-hpush="1"><span class="dot" style="background:#46e08f"></span>Синхронізація з комп'ютером і нагадування · Увімкнути<span>›</span></button>`:fbUser&&pushState==='ask'?`<button class="tkap tkbk" data-hpush="1"><span class="dot" style="background:#46e08f"></span>Увімкнути нагадування на телефон<span>›</span></button>`:'';
+/* dialog */
+function syncDlg(){
+  if(fbUser){const ps=pushState==='on'?'Увімкнено на цьому пристрої':pushState==='denied'?'Заборонено в налаштуваннях телефона':!pushOK()?(isIOS&&!standalone()?'Додай планер на головний екран, щоб отримувати сповіщення':'Не підтримується цим браузером'):'Вимкнено';
+    openDlg(`<h3>Синхронізація</h3><p class="dq">Увійдено як <b>${esc(fbUser.email||'')}</b>. Зміни одразу з'являються на всіх пристроях, де ти увійшла з цією поштою.</p>
+    <div class="sybox"><b>Нагадування на телефон</b><span>${esc(ps)}</span>${pushState==='on'?'':pushOK()&&pushState!=='denied'?'<button type="button" class="btn sm main" id="spu">Увімкнути</button>':''}</div>
+    <p class="note">Нагадування приходять навіть коли планер закритий: о 9:00 про події на завтра й сьогодні, оплати та списання підписок, і за годину до події з часом.</p>
+    <div class="dact"><button type="button" class="btn ghost danger" id="sout">Вийти</button><span class="sp"></span><button type="button" class="btn main" id="cx">Готово</button></div>`);
+    $('#cx').onclick=closeDlg;if($('#spu'))$('#spu').onclick=()=>{closeDlg();pushOn()};
+    $('#sout').onclick=async()=>{try{await FB.signOut(fbAuth)}catch(e){}lss('sync-on',null);closeDlg();toast('Ти вийшла. Дані залишились на цьому пристрої')};return}
+  openDlg(`<h3>Синхронізація</h3><p class="dq">Увійди з однаковою поштою на телефоні й комп'ютері, і планер буде всюди однаковим. Тоді ж на телефон приходитимуть нагадування.</p>
+  <form id="fm"><div class="f"><label for="sem">Пошта</label><input id="sem" type="email" autocomplete="username" required value="${esc(lsg('sync-email'))}"></div>
+  <div class="f"><label for="spw">Пароль</label><input id="spw" type="password" autocomplete="current-password" required minlength="6" placeholder="щонайменше 6 символів"></div>
+  <p class="note" id="serr" hidden style="color:#e8590c"></p>
+  <div class="dact"><button type="button" class="btn ghost" id="sfg">Забула пароль</button><span class="sp"></span><button type="button" class="btn" id="snew">Створити акаунт</button><button class="btn main" id="sin">Увійти</button></div></form>`);
+  const err=m=>{$('#serr').hidden=!m;$('#serr').textContent=m||''};
+  const go=async(fn)=>{const em=$('#sem').value.trim(),pw=$('#spw').value;if(!em||pw.length<6){err('Вкажи пошту й пароль (від 6 символів)');return}
+    dlg.querySelectorAll('.dact .btn').forEach(b=>b.disabled=true);err('');
+    try{await fbInit();await fn(fbAuth,em,pw);lss('sync-email',em);closeDlg();toast('Синхронізацію увімкнено');setTimeout(()=>{if(pushState==='ask')syncDlg()},900)}
+    catch(e){err(authErr(e));dlg.querySelectorAll('.dact .btn').forEach(b=>b.disabled=false)}};
+  $('#fm').onsubmit=ev=>{ev.preventDefault();go((a,e,p)=>FB.signInWithEmailAndPassword(a,e,p))};
+  $('#snew').onclick=()=>go((a,e,p)=>FB.createUserWithEmailAndPassword(a,e,p));
+  $('#sfg').onclick=async()=>{const em=$('#sem').value.trim();if(!em){err('Спершу впиши пошту');return}try{await fbInit();await FB.sendPasswordResetEmail(fbAuth,em);err('');toast('Лист для зміни пароля надіслано на '+em)}catch(e){err(authErr(e))}};
+}
+{const st=$('#status');st.setAttribute('role','button');st.tabIndex=0;st.title='Синхронізація';st.style.cursor='pointer';
+ const op=()=>{if(document.body.classList.contains('viewer'))return;(fbReady||!lsg('sync-on')?Promise.resolve():fbInit()).finally(syncDlg)};
+ st.addEventListener('click',op);st.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();op()}})}
+if(lsg('sync-on')&&!location.hash.startsWith('#share='))fbInit().catch(()=>setStatus('local',LOCAL_TXT));
+try{render()}catch(e){}
 }
 </script>
 </body>
