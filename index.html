@@ -419,6 +419,23 @@ span.pubb{cursor:default;display:inline-block;line-height:22px}
 .pkc{padding:16px;border-radius:18px;background:color-mix(in srgb,var(--tc) 12%,var(--card));border:1px solid color-mix(in srgb,var(--tc) 28%,var(--line))}.pkc b{display:block;font-family:Unbounded,sans-serif;font-weight:500;font-size:32px;color:var(--tc)}.pkc span{font-weight:600}
 .pkr .rt{order:0!important;flex:1 1 auto!important}.pkv{padding-top:40px}.pkv>.rh:first-child{margin-top:0}
 .pkr .ck{width:24px;height:24px;border-radius:7px;background:#2bb673;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.evg{position:relative;margin-bottom:10px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden}
+.evg::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--pc)}
+.egh{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:84px minmax(0,1fr) auto 18px;gap:16px;align-items:center;padding:14px 18px;cursor:pointer}
+.egh:focus-visible{outline:3px solid var(--lime);outline-offset:-3px;border-radius:18px}
+.egh .et{font-family:Unbounded,sans-serif;font-weight:500;font-size:21px;white-space:nowrap}
+.egh .et.nt{font-family:Manrope,sans-serif;font-size:12px;font-weight:600;color:var(--mute);line-height:1.2;white-space:normal}
+.egh .stt{min-width:0}.egh .stt strong{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.egh .stt small{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:var(--mute);margin-top:2px}.egh .stt i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:4px}
+.egc{font-size:12px;font-weight:700;color:var(--mute);background:color-mix(in srgb,var(--mute) 12%,transparent);border-radius:7px;padding:3px 8px;white-space:nowrap}.egc.ok{color:light-dark(#1d7a4c,#6fe0a6);background:color-mix(in srgb,#2bb673 16%,transparent)}
+.egh .chev{color:var(--mute);transition:transform .3s}.evg.open .egh .chev{transform:rotate(180deg)}
+.egb{display:none;padding:0 12px 4px 26px;border-top:1px solid var(--line);background:var(--soft)}.evg.open .egb{display:block;padding-top:10px}
+.egb .ev{box-shadow:none}.egb .ev::before{display:none}
+.ev.ing{grid-template-columns:minmax(0,1fr) auto}.ev.ing>.t{display:none!important}.ev.ing .meta .pj{display:none}
+.egh .stt small b{color:var(--ink);font-weight:700}
+@media(max-width:600px){.egh .stt small{flex-wrap:nowrap;overflow:hidden}.tyx{font-size:0}.tyx i{margin-right:0!important}.ev.ing .esum{grid-template-columns:minmax(0,1fr) auto 18px}.ev.ing .esum .et{display:none}.ev.ing.open .esum::after{grid-column:1}.ev.ing.open .esum .chev{grid-column:3}.ev.ing.open{grid-template-columns:minmax(0,1fr)}}
+.evg.done .egh .stt strong{color:var(--mute)}
+@media(max-width:600px){.egh{grid-template-columns:58px minmax(0,1fr) auto 18px;gap:10px;padding:12px 14px}.egh .et{font-size:15px}.egh .stt strong{font-size:15px}.egh .stt small{font-size:12px}.egb{padding:0 8px 2px 14px}}
 .notice{display:flex;align-items:center;gap:8px;width:100%;margin-top:14px;padding:12px 16px;border-radius:14px;border:1px solid color-mix(in srgb,#ff9f1c 35%,transparent);background:color-mix(in srgb,#ff9f1c 8%,transparent);font-size:14px;font-weight:600;text-align:left}
 .notice u{margin-left:auto;text-underline-offset:3px}
 .debt{color:light-dark(#b04a00,#ffb26b);font-weight:700}
@@ -536,7 +553,7 @@ const LS='content-planner-v1';
 
 let S={projects:[],clients:[],events:[],subs:[],pays:[]};
 let view='agenda',fProj='',q='',showPast=false,calM=new Date(),selDay=key(new Date());
-const pkgOpen=new Set(),openRows=new Set(),openAg=new Set();let ptab='plan',iFmt='',lastBand='',animNext=true,sumM=new Date(),curProj='',planM=new Date(),pType='',scT=null;
+const openGrp=new Set(),pkgOpen=new Set(),openRows=new Set(),openAg=new Set();let ptab='plan',iFmt='',lastBand='',animNext=true,sumM=new Date(),curProj='',planM=new Date(),pType='',scT=null;
 let mode='local',ref=null,lastJson='',writing=false,pending=false,wTimer=null;
 
 function norm(o){const n={projects:Array.isArray(o?.projects)?o.projects:[],clients:Array.isArray(o?.clients)?o.clients:[],events:Array.isArray(o?.events)?o.events:[],subs:Array.isArray(o?.subs)?o.subs:[],pays:Array.isArray(o?.pays)?o.pays:[]};
@@ -619,17 +636,29 @@ function match(e){
   if(!q)return true;const s=q.toLowerCase();
   return [e.title,e.notes,e.type,C(e.clientId)?.name,P(e.projectId)?.name].some(x=>(x||'').toLowerCase().includes(s));
 }
-function evRow(e){
+function evRow(e,inG){inG=inG===true;
   const p=P(e.projectId),c=C(e.clientId);
   const sk=e.status&&CT.includes(e.type)?e.status:'';const op=openAg.has(e.id);
-  return `<div class="ev ${e.done?'done':''} ${op?'open':''}" style="--pc:${esc(p?.color||'transparent')}"><button type="button" class="esum" data-atog="${esc(e.id)}" aria-expanded="${op}"><span class="et ${e.time?'':'nt'}">${e.time?esc(e.time):'весь<br>день'}${e.time&&e.timeEnd?`<small class="te">до ${esc(e.timeEnd)}</small>`:''}</span><span class="stt"><strong>${esc(e.title)}</strong><small>${e.type?`<i style="background:${TC[e.type]||'#999'}"></i>${esc(e.type)}`:''}${p?' · '+esc(p.name):''}</small></span>${e.done?'<span class="edn">✓</span>':sk?`<span class="st st-${esc(sk)}">${esc(ST[sk])}</span>`:''}<svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="t ${e.time?'':'nt'}">${esc(e.time||'весь день')}${e.timeEnd?`<small class="te">до ${esc(e.timeEnd)}</small>`:''}</div>
-  <div class="eb"><h4>${esc(e.title)}</h4><div class="meta">${stages(e).map(st=>`<span class="stg ${st.d<key(new Date())?'late':''}">${esc(st.n)} до ${esc(dsh(st.d))}</span>`).join('')}${e.type?`<span class="ty"><i style="background:${TC[e.type]||'#999'}"></i>${esc(e.type)}</span>`:''}${e.status&&CT.includes(e.type)?`<button class="st st-${esc(e.status)}" data-st="${esc(e.id)}">${esc(ST[e.status]||'')}</button>`:''}${p?.approval&&AP.includes(e.type)?apChip(e,false):''}${PUBT.includes(e.type)&&e.pub?`<button class="pubb on" data-pub="${esc(e.id)}">Опубліковано</button>`:''}${c?`<span>${esc(c.name)}</span>`:''}${p?`<span class="pj"><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.name)}</span>`:''}${num(e.price)?`<button class="pay ${e.paid?'ok':''}" data-pay="${esc(e.id)}" title="Позначити оплату">${esc(money(num(e.price)))} · ${e.paid?'оплачено':'чекаю оплату'}</button>`:''}</div>${e.notes?`<div class="note">${esc(e.notes)}</div>`:''}</div>
+  return `<div class="ev ${e.done?'done':''} ${op?'open':''} ${inG?'ing':''}" style="--pc:${esc(p?.color||'transparent')}"><button type="button" class="esum" data-atog="${esc(e.id)}" aria-expanded="${op}"><span class="et ${e.time?'':'nt'}">${e.time?esc(e.time):'весь<br>день'}${e.time&&e.timeEnd?`<small class="te">до ${esc(e.timeEnd)}</small>`:''}</span><span class="stt"><strong>${esc(e.title)}</strong><small>${e.type?`<i style="background:${TC[e.type]||'#999'}"></i>${esc(e.type)}`:''}${p&&!inG?' · '+esc(p.name):''}</small></span>${e.done?'<span class="edn">✓</span>':sk?`<span class="st st-${esc(sk)}">${esc(ST[sk])}</span>`:''}<svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="t ${e.time?'':'nt'}">${esc(e.time||'весь день')}${e.timeEnd?`<small class="te">до ${esc(e.timeEnd)}</small>`:''}</div>
+  ${inG?'':''}<div class="eb"><h4>${esc(e.title)}</h4><div class="meta">${stages(e).map(st=>`<span class="stg ${st.d<key(new Date())?'late':''}">${esc(st.n)} до ${esc(dsh(st.d))}</span>`).join('')}${e.type?`<span class="ty"><i style="background:${TC[e.type]||'#999'}"></i>${esc(e.type)}</span>`:''}${e.status&&CT.includes(e.type)?`<button class="st st-${esc(e.status)}" data-st="${esc(e.id)}">${esc(ST[e.status]||'')}</button>`:''}${p?.approval&&AP.includes(e.type)?apChip(e,false):''}${PUBT.includes(e.type)&&e.pub?`<button class="pubb on" data-pub="${esc(e.id)}">Опубліковано</button>`:''}${c?`<span>${esc(c.name)}</span>`:''}${p?`<span class="pj"><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.name)}</span>`:''}${num(e.price)?`<button class="pay ${e.paid?'ok':''}" data-pay="${esc(e.id)}" title="Позначити оплату">${esc(money(num(e.price)))} · ${e.paid?'оплачено':'чекаю оплату'}</button>`:''}</div>${e.notes?`<div class="note">${esc(e.notes)}</div>`:''}</div>
   <div class="acts"><button class="chk" data-done="${esc(e.id)}" aria-label="Виконано">${e.done?'✓':''}</button>${e.type==='Зйомка'?`<button class="btn sm" data-sc="${esc(e.id)}">Сценарії${e.scripts?.length?' · '+e.scripts.length:''}</button>`:''}${safeUrl(e.link)?`<a class="btn sm ghost ico" href="${esc(safeUrl(e.link))}" target="_blank" rel="noopener" aria-label="Відкрити посилання" title="Відкрити посилання">${LINKI}</a>`:''}<button class="btn sm" data-ics="${esc(e.id)}">В календар</button><button class="btn sm ghost" data-edit="${esc(e.id)}">Змінити</button><button class="btn sm ghost ico" data-del="${esc(e.id)}" aria-label="Видалити подію" title="Видалити"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div></div>`;
 }
+function groupList(list){
+  const out=[];list.forEach(e=>{const last=out[out.length-1];const k=e.projectId&&P(e.projectId)?e.date+'|'+e.projectId+'|'+(e.time||''):null;
+    if(k&&last&&last.k===k)last.l.push(e);else out.push({k,l:[e]})});
+  return out.map(g=>g.l.length>1?evGroup(g):evRow(g.l[0])).join('')}
+function evGroup(g){
+  const p=P(g.l[0].projectId),e0=g.l[0],op=openGrp.has(g.k),n=g.l.length,dn=g.l.filter(e=>e.done).length;
+  const types=[...new Set(g.l.map(e=>e.type||'Інше'))];
+  return `<div class="evg ${op?'open':''} ${dn===n?'done':''}" style="--pc:${esc(p.color)}"><button type="button" class="egh" data-gtog="${esc(g.k)}" aria-expanded="${op}">
+   <span class="et ${e0.time?'':'nt'}">${e0.time?esc(e0.time):'весь<br>день'}${e0.time&&e0.timeEnd?`<small class="te">до ${esc(e0.timeEnd)}</small>`:''}</span>
+   <span class="stt"><strong>${esc(p.name)}</strong><small><b>${n} ${plural(n,'задача','задачі','задач')}</b>${types.map(t=>`<span class="tyx" title="${esc(t)}"><i style="background:${TC[t]||'#999'}"></i>${esc(t)}</span>`).join('')}</small></span>
+   <span class="egc ${dn===n?'ok':''}">${dn} з ${n}</span><svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+   <div class="egb">${g.l.map(e=>evRow(e,true)).join('')}</div></div>`}
 function dayGroups(list){
   const t=key(new Date()),tm=key(addD(new Date(),1));const g={};
   list.forEach(e=>(g[e.date]=g[e.date]||[]).push(e));
-  return Object.keys(g).sort().map(k=>`<div class="day"><h3>${esc(fmtDay(k))}${k===t?'<span class="tag">сьогодні</span>':k===tm?'<span class="tag">завтра</span>':''}</h3>${g[k].sort(byTime).map(evRow).join('')}</div>`).join('');
+  return Object.keys(g).sort().map(k=>`<div class="day"><h3>${esc(fmtDay(k))}${k===t?'<span class="tag">сьогодні</span>':k===tm?'<span class="tag">завтра</span>':''}</h3>${groupList(g[k].sort(byTime))}</div>`).join('');
 }
 function agenda(){
   if(!S.events.length)return filters()+`<div class="empty"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="8" y="14" width="56" height="50" rx="10"/><path d="M8 28h56M22 8v12M50 8v12"/><path d="M28 44l6 6 12-12"/></svg><h3>Тут з'являться твої зйомки й дедлайни</h3><p>Почни з проєкту або одразу додай першу подію.</p><p><button class="btn main" data-act="ev">+ Подія</button> <button class="btn" data-act="proj">+ Проєкт</button></p></div>`;
@@ -651,7 +680,7 @@ function cal(){
   const dl=S.events.filter(e=>e.date===selDay&&match(e)).sort(byTime);
   return filters()+`<div class="calhead"><button class="btn sm" data-m="-1" aria-label="Попередній місяць">‹</button><h3>${esc(cap(first.toLocaleDateString('uk-UA',{month:'long',year:'numeric'})))}</h3><button class="btn sm" data-m="0">Сьогодні</button><button class="btn sm" data-m="1" aria-label="Наступний місяць">›</button></div>
   <div class="grid">${['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].map(w=>`<div class="wd">${w}</div>`).join('')}${cells}</div>
-  <div class="day"><h3>${esc(fmtDay(selDay))}</h3>${dl.map(evRow).join('')||'<p class="note">Подій немає.</p>'}<div class="more"><button class="btn sm" data-act="evday">+ Подія на цей день</button></div></div>`;
+  <div class="day"><h3>${esc(fmtDay(selDay))}</h3>${groupList(dl)||'<p class="note">Подій немає.</p>'}<div class="more"><button class="btn sm" data-act="evday">+ Подія на цей день</button></div></div>`;
 }
 function clients(){
   const t=key(new Date());
@@ -869,7 +898,7 @@ function render(){
   if(focused){const i=$('#q');i.focus();i.setSelectionRange(pos,pos)}
   document.querySelectorAll('#view .itx,#view .ipr').forEach(autosize);
   const v=$('#view');v.classList.remove('anim');
-  if(animNext){animNext=false;void v.offsetWidth;v.querySelectorAll('.ev,.card,.cell,.empty,.day h3,.pr,.ir').forEach((el,i)=>el.style.animationDelay=Math.min(i,24)*28+'ms');v.classList.add('anim')}
+  if(animNext){animNext=false;void v.offsetWidth;v.querySelectorAll('.evg,.day>.ev,.card,.cell,.empty,.day h3,.pr,.ir').forEach((el,i)=>el.style.animationDelay=Math.min(i,24)*28+'ms');v.classList.add('anim')}
 }
 function moveInd(){const b=document.querySelector('#tabs button.on'),ind=$('#ind');if(!b||!ind)return;ind.style.width=b.offsetWidth+'px';ind.style.transform='translateX('+b.offsetLeft+'px)';const n=$('#tabs');if(b.offsetLeft<n.scrollLeft||b.offsetLeft+b.offsetWidth>n.scrollLeft+n.clientWidth)n.scrollTo({left:b.offsetLeft-16,behavior:'smooth'})}
 addEventListener('resize',moveInd);
@@ -1036,6 +1065,7 @@ $('#view').addEventListener('click',e=>{
   else if(d.mopen){const [k,id]=d.mopen.split('~');openMoney(k,id)}
   else if(d.esub)subForm((S.subs||[]).find(v=>v.id===d.esub));
   else if(d.hpay2){const [id,k]=d.hpay2.split(':');const p=P(id);if(!p)return;p.paidK=(p.paidK||[]).concat(k);save();toast('Оплату від «'+p.name+'» отримано',()=>{p.paidK=p.paidK.filter(x=>x!==k);save()})}
+  else if(d.gtog){const w=b.closest('.evg');const o=!openGrp.has(d.gtog);o?openGrp.add(d.gtog):openGrp.delete(d.gtog);w.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
   else if(d.atog){const w=b.closest('.ev');const o=!openAg.has(d.atog);o?openAg.add(d.atog):openAg.delete(d.atog);w.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
   else if(d.tog){const w=b.closest('.ir');const o=!openRows.has(d.tog);o?openRows.add(d.tog):openRows.delete(d.tog);w.classList.toggle('open',o);b.setAttribute('aria-expanded',o);if(o)w.querySelectorAll('.itx,.ipr').forEach(autosize)}
   else if(d.act==='addidea')addRow(true);
