@@ -164,6 +164,11 @@ nav.tabs button.on{color:#fff}
 .cell .n{font-weight:700;font-size:14px}
 .cell .ds{display:flex;flex-wrap:wrap;gap:3px}
 .cell .ds .dot{width:8px;height:8px}
+.pvs{display:inline-flex;gap:2px;padding:3px;border-radius:12px;background:var(--soft);border:1px solid var(--line);margin:0 0 12px}.pvs button{border:0;background:none;min-height:34px;padding:0 14px;border-radius:9px;font-weight:700;font-size:14px;color:var(--mute)}.pvs button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.pgrid .pcell{min-height:104px}.pcell .ds{display:none}.pcl{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pce{display:block;font-size:12px;line-height:1.3;padding:2px 6px;border-radius:6px;background:color-mix(in srgb,var(--tc) 16%,transparent);border-left:3px solid var(--tc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.pce b{font-weight:700}
+.pce.dn{--tc:var(--line);color:var(--mute);text-decoration:line-through}.pcm{font-size:12px;color:var(--mute);font-weight:700;padding-left:4px}.pcell.alld .n{color:var(--mute)}
+@media(max-width:760px){.pgrid .pcell{min-height:54px}.pcell .ds{display:flex}.pcl{display:none}}
 @media(max-width:600px){.cell{min-height:54px;padding:5px;border-radius:10px}.grid{gap:3px}}
 
 /* ---------- cards ---------- */
@@ -584,6 +589,7 @@ const COLORS=['#b0164f','#e8590c','#f2b705','#2bb673','#1c7ed6','#7048e8','#d633
 const LS='content-planner-v1';
 
 let S={projects:[],clients:[],events:[],subs:[],pays:[],tariffs:[]};
+let pView='t',pSel='';try{pView=localStorage.getItem('pview')==='c'?'c':'t'}catch(e){}
 let hideDone=false;try{hideDone=localStorage.getItem('hide-done')==='1'}catch(e){}
 let view='agenda',fProj='',q='',showPast=false,calM=new Date(),selDay=key(new Date());
 const openGrp=new Set(),pkgOpen=new Set(),openRows=new Set(),openAg=new Set();let hotAll=false,ptab='plan',iFmt='',lastBand='',animNext=true,sumM=new Date(),curProj='',planM=new Date(),pType='',scT=null;
@@ -917,11 +923,24 @@ function plan(){
   ${pkgCard(p,mk)}
   <div class="calhead"><button class="btn sm" data-pm="-1" aria-label="Попередній місяць">‹</button><h3>${esc(cap(planM.toLocaleDateString('uk-UA',{month:'long',year:'numeric'})))}</h3><span class="sub">${inM.length?ready+' з '+inM.length+' готово':''}</span><button class="btn sm" data-pm="1" aria-label="Наступний місяць">›</button></div>
   ${types.length>1?`<div class="bar" style="padding-top:0"><button class="chip ${pType?'':'on'}" data-ptype="">Усе</button>${types.map(t=>`<button class="chip ${pType===t?'on':''}" data-ptype="${esc(t)}"><span class="dot" style="background:${TC[t]}"></span>${esc(t)} · ${inM.concat(und).filter(e=>e.type===t).length}</button>`).join('')}</div>`:''}
-  <div class="itable">${items.length?hd+rows(items):`<div class="empty" style="margin-top:4px"><h3>У цьому місяці ще нічого не заплановано</h3><p>Додай рядок або постав дату ідеї нижче.</p></div>`}</div>
-  <div class="more" style="justify-content:flex-start"><button class="btn sm" data-act="addrow">+ Рядок у план</button></div>
+  <div class="pvs" role="group" aria-label="Вигляд плану"><button class="${pView==='t'?'on':''}" data-pview="t" aria-pressed="${pView==='t'}">Таблиця</button><button class="${pView==='c'?'on':''}" data-pview="c" aria-pressed="${pView==='c'}">Календар</button></div>
+  ${pView==='c'?pcal(p,items,mk):`<div class="itable">${items.length?hd+rows(items):`<div class="empty" style="margin-top:4px"><h3>У цьому місяці ще нічого не заплановано</h3><p>Додай рядок або постав дату ідеї нижче.</p></div>`}</div>
+  <div class="more" style="justify-content:flex-start"><button class="btn sm" data-act="addrow">+ Рядок у план</button></div>`}
   <div class="ideas-h"><h3>Ідеї без дати${und.length?' · '+und.length:''}</h3><span class="sub">Постав дату, і ідея перейде в план</span><button class="btn sm ghost" data-act="paste">Вставити з таблиці</button><button class="btn sm" data-act="addidea">+ Ідея</button></div>
   <div class="itable">${ideas.length?hd.replace('<span>Дата</span>','<span>Дата</span>')+rows(ideas):`<p class="note" style="padding:6px 2px">Тут можна збирати ідеї, сценарії й референси наперед. Або перенеси свою таблицю кнопкою «Вставити з таблиці».</p>`}</div>`;
 }
+function pcal(p,items,mk){
+  const y=planM.getFullYear(),m=planM.getMonth(),first=new Date(y,m,1),start=addD(first,-((first.getDay()+6)%7)),t=key(new Date());
+  if(!pSel||pSel.slice(0,7)!==mk)pSel=t.slice(0,7)===mk?t:(items[0]?.date||key(first));
+  let cells='';
+  for(let i=0;i<42;i++){const d=addD(start,i),k=key(d);if(i>=35&&d.getMonth()!==m)break;
+    const ev=items.filter(e=>e.date===k);
+    cells+=`<button class="cell pcell ${d.getMonth()!==m?'out':''} ${k===t?'today':''} ${k===pSel?'sel':''} ${ev.length&&ev.every(e=>e.done)?'alld':''}" data-pday="${k}" aria-label="${esc(fmtDay(k))}${ev.length?', '+ev.length+' '+plural(ev.length,'задача','задачі','задач'):''}"><span class="n">${d.getDate()}</span>
+     <span class="ds">${ev.slice(0,8).map(e=>`<span class="dot" style="background:${e.done?'var(--line)':TC[e.type]||'#999'}"></span>`).join('')}</span>
+     <span class="pcl">${ev.slice(0,3).map(e=>`<span class="pce ${e.done?'dn':''}" style="--tc:${TC[e.type]||'#999'}">${e.time?`<b>${esc(e.time)}</b> `:''}${esc(e.title||e.type||'')}</span>`).join('')}${ev.length>3?`<span class="pcm">+${ev.length-3}</span>`:''}</span></button>`}
+  const dl=items.filter(e=>e.date===pSel);
+  return `<div class="grid pgrid">${['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].map(w=>`<div class="wd">${w}</div>`).join('')}${cells}</div>
+  <div class="day"><h3>${esc(fmtDay(pSel))}</h3>${groupList(dl)||'<p class="note">У цей день нічого не заплановано.</p>'}<div class="more"><button class="btn sm" data-pevday="${esc(pSel)}">+ Задача на цей день</button></div></div>`}
 function prow(e,p,same){
   const u=safeUrl(e.link);const k=ST[e.status]?e.status:'plan';
   const dd=e.date?parse(e.date):null;
@@ -1150,6 +1169,9 @@ $('#view').addEventListener('click',e=>{
   else if(d.act==='clean'){const t=key(new Date());removeEvents(x=>x.date<t&&x.done,n=>'Видалено '+n+' '+plural(n,'виконану подію','виконані події','виконаних подій'))}
   else if(d.ics){const x=S.events.find(v=>v.id===d.ics);saveFile('podiya-'+x.date+'.ics',ics([x]))}
   else if(d.day){selDay=d.day;render()}
+  else if(d.pday){pSel=d.pday;render()}
+  else if(d.pview){pView=d.pview;try{localStorage.setItem('pview',pView)}catch(e){}render()}
+  else if(d.pevday){evForm({date:d.pevday,projectId:curProj})}
   else if(d.m){if(d.m==='0'){calM=new Date();selDay=key(new Date())}else calM=new Date(calM.getFullYear(),calM.getMonth()+Number(d.m),1);animNext=true;render()}
   else if(d.ec)clientForm(C(d.ec));
   else if(d.ep)projForm(P(d.ep));
