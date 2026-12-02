@@ -19,4 +19,3 @@ jobs:
       - run: node scripts/remind.mjs
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
-          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}

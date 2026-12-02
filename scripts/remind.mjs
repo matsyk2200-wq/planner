@@ -3,18 +3,24 @@
 // і надсилає push-сповіщення на підписані пристрої.
 import admin from 'firebase-admin';
 import webpush from 'web-push';
+import crypto from 'node:crypto';
 
-const VAPID_PUBLIC = 'BDx_fEKrfrCVKkwoxgHvSshETY3JUAm4K1aMzx7gTDeQ9pF3yWNw0dqgdSTof_Slx2vlam_HLCzmto2u_GS3eRU';
 const DIGEST_HOUR = 9;          // о котрій приходить ранкове нагадування (місцевий час)
 const BEFORE_MIN = 60;          // за скільки хвилин до події з часом
 const SITE = 'https://matsyk2200-wq.github.io/planner/';
 
-if (!process.env.FIREBASE_SA || !process.env.VAPID_PRIVATE) {
-  console.log('Секрети FIREBASE_SA або VAPID_PRIVATE ще не додані — пропускаю.');
+if (!process.env.FIREBASE_SA) {
+  console.log('Секрет FIREBASE_SA ще не додано — пропускаю.');
   process.exit(0);
 }
-admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.FIREBASE_SA)) });
-webpush.setVapidDetails('mailto:noreply@planer.app', VAPID_PUBLIC, process.env.VAPID_PRIVATE);
+const SA = JSON.parse(process.env.FIREBASE_SA);
+admin.initializeApp({ credential: admin.credential.cert(SA) });
+// Ключі для push виводяться зі службового ключа, тож окремий секрет не потрібен і вони завжди однакові.
+const b64u = b => Buffer.from(b).toString('base64url');
+const ecdh = crypto.createECDH('prime256v1');
+for (let i = 0; ; i++) { try { ecdh.setPrivateKey(crypto.createHash('sha256').update(SA.private_key + '|vapid|' + i).digest()); break; } catch { if (i > 5) throw new Error('vapid'); } }
+const VAPID_PUBLIC = b64u(ecdh.getPublicKey()), VAPID_PRIVATE = b64u(ecdh.getPrivateKey());
+webpush.setVapidDetails('mailto:noreply@planer.app', VAPID_PUBLIC, VAPID_PRIVATE);
 const db = admin.firestore();
 
 const pad = n => String(n).padStart(2, '0');
@@ -91,6 +97,9 @@ function build(S, now, sent) {
 const users = await db.collection('users').listDocuments();
 let total = 0;
 for (const u of users) {
+  // публічний ключ для підписки: застосунок читає його зі свого розділу
+  const vref = u.collection('meta').doc('vapid');
+  if ((await vref.get()).get('pub') !== VAPID_PUBLIC) await vref.set({ pub: VAPID_PUBLIC });
   const subsSnap = await u.collection('push').get();
   if (subsSnap.empty) continue;
   const planSnap = await u.collection('planner').doc('main').get();
