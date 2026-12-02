@@ -103,13 +103,14 @@ for (const u of users) {
   const subsSnap = await u.collection('push').get();
   if (subsSnap.empty) continue;
   const planSnap = await u.collection('planner').doc('main').get();
-  if (!planSnap.exists) continue;
-  let S; try { S = JSON.parse(planSnap.get('data') || '{}'); } catch { continue; }
+  let S = {}; try { S = JSON.parse((planSnap.exists && planSnap.get('data')) || '{}'); } catch { S = {}; }
+  console.log('Користувач: пристроїв з нагадуваннями', subsSnap.size);
   const metaRef = u.collection('meta').doc('push');
   const meta = (await metaRef.get()).data() || {}; const sent = meta.sent || {};
   const tz = subsSnap.docs[0].get('tz') || 'Europe/Kyiv';
   let now; try { now = localNow(tz); } catch { now = localNow('Europe/Kyiv'); }
   const { out, badge } = build(S, now, sent);
+  if (process.env.TEST_PUSH) out.unshift({ k: 'test:' + Date.now(), title: 'Тест нагадувань ✅', body: 'Якщо ти це бачиш, нагадування на телефон працюють. О 9:00 прийдуть події на завтра, оплати й підписки.', tag: 'test' });
   for (const n of out) {
     sent[n.k] = new Date().toISOString();
     if (n.skip) continue;
@@ -127,4 +128,4 @@ for (const u of users) {
   for (const k of Object.keys(sent)) if (Date.parse(sent[k]) < cut) delete sent[k];
   await metaRef.set({ sent, at: new Date().toISOString() });
 }
-console.log('Надіслано сповіщень:', total);
+console.log('Користувачів:', users.length, '· надіслано сповіщень:', total);

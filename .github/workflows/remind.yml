@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
+    inputs:
+      test:
+        description: 'Надіслати тестове сповіщення зараз'
+        type: boolean
+        default: true
 concurrency: remind
 jobs:
   remind:
@@ -19,3 +24,4 @@ jobs:
       - run: node scripts/remind.mjs
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          TEST_PUSH: ${{ github.event_name == 'workflow_dispatch' && inputs.test && '1' || '' }}
