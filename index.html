@@ -368,6 +368,25 @@ body.viewer>.hero,body.viewer>.content,body.viewer>footer,body.viewer #upd{displ
 .rr{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--tc) 9%,var(--card));border:1px solid color-mix(in srgb,var(--tc) 22%,var(--line))}
 .rr b{font-family:Unbounded,sans-serif;font-weight:500;font-size:15px;min-width:52px}.rr .rt{flex:1 1 180px;min-width:0;font-weight:600}.rr .st{line-height:22px}
 @media(max-width:600px){.rfr{grid-template-columns:100px minmax(0,1fr) 52px}.rr .rt{flex-basis:100%;order:3}}
+.te{display:block;font-size:11px;font-family:Manrope,sans-serif;font-weight:600;color:var(--mute);white-space:nowrap}
+.trng{display:flex;align-items:center;gap:6px}.trng input{flex:1;min-width:0}.trng span{color:var(--mute)}
+.pubb{border:1px dashed var(--line);background:transparent;color:var(--mute);border-radius:8px;padding:2px 9px;font-size:13px;font-weight:700;min-height:28px;white-space:nowrap;cursor:pointer}
+.pubb.on{border:1px solid transparent;background:color-mix(in srgb,#7048e8 16%,transparent);color:light-dark(#5f3dc4,#b197fc)}
+span.pubb{cursor:default;display:inline-block;line-height:22px}
+.fs{border:1px solid var(--line);border-radius:16px;padding:10px 14px 4px;margin:4px 0 12px}.fs legend{font-weight:700;font-size:14px;padding:0 6px}
+.hint2{font-size:12px;color:var(--mute)}
+.paychip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700;padding:6px 6px 6px 10px;border-radius:12px;background:color-mix(in srgb,#2bb673 12%,transparent);color:light-dark(#1d7a4c,#6fe0a6);position:relative;z-index:1}
+.paychip>span{width:20px;height:20px;border-radius:50%;background:#2bb673;color:#fff;display:grid;place-items:center;font-size:12px;flex:none}.paychip.today>span{background:#e0a800}.paychip.late>span{background:#ff6b2c}
+.paychip.today{background:color-mix(in srgb,#f2b705 18%,transparent);color:light-dark(#8a6400,#ffd45c)}.paychip.late{background:color-mix(in srgb,#ff6b2c 16%,transparent);color:light-dark(#c2410c,#ffb07c)}
+.paychip .btn{margin-left:auto;min-height:30px}
+.tkn{cursor:default}.tkn::before{border-style:dashed;opacity:.5}
+.tks.tkp{background:rgba(111,224,166,.2);color:#8ff0bf}.tks.tku{background:rgba(177,151,252,.22);color:#d0bfff}
+.fin .s2{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);grid-template-columns:repeat(2,minmax(0,1fr))}.neg{color:light-dark(#c2410c,#ffb07c)}
+.frow{display:grid;grid-template-columns:170px minmax(0,1fr) auto auto;gap:12px;align-items:center}.frow span{display:flex;align-items:center;gap:7px;font-weight:600;overflow-wrap:anywhere}.frow span i{width:10px;height:10px;border-radius:3px;flex:none}.frow .meter{margin:0}.frow b{font-size:14px;white-space:nowrap}
+.okp{font-size:13px;font-weight:700;color:light-dark(#1d7a4c,#6fe0a6);white-space:nowrap}
+.subr{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}.subr .sub2{font-size:13px;color:var(--mute)}.subr .nx{font-size:13px;color:var(--mute);white-space:nowrap}.subr .nx.soon{color:light-dark(#c2410c,#ffb07c);font-weight:700}
+.rr .am{font-family:Unbounded,sans-serif;font-weight:500;font-size:15px;white-space:nowrap;margin-left:auto}
+@media(max-width:600px){.subr .rt{order:0!important;flex:1 1 100%!important}.frow{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.frow .meter{grid-column:1/-1;order:3}.frow .btn,.frow .okp{grid-column:1/-1;order:4;justify-self:start}}
 .notice{display:flex;align-items:center;gap:8px;width:100%;margin-top:14px;padding:12px 16px;border-radius:14px;border:1px solid color-mix(in srgb,#ff9f1c 35%,transparent);background:color-mix(in srgb,#ff9f1c 8%,transparent);font-size:14px;font-weight:600;text-align:left}
 .notice u{margin-left:auto;text-underline-offset:3px}
 .debt{color:light-dark(#b04a00,#ffb26b);font-weight:700}
@@ -377,7 +396,7 @@ body.viewer>.hero,body.viewer>.content,body.viewer>footer,body.viewer #upd{displ
 .sumn span{display:block;font-size:13px;color:var(--mute)}.sumn strong{font-family:Unbounded,sans-serif;font-weight:500;font-size:clamp(16px,3vw,22px);white-space:nowrap}
 .meter{height:8px;border-radius:5px;background:var(--line);margin-top:14px;overflow:hidden}.meter i{display:block;height:100%;background:#2bb673;border-radius:5px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .tg{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;margin-bottom:12px;padding-top:22px;cursor:pointer}.tg input{width:22px;height:22px;accent-color:var(--berry)}
-@media(max-width:600px){nav.tabs{display:flex;width:100%}nav.tabs button{flex:1 1 0;padding:0 6px;font-size:14px}}
+@media(max-width:600px){nav.tabs{display:flex;width:100%}nav.tabs button{flex:none;padding:0 12px;font-size:14px}nav.tabs{scrollbar-width:none}nav.tabs::-webkit-scrollbar{display:none}}
 .hero .wrap{padding-top:calc(clamp(22px,4vw,40px) + env(safe-area-inset-top))}
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#2a0a1d;z-index:60;pointer-events:none}
 footer .wrap{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
@@ -415,6 +434,7 @@ footer .wrap{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
     <button data-v="cal">Календар</button>
     <button data-v="clients">Клієнти</button>
     <button data-v="projects">Проєкти</button>
+    <button data-v="money">Фінанси</button>
   </nav>
   <div id="view"></div>
 </div>
@@ -450,18 +470,32 @@ const stages=e=>e.done?[]:[['shot',e.dShot,'Зняти','зйомка',2],['edit
 const dsh=k=>{const d=parse(k);return pad(d.getDate())+'.'+pad(d.getMonth()+1)};
 const apS=e=>e.approved?'ok':e.needAp?'need':'none';
 const apChip=(e,showNone)=>{const k=apS(e);if(k==='none'&&!showNone)return'';return `<button class="ap ${k==='ok'?'yes':k==='none'?'none':''}" data-ap="${esc(e.id)}" title="Натисни, щоб змінити">${k==='ok'?'Узгоджено':k==='need'?'Не узгоджено':'+ узгодження'}</button>`};
+const PUBT=['Сторіс','Рілс','Карусель','Пост','Публікація'];
+const tmr=e=>e.time?e.time+(e.timeEnd?'–'+e.timeEnd:''):'';
+const mkD=(y,m,d)=>new Date(y,m,Math.min(d,new Date(y,m+1,0).getDate()));
+const PER={m:'щомісяця',y:'щороку',once:'разово'};
+function occAt(anchor,per,i){const a=parse(anchor);return per==='y'?mkD(a.getFullYear()+i,a.getMonth(),a.getDate()):mkD(a.getFullYear(),a.getMonth()+i,a.getDate())}
+function nextOcc(anchor,per,from){if(!anchor)return'';if(per==='once')return anchor;let i=0;while(key(occAt(anchor,per,i))<from&&i<1200)i++;return key(occAt(anchor,per,i))}
+function occInMonth(anchor,per,mk){if(!anchor)return null;if(per==='once')return anchor.slice(0,7)===mk?anchor:null;if(anchor.slice(0,7)>mk)return null;
+  const [y,m]=mk.split('-').map(Number),a=parse(anchor);if(per==='y'&&a.getMonth()!==m-1)return null;return key(mkD(y,m-1,a.getDate()))}
+const payKey=(p,d)=>(p.payPer||'m')==='once'?'once':(p.payPer==='y'?d.slice(0,4):d.slice(0,7));
+function payDue(p){if(!num(p.fee)||!p.payDate)return null;const per=p.payPer||'m',paid=p.paidK||[],t=key(new Date());
+  if(per==='once')return paid.includes('once')?null:{d:p.payDate,k:'once'};
+  let i=0;while(key(occAt(p.payDate,per,i))<t&&i<1200)i++;
+  for(let j=Math.max(0,i-3);j<=i+1;j++){const d=key(occAt(p.payDate,per,j));const k=payKey(p,d);if(!paid.includes(k))return{d,k}}
+  return null}
 const ST={plan:'Заплановано',work:'В розробці',shot:'Знято',edited:'Змонтовано',ready:'Готово'},STN={plan:'work',work:'shot',shot:'edited',edited:'ready',ready:'plan'};
 const safeUrl=u=>{u=String(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;return /^https:\/\/[^\s<>"']+$/i.test(u)?u:''};
 const LINKI='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
 const COLORS=['#b0164f','#e8590c','#f2b705','#2bb673','#1c7ed6','#7048e8','#d6336c','#495057'];
 const LS='content-planner-v1';
 
-let S={projects:[],clients:[],events:[]};
+let S={projects:[],clients:[],events:[],subs:[]};
 let view='agenda',fProj='',q='',showPast=false,calM=new Date(),selDay=key(new Date());
 const openRows=new Set(),openAg=new Set();let ptab='plan',iFmt='',lastBand='',animNext=true,sumM=new Date(),curProj='',planM=new Date(),pType='',scT=null;
 let mode='local',ref=null,lastJson='',writing=false,pending=false,wTimer=null;
 
-function norm(o){const n={projects:Array.isArray(o?.projects)?o.projects:[],clients:Array.isArray(o?.clients)?o.clients:[],events:Array.isArray(o?.events)?o.events:[]};
+function norm(o){const n={projects:Array.isArray(o?.projects)?o.projects:[],clients:Array.isArray(o?.clients)?o.clients:[],events:Array.isArray(o?.events)?o.events:[],subs:Array.isArray(o?.subs)?o.subs:[]};
   const sm={'Заплановано':'plan','Знято':'shot','Змонтовано':'edited','Опубліковано':'ready'};
   n.projects.forEach(p=>{if(Array.isArray(p.ideas)&&p.ideas.length){p.ideas.forEach(x=>{const lines=String(x.text||'').split('\n');const i=lines.findIndex(l=>l.trim());
     n.events.push({id:x.id||Math.random().toString(36).slice(2),title:(i<0?(x.format||'Ідея'):lines[i].trim()).slice(0,140),notes:i<0?'':lines.slice(i+1).join('\n').trim(),date:'',time:'',projectId:p.id,clientId:'',type:x.format==='Відео'?'Рілс':(x.format||'Інше'),status:sm[x.status]||'plan',refs:x.links||'',props:x.props||'',done:false})})}
@@ -493,13 +527,19 @@ function band(){
   const t=key(new Date()),tm=key(addD(new Date(),1));
   const und=e=>e.date&&!e.done;
   const ent=[];S.events.forEach(e=>{if(und(e))ent.push({e,d:e.date});stages(e).forEach(st=>ent.push({e,d:st.d,st}))});
-  ent.sort((a,b)=>(a.d+(a.st?'0':(a.e.time||'99'))).localeCompare(b.d+(b.st?'0':(b.e.time||'99'))));
+  S.projects.forEach(p=>{const pd=payDue(p);if(pd&&pd.d<=tm)ent.push({pay:p,d:pd.d,k:pd.k})});
+  (S.subs||[]).forEach(x=>{const d=nextOcc(x.date,x.per||'m',t);if(d&&d<=tm)ent.push({sub:x,d})});
+  const sk=x=>x.d+(x.e?(x.st?'1':(x.e.time||'99')):'0');
+  ent.sort((a,b)=>sk(a).localeCompare(sk(b)));
   const over=ent.filter(x=>x.d<t),tod=ent.filter(x=>x.d===t),tom=ent.filter(x=>x.d===tm);
   const appr=S.events.filter(e=>und(e)&&e.date>=t&&e.needAp&&!e.approved&&AP.includes(e.type)&&P(e.projectId)?.approval).sort(byTime);
   const hot=over.length+tod.length+tom.length;
   updBadge(hot);
   const dshort=k=>{const d=parse(k);return pad(d.getDate())+'.'+pad(d.getMonth()+1)};
-  const item=(x,showDate)=>{const e=x.e,p=P(e.projectId),st=x.st;
+  const item=(x,showDate)=>{
+    if(x.pay||x.sub){const o=x.pay||x.sub,isP=!!x.pay;
+      return `<div class="tki">${isP?`<button class="tkc" data-hpay="${esc(o.id)}:${esc(x.k)}" aria-label="Позначити оплаченим" title="Оплачено"></button>`:'<span class="tkc tkn" aria-hidden="true"></span>'}<button class="tkb" ${isP?`data-hproj="${esc(o.id)}"`:`data-hsub="${esc(o.id)}"`}><b class="${showDate?'':'nt'}">${showDate?esc(dshort(x.d)):isP?'оплата':'списання'}</b><span><em class="tks ${isP?'tkp':'tku'}">${isP?'Оплата':'Підписка'}</em> ${esc(o.name)} · ${esc(money(num(isP?o.fee:o.amount)))}<small>${isP?'клієнт має оплатити':'автосписання'}${showDate?'':' · '+esc(dshort(x.d))}</small></span></button></div>`}
+    const e=x.e,p=P(e.projectId),st=x.st;
     return `<div class="tki"><button class="tkc" ${st?`data-hstage="${esc(e.id)}:${st.k}"`:`data-hdone="${esc(e.id)}"`} aria-label="${st?st.v+': позначити виконаним':'Позначити виконаним'}" title="Виконано"></button><button class="tkb" data-hedit="${esc(e.id)}"><b class="${!showDate&&(st||!e.time)?'nt':''}">${showDate?esc(dshort(x.d)):st?'дедлайн':e.time?esc(e.time):'весь<br>день'}</b><span>${st?`<em class="tks">${esc(st.v)}</em> `:''}${esc(e.title||'Без назви')}<small>${esc([e.type,p?.name].filter(Boolean).join(' · '))}${st?' · публікація '+esc(e.date?dshort(e.date):'без дати'):''}</small></span></button></div>`};
   const groups=[['Прострочено',over,'od',true,2],['Сьогодні',tod,'',false,3],['Завтра',tom,'',false,2]].filter(g=>g[1].length);
   const body=(groups.length?groups.map(([n,l,c,sd,lim])=>`<div class="tkg ${c}">${n} · ${l.length}</div>${l.slice(0,lim).map(e=>item(e,sd)).join('')}${l.length>lim?`<button class="tkm" data-hmore="${c||'day'}">+ ще ${l.length-lim}</button>`:''}`).join('')
@@ -511,7 +551,10 @@ function band(){
 }
 function updBadge(n){try{if(!('setAppBadge' in navigator))return;(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}catch(e){}}
 $('#band').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.hstage){const [id,k]=d.hstage.split(':');const x=S.events.find(v=>v.id===id);if(!x)return;const old=x.status;x.status=k;save();toast((k==='shot'?'Знято: ':'Змонтовано: ')+(x.title||''),()=>{x.status=old;save()})}
+  if(d.hpay){const [id,k]=d.hpay.split(':');const p=P(id);if(!p)return;p.paidK=(p.paidK||[]).concat(k);save();toast('Оплату від «'+p.name+'» отримано',()=>{p.paidK=p.paidK.filter(x=>x!==k);save()})}
+  else if(d.hproj){const p=P(d.hproj);if(p)projForm(p)}
+  else if(d.hsub){const x=(S.subs||[]).find(v=>v.id===d.hsub);if(x)subForm(x)}
+  else if(d.hstage){const [id,k]=d.hstage.split(':');const x=S.events.find(v=>v.id===id);if(!x)return;const old=x.status;x.status=k;save();toast((k==='shot'?'Знято: ':'Змонтовано: ')+(x.title||''),()=>{x.status=old;save()})}
   else if(d.hdone){const x=S.events.find(v=>v.id===d.hdone);if(!x)return;x.done=true;save();toast('Виконано: '+(x.title||''),()=>{x.done=false;save()})}
   else if(d.hedit)evForm(S.events.find(v=>v.id===d.hedit));
   else if(d.hmore){view='agenda';fProj='';q='';if(d.hmore==='od')showPast=true;animNext=true;render();$('#top').scrollIntoView({block:'start',behavior:'smooth'})}
@@ -533,8 +576,8 @@ function match(e){
 function evRow(e){
   const p=P(e.projectId),c=C(e.clientId);
   const sk=e.status&&CT.includes(e.type)?e.status:'';const op=openAg.has(e.id);
-  return `<div class="ev ${e.done?'done':''} ${op?'open':''}" style="--pc:${esc(p?.color||'transparent')}"><button type="button" class="esum" data-atog="${esc(e.id)}" aria-expanded="${op}"><span class="et ${e.time?'':'nt'}">${e.time?esc(e.time):'весь<br>день'}</span><span class="stt"><strong>${esc(e.title)}</strong><small>${e.type?`<i style="background:${TC[e.type]||'#999'}"></i>${esc(e.type)}`:''}${p?' · '+esc(p.name):''}</small></span>${e.done?'<span class="edn">✓</span>':sk?`<span class="st st-${esc(sk)}">${esc(ST[sk])}</span>`:''}<svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="t ${e.time?'':'nt'}">${esc(e.time||'весь день')}</div>
-  <div class="eb"><h4>${esc(e.title)}</h4><div class="meta">${stages(e).map(st=>`<span class="stg ${st.d<key(new Date())?'late':''}">${esc(st.n)} до ${esc(dsh(st.d))}</span>`).join('')}${e.type?`<span class="ty"><i style="background:${TC[e.type]||'#999'}"></i>${esc(e.type)}</span>`:''}${e.status&&CT.includes(e.type)?`<button class="st st-${esc(e.status)}" data-st="${esc(e.id)}">${esc(ST[e.status]||'')}</button>`:''}${p?.approval&&AP.includes(e.type)?apChip(e,false):''}${c?`<span>${esc(c.name)}</span>`:''}${p?`<span class="pj"><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.name)}</span>`:''}${num(e.price)?`<button class="pay ${e.paid?'ok':''}" data-pay="${esc(e.id)}" title="Позначити оплату">${esc(money(num(e.price)))} · ${e.paid?'оплачено':'чекаю оплату'}</button>`:''}</div>${e.notes?`<div class="note">${esc(e.notes)}</div>`:''}</div>
+  return `<div class="ev ${e.done?'done':''} ${op?'open':''}" style="--pc:${esc(p?.color||'transparent')}"><button type="button" class="esum" data-atog="${esc(e.id)}" aria-expanded="${op}"><span class="et ${e.time?'':'nt'}">${e.time?esc(e.time):'весь<br>день'}${e.time&&e.timeEnd?`<small class="te">до ${esc(e.timeEnd)}</small>`:''}</span><span class="stt"><strong>${esc(e.title)}</strong><small>${e.type?`<i style="background:${TC[e.type]||'#999'}"></i>${esc(e.type)}`:''}${p?' · '+esc(p.name):''}</small></span>${e.done?'<span class="edn">✓</span>':sk?`<span class="st st-${esc(sk)}">${esc(ST[sk])}</span>`:''}<svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="t ${e.time?'':'nt'}">${esc(e.time||'весь день')}${e.timeEnd?`<small class="te">до ${esc(e.timeEnd)}</small>`:''}</div>
+  <div class="eb"><h4>${esc(e.title)}</h4><div class="meta">${stages(e).map(st=>`<span class="stg ${st.d<key(new Date())?'late':''}">${esc(st.n)} до ${esc(dsh(st.d))}</span>`).join('')}${e.type?`<span class="ty"><i style="background:${TC[e.type]||'#999'}"></i>${esc(e.type)}</span>`:''}${e.status&&CT.includes(e.type)?`<button class="st st-${esc(e.status)}" data-st="${esc(e.id)}">${esc(ST[e.status]||'')}</button>`:''}${p?.approval&&AP.includes(e.type)?apChip(e,false):''}${PUBT.includes(e.type)?`<button class="pubb ${e.pub?'on':''}" data-pub="${esc(e.id)}">${e.pub?'Опубліковано':'Не опубліковано'}</button>`:''}${c?`<span>${esc(c.name)}</span>`:''}${p?`<span class="pj"><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.name)}</span>`:''}${num(e.price)?`<button class="pay ${e.paid?'ok':''}" data-pay="${esc(e.id)}" title="Позначити оплату">${esc(money(num(e.price)))} · ${e.paid?'оплачено':'чекаю оплату'}</button>`:''}</div>${e.notes?`<div class="note">${esc(e.notes)}</div>`:''}</div>
   <div class="acts"><button class="chk" data-done="${esc(e.id)}" aria-label="Виконано">${e.done?'✓':''}</button>${e.type==='Зйомка'?`<button class="btn sm" data-sc="${esc(e.id)}">Сценарії${e.scripts?.length?' · '+e.scripts.length:''}</button>`:''}${safeUrl(e.link)?`<a class="btn sm ghost ico" href="${esc(safeUrl(e.link))}" target="_blank" rel="noopener" aria-label="Відкрити посилання" title="Відкрити посилання">${LINKI}</a>`:''}<button class="btn sm" data-ics="${esc(e.id)}">В календар</button><button class="btn sm ghost" data-edit="${esc(e.id)}">Змінити</button><button class="btn sm ghost ico" data-del="${esc(e.id)}" aria-label="Видалити подію" title="Видалити"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div></div>`;
 }
 function dayGroups(list){
@@ -581,10 +624,55 @@ function projects(){
   const pm=id=>me.filter(e=>e.projectId===id).reduce((a,e)=>a+num(e.price),0);
   const sum=`<div class="sum"><div class="sumh"><button class="btn sm ghost" data-sm="-1" aria-label="Попередній місяць">‹</button><b>${esc(cap(sumM.toLocaleDateString('uk-UA',{month:'long',year:'numeric'})))}</b><button class="btn sm ghost" data-sm="1" aria-label="Наступний місяць">›</button></div>
    ${plan?`<div class="sumn"><div><span>Заплановано</span><strong>${esc(money(plan))}</strong></div><div><span>Оплачено</span><strong>${esc(money(paid))}</strong></div><div><span>Очікується</span><strong>${esc(money(plan-paid))}</strong></div></div><div class="meter"><i style="width:${Math.round(paid/plan*100)}%"></i></div>`:'<div class="sub">У цьому місяці ще немає подій з оплатою.</div>'}</div>`;
-  return `<div class="bar"><button class="btn main sm" data-act="proj">+ Проєкт</button></div>`+(S.projects.length||plan?sum:'')+(S.projects.length?`<div class="cards">${S.projects.map(p=>{const up=S.events.filter(e=>e.projectId===p.id&&e.date>=t&&!e.done).length;const cl=S.clients.filter(c=>c.projectId===p.id).length;
-    return `<div class="card" style="--pc:${esc(p.color)}"><h4 class="op" data-open="${esc(p.id)}"><span class="dot" style="background:${esc(p.color)};width:14px;height:14px"></span>${esc(p.name)}</h4>${p.notes?`<div class="sub">${esc(p.notes)}</div>`:''}<div class="sub">${up} ${plural(up,'запланована подія','заплановані події','запланованих подій')} · ${cl} ${plural(cl,'клієнт','клієнти','клієнтів')}</div>${pm(p.id)?`<div class="sub">За місяць: ${esc(money(pm(p.id)))}</div>`:''}
+  return `<div class="bar"><button class="btn main sm" data-act="proj">+ Проєкт</button></div>`+(S.projects.length?`<div class="cards">${S.projects.map(p=>{const up=S.events.filter(e=>e.projectId===p.id&&e.date>=t&&!e.done).length;const cl=S.clients.filter(c=>c.projectId===p.id).length;
+    return `<div class="card" style="--pc:${esc(p.color)}"><h4 class="op" data-open="${esc(p.id)}"><span class="dot" style="background:${esc(p.color)};width:14px;height:14px"></span>${esc(p.name)}</h4>${p.notes?`<div class="sub">${esc(p.notes)}</div>`:''}<div class="sub">${up} ${plural(up,'запланована подія','заплановані події','запланованих подій')} · ${cl} ${plural(cl,'клієнт','клієнти','клієнтів')}</div>${pm(p.id)?`<div class="sub">За місяць: ${esc(money(pm(p.id)))}</div>`:''}${(()=>{const pd=payDue(p);if(!pd)return'';const late=pd.d<t;return `<div class="paychip ${late?'late':pd.d===t?'today':''}"><span>₴</span>${esc(money(num(p.fee)))} · ${late?'прострочено з ':pd.d===t?'сьогодні, ':''}${esc(dsh(pd.d))}<button type="button" class="btn sm" data-hpay2="${esc(p.id)}:${esc(pd.k)}">Оплачено</button></div>`})()}
     <div class="row"><button class="btn sm main" data-open="${esc(p.id)}">Відкрити план</button><button class="btn sm ghost" data-ep="${esc(p.id)}">Змінити</button></div></div>`}).join('')}</div>`
     :`<div class="empty"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="8" y="14" width="56" height="50" rx="10"/><path d="M8 28h56M22 8v12M50 8v12"/><path d="M28 44l6 6 12-12"/></svg><h3>Створи свої проєкти</h3><p>Наприклад: блог, SMM для кав'ярні, весільні зйомки. Кожен отримає свій колір.</p></div>`);
+}
+function finance(){
+  const t=key(new Date()),mk=sumM.getFullYear()+'-'+pad(sumM.getMonth()+1);
+  const evs=S.events.filter(e=>e.date&&e.date.slice(0,7)===mk&&num(e.price));
+  const fees=[];S.projects.forEach(p=>{if(!num(p.fee))return;const d=occInMonth(p.payDate,p.payPer||'m',mk);if(d)fees.push({p,d,k:payKey(p,d),paid:(p.paidK||[]).includes(payKey(p,d))})});
+  const subs=(S.subs||[]).map(x=>({x,d:occInMonth(x.date,x.per||'m',mk)})).filter(o=>o.d);
+  const plan=evs.reduce((a,e)=>a+num(e.price),0)+fees.reduce((a,f)=>a+num(f.p.fee),0);
+  const got=evs.filter(e=>e.paid).reduce((a,e)=>a+num(e.price),0)+fees.filter(f=>f.paid).reduce((a,f)=>a+num(f.p.fee),0);
+  const spend=subs.reduce((a,o)=>a+num(o.x.amount),0);
+  const rows=S.projects.map(p=>{const pe=evs.filter(e=>e.projectId===p.id),f=fees.find(f=>f.p===p);const tot=pe.reduce((a,e)=>a+num(e.price),0)+(f?num(p.fee):0);const ok=pe.filter(e=>e.paid).reduce((a,e)=>a+num(e.price),0)+(f&&f.paid?num(p.fee):0);return {p,f,tot,ok}}).filter(r=>r.tot);
+  const one=evs.filter(e=>!P(e.projectId)).sort(byTime);
+  const monthly=(S.subs||[]).reduce((a,x)=>a+num(x.amount)/((x.per||'m')==='y'?12:1),0);
+  return `<div class="sum fin"><div class="sumh"><button class="btn sm ghost" data-sm="-1" aria-label="Попередній місяць">‹</button><b>${esc(cap(sumM.toLocaleDateString('uk-UA',{month:'long',year:'numeric'})))}</b><button class="btn sm ghost" data-sm="1" aria-label="Наступний місяць">›</button></div>
+   <div class="sumn"><div><span>Заплановано</span><strong>${esc(money(plan))}</strong></div><div><span>Отримано</span><strong>${esc(money(got))}</strong></div><div><span>Очікується</span><strong>${esc(money(plan-got))}</strong></div></div>
+   <div class="meter"><i style="width:${plan?Math.round(got/plan*100):0}%"></i></div>
+   <div class="sumn s2"><div><span>Підписки за місяць</span><strong class="neg">−${esc(money(spend))}</strong></div><div><span>Чистий дохід</span><strong>${esc(money(got-spend))}</strong></div></div></div>
+  <h3 class="rh">За проєктами</h3>${rows.length?`<div class="rf">${rows.map(r=>`<div class="frow"><span><i style="background:${esc(r.p.color)}"></i>${esc(r.p.name)}</span><div class="meter"><i style="width:${Math.round(r.ok/r.tot*100)}%;background:${esc(r.p.color)}"></i></div><b>${esc(money(r.ok))} з ${esc(money(r.tot))}</b>${r.f&&!r.f.paid?`<button class="btn sm" data-hpay2="${esc(r.p.id)}:${esc(r.f.k)}">Оплата ${esc(dsh(r.f.d))} отримана</button>`:r.f?'<span class="okp">оплата отримана</span>':''}</div>`).join('')}</div>`:'<p class="note">У цьому місяці немає оплат по проєктах. Суму й дату оплати клієнта можна вказати в налаштуваннях проєкту.</p>'}
+  <h3 class="rh">Разові роботи</h3>${one.length?`<div class="rl">${one.map(e=>`<div class="rr" style="--tc:${TC[e.type]||'#999'}"><b>${esc(dsh(e.date))}</b><span class="rt">${esc(e.title)}</span><button class="pay ${e.paid?'ok':''}" data-pay="${esc(e.id)}">${esc(money(num(e.price)))} · ${e.paid?'оплачено':'чекаю оплату'}</button></div>`).join('')}</div>`:'<p class="note">Подія без проєкту, але з сумою, рахується тут як разова робота.</p>'}
+  <div class="ideas-h"><h3>Підписки для роботи</h3><span class="sub">${S.subs?.length?'≈ '+esc(money(monthly))+' на місяць':''}</span><button class="btn sm" data-act="sub">+ Підписка</button></div>
+  ${S.subs?.length?`<div class="rl">${S.subs.slice().sort((a,b)=>nextOcc(a.date,a.per||'m',t).localeCompare(nextOcc(b.date,b.per||'m',t))).map(x=>{const n=nextOcc(x.date,x.per||'m',t);const soon=n<=key(addD(new Date(),3));return `<button class="rr subr" data-esub="${esc(x.id)}" style="--tc:#7048e8"><span class="rt">${esc(x.name)}</span><span class="sub2">${esc(PER[x.per||'m'])}</span><span class="nx ${soon?'soon':''}">наступна ${esc(dsh(n))}</span><b class="am">${esc(money(num(x.amount)))}</b></button>`}).join('')}</div>`:'<p class="note">Додай Canva, CapCut та інші сервіси: планер нагадає про списання за день і порахує витрати.</p>'}`;
+}
+function subForm(x={}){
+  const isNew=!x.id;
+  openDlg(`<h3>${isNew?'Нова підписка':'Підписка'}</h3><form id="fm">
+  <div class="f"><label for="sn">Сервіс</label><input id="sn" required maxlength="60" value="${esc(x.name)}" placeholder="Canva, CapCut…"></div>
+  <div class="two"><div class="f"><label for="sa">Сума, ₴</label><input id="sa" required inputmode="decimal" maxlength="12" value="${esc(x.amount)}"></div>
+  <div class="f"><label for="sp">Як часто</label><select id="sp"><option value="m" ${(x.per||'m')==='m'?'selected':''}>Щомісяця</option><option value="y" ${x.per==='y'?'selected':''}>Щороку</option></select></div></div>
+  <div class="f"><label for="sd">Дата оплати</label><input id="sd" type="date" required value="${esc(x.date)}"></div>
+  <div class="dact">${isNew?'':'<button type="button" class="btn danger" id="del">Видалити</button>'}<span class="sp"></span><button type="button" class="btn ghost" id="cx">Скасувати</button><button class="btn main">Зберегти</button></div></form>`);
+  $('#cx').onclick=closeDlg;
+  if(!isNew)$('#del').onclick=()=>{const i=S.subs.findIndex(v=>v.id===x.id);const old=S.subs[i];S.subs.splice(i,1);closeDlg();save();toast('Підписку видалено',()=>{S.subs.splice(i,0,old);save()})};
+  $('#fm').onsubmit=ev=>{ev.preventDefault();const o={...x,id:x.id||uid(),name:$('#sn').value.trim(),amount:$('#sa').value.trim(),per:$('#sp').value,date:$('#sd').value};if(!o.name||!o.date)return;
+    S.subs=S.subs||[];if(isNew)S.subs.push(o);else S.subs[S.subs.findIndex(v=>v.id===x.id)]=o;closeDlg();save();toast('Збережено')};
+}
+function payPopup(){
+  if(document.body.classList.contains('viewer'))return;
+  const t=key(new Date());let seen='';try{seen=localStorage.getItem('pay-popup')||''}catch(e){}
+  const due=S.projects.map(p=>({p,pd:payDue(p)})).filter(o=>o.pd&&o.pd.d<=t);
+  if(!due.length||seen===t||ov.classList.contains('open'))return;
+  try{localStorage.setItem('pay-popup',t)}catch(e){}
+  openDlg(`<h3>Нагадування про оплату</h3><p class="dq">Час отримати оплату:</p>
+  <div class="rl">${due.map(({p,pd})=>`<div class="rr" style="--tc:${esc(p.color)}"><span class="rt">${esc(p.name)}<small class="sub" style="display:block">${pd.d<t?'прострочено з '+esc(dsh(pd.d)):'сьогодні'}</small></span><b class="am">${esc(money(num(p.fee)))}</b><button class="btn sm" data-ppay="${esc(p.id)}:${esc(pd.k)}">Оплачено</button></div>`).join('')}</div>
+  <div class="dact"><span class="sp"></span><button type="button" class="btn main" id="cx">Зрозуміло</button></div>`);
+  $('#cx').onclick=closeDlg;
+  dlg.querySelectorAll('[data-ppay]').forEach(b=>b.onclick=()=>{const [id,k]=b.dataset.ppay.split(':');const p=P(id);p.paidK=(p.paidK||[]).concat(k);save();b.replaceWith(Object.assign(document.createElement('span'),{className:'okp',textContent:'отримано'}))});
 }
 function plan(){
   const p=P(curProj);if(!p){view='projects';return projects()}
@@ -612,11 +700,11 @@ function prow(e,p,same){
   const dd=e.date?parse(e.date):null;
   return `<div class="ir ${same?'same':''} ${e.done?'done':''} ${openRows.has(e.id)?'open':''}" data-eid="${esc(e.id)}" style="--fc:${TC[e.type]||'#868e96'}">
    <button type="button" class="isum" data-tog="${esc(e.id)}" aria-expanded="${openRows.has(e.id)}"><span class="sd">${dd?`<b>${pad(dd.getDate())}.${pad(dd.getMonth()+1)}</b><small>${esc(dd.toLocaleDateString('uk-UA',{weekday:'short'}))}${e.time?' '+esc(e.time):''}</small>`:'<b>—</b><small>без дати</small>'}</span><span class="stt"><strong>${esc(e.title||'Без назви')}</strong><small><i></i>${esc(e.type||'Інше')}${(()=>{const st=stages(e)[0];return st?` · <b class="${st.d<key(new Date())?'late':''}">${esc(st.n)} до ${esc(dsh(st.d))}</b>`:''})()}</small></span><span class="st st-${k}">${esc(ST[k])}</span><svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
-   <div class="idt"><input type="date" class="idate" data-f="date" value="${esc(e.date)}" aria-label="Дата">${e.time?`<small>${esc(e.time)}</small>`:''}${stages(e).map(st=>`<button type="button" class="stg ${st.d<key(new Date())?'late':''}" data-edit="${esc(e.id)}">${esc(st.n)} до ${esc(dsh(st.d))}</button>`).join('')}</div>
+   <div class="idt"><input type="date" class="idate" data-f="date" value="${esc(e.date)}" aria-label="Дата">${e.time?`<small>${esc(tmr(e))}</small>`:''}${stages(e).map(st=>`<button type="button" class="stg ${st.d<key(new Date())?'late':''}" data-edit="${esc(e.id)}">${esc(st.n)} до ${esc(dsh(st.d))}</button>`).join('')}</div>
    <select class="ifm" data-f="type" aria-label="Формат">${TYPES.map(t=>`<option ${t===e.type?'selected':''}>${t}</option>`).join('')}</select>
    <div class="idsc"><textarea class="itx ititle" data-f="title" rows="1" maxlength="200" placeholder="Назва" aria-label="Назва">${esc(e.title)}</textarea><textarea class="itx inote" data-f="notes" rows="1" maxlength="6000" placeholder="Опис / сценарій ідеї" aria-label="Опис або сценарій">${esc(e.notes)}</textarea></div>
    <div class="ilk"><div class="ilv">${linkChips(e.refs)}${u?`<a class="ilc ilok" href="${esc(u)}" target="_blank" rel="noopener">${LINKI}Готовий контент</a>`:''}${!urls(e.refs).length&&!u?'<span class="ilp">Додати посилання</span>':''}<button type="button" class="ile" aria-label="Редагувати посилання">✎</button></div><textarea class="ilx" data-f="refs" rows="2" maxlength="2000" placeholder="Посилання на ідею (кілька — з нового рядка)" hidden>${esc(e.refs)}</textarea></div>
-   <div class="ists"><select class="ist st-${k}" data-f="status" aria-label="Статус">${Object.entries(ST).map(([a,b])=>`<option value="${a}" ${a===k?'selected':''}>${b}</option>`).join('')}</select>${p.approval&&AP.includes(e.type)?apChip(e,true):''}${e.type==='Зйомка'?`<button type="button" class="btn sm" data-sc="${esc(e.id)}">Сценарії${e.scripts?.length?' · '+e.scripts.length:''}</button>`:''}</div>
+   <div class="ists"><select class="ist st-${k}" data-f="status" aria-label="Статус">${Object.entries(ST).map(([a,b])=>`<option value="${a}" ${a===k?'selected':''}>${b}</option>`).join('')}</select>${p.approval&&AP.includes(e.type)?apChip(e,true):''}${PUBT.includes(e.type)?`<button class="pubb ${e.pub?'on':''}" data-pub="${esc(e.id)}">${e.pub?'Опубліковано':'Не опубліковано'}</button>`:''}${e.type==='Зйомка'?`<button type="button" class="btn sm" data-sc="${esc(e.id)}">Сценарії${e.scripts?.length?' · '+e.scripts.length:''}</button>`:''}</div>
    <textarea class="ipr" data-f="props" rows="1" maxlength="300" placeholder="Реквізит" aria-label="Реквізит">${esc(e.props)}</textarea>
    <div class="ia"><button type="button" class="btn sm ghost ico" data-edit="${esc(e.id)}" aria-label="Усі поля" title="Усі поля">⋯</button><button type="button" class="btn sm ghost ico" data-del="${esc(e.id)}" aria-label="Видалити" title="Видалити"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div></div>`;
 }
@@ -690,13 +778,13 @@ function render(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===(view==='project'?'projects':view)));
   moveInd();
   const focused=document.activeElement?.id==='q',pos=focused?document.activeElement.selectionStart:0;
-  $('#view').innerHTML=view==='agenda'?agenda():view==='cal'?cal():view==='clients'?clients():view==='project'?plan():projects();
+  $('#view').innerHTML=view==='agenda'?agenda():view==='cal'?cal():view==='clients'?clients():view==='project'?plan():view==='money'?finance():projects();
   if(focused){const i=$('#q');i.focus();i.setSelectionRange(pos,pos)}
   document.querySelectorAll('#view .itx,#view .ipr').forEach(autosize);
   const v=$('#view');v.classList.remove('anim');
   if(animNext){animNext=false;void v.offsetWidth;v.querySelectorAll('.ev,.card,.cell,.empty,.day h3,.pr,.ir').forEach((el,i)=>el.style.animationDelay=Math.min(i,24)*28+'ms');v.classList.add('anim')}
 }
-function moveInd(){const b=document.querySelector('#tabs button.on'),ind=$('#ind');if(!b||!ind)return;ind.style.width=b.offsetWidth+'px';ind.style.transform='translateX('+b.offsetLeft+'px)'}
+function moveInd(){const b=document.querySelector('#tabs button.on'),ind=$('#ind');if(!b||!ind)return;ind.style.width=b.offsetWidth+'px';ind.style.transform='translateX('+b.offsetLeft+'px)';const n=$('#tabs');if(b.offsetLeft<n.scrollLeft||b.offsetLeft+b.offsetWidth>n.scrollLeft+n.clientWidth)n.scrollTo({left:b.offsetLeft-16,behavior:'smooth'})}
 addEventListener('resize',moveInd);
 document.fonts&&document.fonts.ready.then(moveInd);
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='rp';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)});
@@ -714,10 +802,11 @@ function evForm(e={}){
   openDlg(`<h3>${isNew?'Нова подія':'Редагувати подію'}</h3><form id="fm">
   <div class="f"><label for="ft">Що</label><input id="ft" required maxlength="140" value="${esc(e.title)}" placeholder="Сторіс з новим меню, рілс, зйомка"></div>
   <div class="two"><div class="f"><label for="fd">Дата</label><input id="fd" type="date" value="${esc(e.date!==undefined?e.date:(selDay||key(new Date())))}"></div>
-  <div class="f"><label for="fh">Час</label><input id="fh" type="time" value="${esc(e.time)}"></div></div>
+  <div class="f"><label for="fh">Час</label><div class="trng"><input id="fh" type="time" value="${esc(e.time)}" aria-label="Початок"><span>–</span><input id="fe" type="time" value="${esc(e.timeEnd)}" aria-label="Кінець"></div></div></div>
   <div class="two"><div class="f"><label for="fp">Проєкт</label><select id="fp">${opts(S.projects,e.projectId??fProj,'Без проєкту')}</select></div>
   <div class="f"><label for="fty">Тип</label><select id="fty">${TYPES.map(t=>`<option ${t===(e.type||'Зйомка')?'selected':''}>${t}</option>`).join('')}</select></div></div>
   <div class="two"><div class="f"><label for="fst">Статус</label><select id="fst">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${k===(e.status||'plan')?'selected':''}>${v}</option>`).join('')}</select></div>
+  <label class="tg" id="fpubw" ${PUBT.includes(e.type||'Зйомка')?'':'hidden'}><input type="checkbox" id="fpub" ${e.pub?'checked':''}><span>Опубліковано</span></label>
   <div class="f" id="fapw" ${P(e.projectId??fProj)?.approval?'':'hidden'}><label for="fap">Узгодження</label><select id="fap"><option value="none" ${apS(e)==='none'?'selected':''}>Не потрібне</option><option value="need" ${apS(e)==='need'?'selected':''}>Чекає узгодження</option><option value="ok" ${apS(e)==='ok'?'selected':''}>Узгоджено</option></select></div></div>
   <div class="two"><div class="f"><label for="fds">Зняти до</label><input id="fds" type="date" value="${esc(e.dShot)}"></div><div class="f"><label for="fde">Змонтувати до</label><input id="fde" type="date" value="${esc(e.dEdit)}"></div></div>
   <div class="f"><label for="frf">Посилання на ідею</label><textarea id="frf" rows="2" maxlength="2000" placeholder="Instagram, TikTok… (кілька — з нового рядка)">${esc(e.refs)}</textarea></div>
@@ -732,6 +821,7 @@ function evForm(e={}){
   <div class="dact">${isNew?'':'<button type="button" class="btn danger" id="del">Видалити</button><button type="button" class="btn ghost" id="dup">Дублювати</button>'}${!isNew&&e.type==='Зйомка'?'<button type="button" class="btn ghost" id="toSc">Сценарії</button>':''}<span class="sp"></span><button type="button" class="btn ghost" id="cn">Скасувати</button><button class="btn main">Зберегти</button></div></form>`);
   $('#fc').onchange=()=>{$('#fnw').hidden=$('#fc').value!=='__new'};
   $('#fp').onchange=()=>{$('#fapw').hidden=!P($('#fp').value)?.approval};
+  $('#fty').addEventListener('change',()=>{$('#fpubw').hidden=!PUBT.includes($('#fty').value)});
   if($('#toSc'))$('#toSc').onclick=()=>{closeDlg();scriptsDlg(e.id)};
   $('#cn').onclick=closeDlg;
   if(!isNew)$('#dup').onclick=()=>{const c={...e};delete c.id;c.done=false;c.paid=false;closeDlg();evForm(c);toast('Копія: зміни дату й збережи')};
@@ -739,7 +829,7 @@ function evForm(e={}){
   $('#fm').onsubmit=ev=>{ev.preventDefault();
     let cid=$('#fc').value;
     if(cid==='__new'){const n=$('#fcn').value.trim();if(n){cid=uid();S.clients.push({id:cid,name:n,contact:'',projectId:$('#fp').value,notes:''})}else cid=''}
-    const o={...e,id:e.id||uid(),title:$('#ft').value.trim(),date:$('#fd').value,time:$('#fh').value,projectId:$('#fp').value,type:$('#fty').value,clientId:cid,price:$('#fpr').value.trim(),paid:$('#fpd').checked,notes:$('#fn').value.trim(),done:!!e.done,status:$('#fst').value,approved:$('#fap').value==='ok',needAp:$('#fap').value!=='none',link:$('#flk').value.trim(),refs:$('#frf').value.trim(),props:$('#fpp').value.trim(),dShot:$('#fds').value,dEdit:$('#fde').value};
+    const o={...e,id:e.id||uid(),title:$('#ft').value.trim(),date:$('#fd').value,time:$('#fh').value,timeEnd:$('#fh').value?$('#fe').value:'',projectId:$('#fp').value,type:$('#fty').value,clientId:cid,price:$('#fpr').value.trim(),paid:$('#fpd').checked,notes:$('#fn').value.trim(),done:!!e.done,status:$('#fst').value,approved:$('#fap').value==='ok',needAp:$('#fap').value!=='none',link:$('#flk').value.trim(),pub:$('#fpub').checked,refs:$('#frf').value.trim(),props:$('#fpp').value.trim(),dShot:$('#fds').value,dEdit:$('#fde').value};
     if(isNew)delete o.series;
     if(!o.title)return;
     let extra=0;
@@ -781,11 +871,15 @@ function projForm(p={}){
   <div class="f"><label>Колір</label><div class="colors">${COLORS.map(c=>`<button type="button" data-c="${c}" class="${c===color?'on':''}" style="background:${c}" aria-label="Колір ${c}"></button>`).join('')}</div></div>
   <div class="f"><label for="pno">Опис</label><textarea id="pno" maxlength="500">${esc(p.notes)}</textarea></div>
   <label class="tg" style="padding-top:0"><input type="checkbox" id="pap" ${p.approval?'checked':''}><span>Погоджую контент з клієнтом</span></label>
+  <fieldset class="fs"><legend>Оплата від клієнта</legend>
+   <div class="two"><div class="f"><label for="pfee">Сума, ₴</label><input id="pfee" inputmode="decimal" maxlength="12" value="${esc(p.fee)}" placeholder="напр. 5000"></div>
+   <div class="f"><label for="pper">Як часто</label><select id="pper">${Object.entries(PER).map(([k,v])=>`<option value="${k}" ${(p.payPer||'m')===k?'selected':''}>${cap(v)}</option>`).join('')}</select></div></div>
+   <div class="f"><label for="pdate">Дата оплати</label><input id="pdate" type="date" value="${esc(p.payDate)}"><span class="hint2">Для щомісячної оплати — будь-яка дата з потрібним числом</span></div></fieldset>
   <div class="dact">${isNew?'':'<button type="button" class="btn danger" id="del">Видалити</button>'}<span class="sp"></span><button type="button" class="btn ghost" id="cx">Скасувати</button><button class="btn main">Зберегти</button></div></form>`);
   dlg.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{color=b.dataset.c;dlg.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b))});
   $('#cx').onclick=closeDlg;
   if(!isNew)$('#del').onclick=()=>{const snap=JSON.stringify(S);S.projects=S.projects.filter(x=>x.id!==p.id);S.events.forEach(e=>{if(e.projectId===p.id)e.projectId=''});S.clients.forEach(c=>{if(c.projectId===p.id)c.projectId=''});if(fProj===p.id)fProj='';closeDlg();save();toast('Проєкт видалено',()=>{S=norm(JSON.parse(snap));save()})};
-  $('#fm').onsubmit=ev=>{ev.preventDefault();const o={...p,id:p.id||uid(),name:$('#pn').value.trim(),color,notes:$('#pno').value.trim(),approval:$('#pap').checked};if(!o.name)return;
+  $('#fm').onsubmit=ev=>{ev.preventDefault();const o={...p,id:p.id||uid(),name:$('#pn').value.trim(),color,notes:$('#pno').value.trim(),approval:$('#pap').checked,fee:$('#pfee').value.trim(),payDate:$('#pdate').value,payPer:$('#pper').value};if(!o.name)return;
     if(isNew)S.projects.push(o);else S.projects[S.projects.findIndex(x=>x.id===p.id)]=o;closeDlg();save();toast('Збережено')};
 }
 
@@ -801,7 +895,7 @@ function ics(list){
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kontent planer//UA','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
   list.forEach(e=>{const d=e.date.replace(/-/g,''),p=P(e.projectId),c=C(e.clientId);
     L.push('BEGIN:VEVENT','UID:'+e.id+'@kontent-planer','DTSTAMP:'+st);
-    if(e.time){const[h,mi]=e.time.split(':').map(Number);const end=new Date(parse(e.date).setHours(h+1,mi));
+    if(e.time){const[h,mi]=e.time.split(':').map(Number);let end=new Date(parse(e.date).setHours(h+1,mi));if(e.timeEnd&&e.timeEnd>e.time){const[h2,m2]=e.timeEnd.split(':').map(Number);end=new Date(parse(e.date).setHours(h2,m2))}
       L.push('DTSTART:'+d+'T'+pad(h)+pad(mi)+'00','DTEND:'+key(end).replace(/-/g,'')+'T'+pad(end.getHours())+pad(end.getMinutes())+'00')}
     else L.push('DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+key(addD(parse(e.date),1)).replace(/-/g,''));
     L.push('SUMMARY:'+icsEsc((e.type?e.type+': ':'')+e.title),'DESCRIPTION:'+icsEsc([c&&('Клієнт: '+c.name+(c.contact?' ('+c.contact+')':'')),p&&('Проєкт: '+p.name),e.price&&('Оплата: '+e.price+' грн'),e.notes].filter(Boolean).join('\n')),
@@ -840,12 +934,16 @@ $('#view').addEventListener('click',e=>{
   else if(d.pv){fProj=d.pv;view='agenda';animNext=true;render()}
   else if(d.open){curProj=d.open;view='project';pType='';planM=new Date();animNext=true;render();$('#top').scrollIntoView({block:'start'})}
   else if(d.st){const x=S.events.find(v=>v.id===d.st);x.status=STN[x.status||'plan'];save()}
+  else if(d.pub){const x=S.events.find(v=>v.id===d.pub);x.pub=!x.pub;if(x.pub&&si(x.status)<4)x.status='ready';save();toast(x.pub?'Позначено: опубліковано':'Позначено: не опубліковано')}
   else if(d.ap){const x=S.events.find(v=>v.id===d.ap);const k=apS(x);if(k==='none'){x.needAp=true;x.approved=false}else if(k==='need'){x.approved=true}else{x.approved=false;x.needAp=false}save()}
   else if(d.sc)scriptsDlg(d.sc);
   else if('ptype' in d){pType=d.ptype;animNext=true;render()}
   else if(d.pm){planM=new Date(planM.getFullYear(),planM.getMonth()+Number(d.pm),1);animNext=true;render()}
   else if(d.act==='back'){view='projects';animNext=true;render()}
   else if(d.act==='share')shareDlg();
+  else if(d.act==='sub')subForm();
+  else if(d.esub)subForm((S.subs||[]).find(v=>v.id===d.esub));
+  else if(d.hpay2){const [id,k]=d.hpay2.split(':');const p=P(id);if(!p)return;p.paidK=(p.paidK||[]).concat(k);save();toast('Оплату від «'+p.name+'» отримано',()=>{p.paidK=p.paidK.filter(x=>x!==k);save()})}
   else if(d.atog){const w=b.closest('.ev');const o=!openAg.has(d.atog);o?openAg.add(d.atog):openAg.delete(d.atog);w.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
   else if(d.tog){const w=b.closest('.ir');const o=!openRows.has(d.tog);o?openRows.add(d.tog):openRows.delete(d.tog);w.classList.toggle('open',o);b.setAttribute('aria-expanded',o);if(o)w.querySelectorAll('.itx,.ipr').forEach(autosize)}
   else if(d.act==='addidea')addRow(true);
@@ -875,7 +973,7 @@ async function unpack(s){let b=ub64(s.slice(1));
 async function shareLink(notes,rep){
   const p=P(curProj),mk=planM.getFullYear()+'-'+pad(planM.getMonth()+1);
   const it=S.events.filter(e=>e.projectId===p.id&&e.date.slice(0,7)===mk).sort(byTime)
-    .map(e=>[e.date,e.time||'',e.type||'Інше',e.title,notes?e.notes||'':'',e.status||'plan',p.approval&&AP.includes(e.type)&&apS(e)!=='none'?(e.approved?1:0):-1,safeUrl(e.link),e.done?1:0]);
+    .map(e=>[e.date,e.time||'',e.type||'Інше',e.title,notes?e.notes||'':'',e.status||'plan',p.approval&&AP.includes(e.type)&&apS(e)!=='none'?(e.approved?1:0):-1,safeUrl(e.link),e.done?1:0,e.pub?1:0]);
   return SHARE_BASE+'#share='+await pack({v:1,r:rep?1:0,n:p.name,c:p.color,m:mk,t:key(new Date()),i:it})}
 function shareDlg(){
   const mn=cap(planM.toLocaleDateString('uk-UA',{month:'long',year:'numeric'}));
@@ -898,15 +996,15 @@ async function viewer(){
   const h=location.hash;if(!h.startsWith('#share='))return false;
   document.body.classList.add('viewer');const sv=$('#sv');sv.hidden=false;
   let d;try{d=await unpack(h.slice(7))}catch(e){sv.innerHTML='<div class="wrap"><div class="empty" style="margin-top:40px"><h3>Посилання пошкоджене</h3><p>Попроси надіслати його ще раз.</p></div></div>';return true}
-  const it=(d.i||[]).map(a=>({date:a[0],time:a[1],type:a[2],title:a[3],notes:a[4],status:a[5],ap:a[6],link:safeUrl(a[7]),done:!!a[8]}));
+  const it=(d.i||[]).map(a=>({date:a[0],time:a[1],type:a[2],title:a[3],notes:a[4],status:a[5],ap:a[6],link:safeUrl(a[7]),done:!!a[8],pub:!!a[9]}));
   if(d.r){report(d,it);return true}
   const types=TYPES.filter(t=>it.some(e=>e.type===t));const ready=it.filter(e=>e.status==='ready').length;const wa=it.some(e=>e.ap>=0);
   const [y,m]=String(d.m||'').split('-').map(Number);const mn=y?cap(new Date(y,m-1,1).toLocaleDateString('uk-UA',{month:'long',year:'numeric'})):'';
   let prev='';
   const rows=it.map(e=>{const dt=parse(e.date),same=e.date===prev;prev=e.date;
-    return `<div class="pr ${same?'same':''}" style="--tc:${TC[e.type]||'#999'}"><div class="pd"><b>${pad(dt.getDate())}.${pad(dt.getMonth()+1)}</b><small>${esc(dt.toLocaleDateString('uk-UA',{weekday:'short'}))}${e.time?' · '+esc(e.time):''}</small></div>
+    return `<div class="pr ${same?'same':''}" style="--tc:${TC[e.type]||'#999'}"><div class="pd"><b>${pad(dt.getDate())}.${pad(dt.getMonth()+1)}</b><small>${esc(dt.toLocaleDateString('uk-UA',{weekday:'short'}))}${e.time?' · '+esc(e.time)+(e.timeEnd?'–'+esc(e.timeEnd):''):''}</small></div>
     <div class="pt"><span class="tchip">${esc(e.type)}</span></div><div class="pdesc"><strong>${esc(e.title)}</strong>${e.notes?`<span class="full">${esc(e.notes)}</span>`:''}</div>
-    <div class="pc"><span class="st st-${esc(ST[e.status]?e.status:'plan')}">${esc(ST[e.status]||ST.plan)}</span>${e.ap>=0?`<span class="ap ${e.ap?'yes':''}">${e.ap?'Узгоджено':'Чекає узгодження'}</span>`:''}</div>
+    <div class="pc"><span class="st st-${esc(ST[e.status]?e.status:'plan')}">${esc(ST[e.status]||ST.plan)}</span>${e.ap>=0?`<span class="ap ${e.ap?'yes':''}">${e.ap?'Узгоджено':'Чекає узгодження'}</span>`:''}${e.pub?'<span class="pubb on">Опубліковано</span>':''}</div>
     <div class="pl">${e.link?`<a class="btn sm" href="${esc(e.link)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none">${LINKI}Контент</a>`:''}</div></div>`}).join('');
   document.title='Контент-план: '+(d.n||'');
   sv.innerHTML=`<section class="hero svh"><span class="blob b1"></span><span class="blob b2"></span><div class="wrap"><div class="copy"><span class="kick">Контент-план${mn?' · '+esc(mn.toLowerCase()):''}</span><h1><span class="dot" style="background:${esc(/^#[0-9a-f]{6}$/i.test(d.c)?d.c:'#c21a5a')}"></span>${esc(d.n||'')}</h1>
@@ -926,7 +1024,7 @@ function report(d,it){
   document.title='Звіт: '+(d.n||'');
   sv.innerHTML=`<section class="hero svh"><span class="blob b1"></span><span class="blob b2"></span><div class="wrap"><div class="copy"><span class="kick">Звіт за ${esc(mn)}</span><h1><span class="dot" style="background:${esc(col)}"></span>${esc(d.n||'')}</h1>
    <p>Зроблено ${done.length} з ${it.length} · ${pc}%${d.t?' · станом на '+esc(parse(d.t).toLocaleDateString('uk-UA',{day:'numeric',month:'long'})):''}</p></div></div></section>
-   <div class="wrap content"><div class="sum rs"><div class="sumn"><div><span>Готово</span><strong>${done.length}</strong></div><div><span>У роботі</span><strong>${work.length}</strong></div><div><span>Заплановано</span><strong>${plan.length}</strong></div></div><div class="meter"><i style="width:${pc}%"></i></div></div>
+   <div class="wrap content"><div class="sum rs"><div class="sumn"><div><span>Готово</span><strong>${done.length}</strong></div><div><span>Опубліковано</span><strong>${it.filter(e=>e.pub).length}</strong></div><div><span>У роботі</span><strong>${work.length}</strong></div><div><span>Заплановано</span><strong>${plan.length}</strong></div></div><div class="meter"><i style="width:${pc}%"></i></div></div>
    ${types.length?`<h3 class="rh">За форматами</h3><div class="rf">${types.map(t=>{const a=it.filter(e=>e.type===t),k=a.filter(fin).length;return `<div class="rfr"><span><i style="background:${TC[t]}"></i>${esc(t)}</span><div class="meter"><i style="width:${a.length?k/a.length*100:0}%;background:${TC[t]}"></i></div><b>${k} з ${a.length}</b></div>`}).join('')}</div>`:''}
    ${done.length?`<h3 class="rh">Готовий контент · ${done.length}</h3><div class="rl">${done.map(e=>line(e,false)).join('')}</div>`:''}
    ${work.length+plan.length?`<h3 class="rh">Ще в роботі · ${work.length+plan.length}</h3><div class="rl">${work.concat(plan).sort((a,b)=>a.date.localeCompare(b.date)).map(e=>line(e,true)).join('')}</div>`:''}
@@ -936,6 +1034,7 @@ viewer();
 addEventListener('hashchange',()=>{if(document.body.classList.contains('viewer')||location.hash.startsWith('#share='))location.reload()});
 setStatus('local','Збережено на телефоні');
 render();
+setTimeout(payPopup,1500);
 setInterval(()=>{if(!ov.classList.contains('open')&&!document.activeElement?.closest?.('#q,.ir'))render()},60000);
 
 /* offline + updates */
