@@ -436,6 +436,22 @@ span.pubb{cursor:default;display:inline-block;line-height:22px}
 @media(max-width:600px){.egh .stt small{flex-wrap:nowrap;overflow:hidden}.tyx{font-size:0}.tyx i{margin-right:0!important}.ev.ing .esum{grid-template-columns:minmax(0,1fr) auto 18px}.ev.ing .esum .et{display:none}.ev.ing.open .esum::after{grid-column:1}.ev.ing.open .esum .chev{grid-column:3}.ev.ing.open{grid-template-columns:minmax(0,1fr)}}
 .evg.done .egh .stt strong{color:var(--mute)}
 @media(max-width:600px){.egh{grid-template-columns:58px minmax(0,1fr) auto 18px;gap:10px;padding:12px 14px}.egh .et{font-size:15px}.egh .stt strong{font-size:15px}.egh .stt small{font-size:12px}.egb{padding:0 8px 2px 14px}}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:8px;align-items:stretch}
+.tar{position:relative;color:#fff;border-radius:26px;padding:24px 22px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 48px -24px rgba(40,10,30,.55);overflow:hidden;isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.tar::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.14);top:-90px;right:-70px;z-index:-1}
+.tar:hover{transform:translateY(-6px);box-shadow:0 34px 60px -26px rgba(40,10,30,.6)}
+.tar.feat{outline:3px solid var(--lime);outline-offset:3px}
+.tfeat{position:absolute;top:16px;right:16px;background:var(--lime);color:var(--limeInk);font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
+.tar h3{font-size:24px;padding-right:90px;overflow-wrap:anywhere}
+.tpr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.tpr s{opacity:.7;font-size:15px}.tpr strong{font-family:Unbounded,sans-serif;font-weight:600;font-size:clamp(28px,4vw,36px);white-space:nowrap}.tpr span{opacity:.85;font-size:14px}
+.tpr em{font-style:normal;background:var(--lime);color:var(--limeInk);font-weight:700;font-size:13px;border-radius:8px;padding:2px 8px}
+.tar ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;flex:1}
+.tar li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4}.tar li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px}
+.tact{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.tact .btn{flex:1 1 auto}.tbw{background:#fff;color:#1e1820;border-color:transparent}.tbg{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35)}
+.tprev{margin-bottom:14px}.tprev .tar{transform:none!important;box-shadow:none}
+.dseg{flex-wrap:wrap}.dseg label{flex:1 1 auto}.dcus{display:flex;align-items:center;gap:6px;margin-top:8px}.dcus input{width:90px;min-height:42px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);font-size:16px}
+.grads{display:flex;gap:8px;flex-wrap:wrap}.grads button{width:42px;height:42px;border-radius:12px;border:3px solid transparent;cursor:pointer}.grads button.on{border-color:var(--ink)}
+@media(max-width:600px){.tar{padding:20px 18px 18px}.tar h3{font-size:21px}}
 .notice{display:flex;align-items:center;gap:8px;width:100%;margin-top:14px;padding:12px 16px;border-radius:14px;border:1px solid color-mix(in srgb,#ff9f1c 35%,transparent);background:color-mix(in srgb,#ff9f1c 8%,transparent);font-size:14px;font-weight:600;text-align:left}
 .notice u{margin-left:auto;text-underline-offset:3px}
 .debt{color:light-dark(#b04a00,#ffb26b);font-weight:700}
@@ -484,6 +500,7 @@ footer .wrap{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
     <button data-v="clients">Клієнти</button>
     <button data-v="projects">Проєкти</button>
     <button data-v="money">Фінанси</button>
+    <button data-v="tariffs">Тарифи</button>
   </nav>
   <div id="view"></div>
 </div>
@@ -551,12 +568,12 @@ const LINKI='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke=
 const COLORS=['#b0164f','#e8590c','#f2b705','#2bb673','#1c7ed6','#7048e8','#d6336c','#495057'];
 const LS='content-planner-v1';
 
-let S={projects:[],clients:[],events:[],subs:[],pays:[]};
+let S={projects:[],clients:[],events:[],subs:[],pays:[],tariffs:[]};
 let view='agenda',fProj='',q='',showPast=false,calM=new Date(),selDay=key(new Date());
 const openGrp=new Set(),pkgOpen=new Set(),openRows=new Set(),openAg=new Set();let ptab='plan',iFmt='',lastBand='',animNext=true,sumM=new Date(),curProj='',planM=new Date(),pType='',scT=null;
 let mode='local',ref=null,lastJson='',writing=false,pending=false,wTimer=null;
 
-function norm(o){const n={projects:Array.isArray(o?.projects)?o.projects:[],clients:Array.isArray(o?.clients)?o.clients:[],events:Array.isArray(o?.events)?o.events:[],subs:Array.isArray(o?.subs)?o.subs:[],pays:Array.isArray(o?.pays)?o.pays:[]};
+function norm(o){const n={projects:Array.isArray(o?.projects)?o.projects:[],clients:Array.isArray(o?.clients)?o.clients:[],events:Array.isArray(o?.events)?o.events:[],subs:Array.isArray(o?.subs)?o.subs:[],pays:Array.isArray(o?.pays)?o.pays:[],tariffs:Array.isArray(o?.tariffs)?o.tariffs:[]};
   const sm={'Заплановано':'plan','Знято':'shot','Змонтовано':'edited','Опубліковано':'ready'};
   n.projects.forEach(p=>{if(Array.isArray(p.ideas)&&p.ideas.length){p.ideas.forEach(x=>{const lines=String(x.text||'').split('\n');const i=lines.findIndex(l=>l.trim());
     n.events.push({id:x.id||Math.random().toString(36).slice(2),title:(i<0?(x.format||'Ідея'):lines[i].trim()).slice(0,140),notes:i<0?'':lines.slice(i+1).join('\n').trim(),date:'',time:'',projectId:p.id,clientId:'',type:x.format==='Відео'?'Рілс':(x.format||'Інше'),status:sm[x.status]||'plan',refs:x.links||'',props:x.props||'',done:false})})}
@@ -773,7 +790,7 @@ function pkgCard(p,mk){
   const mshort=planM.toLocaleDateString('uk-UA',{month:'long'});
   const prog=x=>{if(!x.type||!num(x.qty))return'<span class="pkp0"></span>';const n=S.events.filter(e=>e.projectId===p.id&&e.type===x.type&&e.date&&e.date.slice(0,7)===mk).length;return `<span class="pkp ${n>=num(x.qty)?'ok':''}">${n} з ${num(x.qty)} у ${esc(mshort)}</span>`};
   const sumTxt=[num(p.fee)?money(num(p.fee))+(per==='m'?' / місяць':per==='y'?' / рік':''):'',it.length?it.length+' '+plural(it.length,'пункт','пункти','пунктів'):'порожній',it.length?dn+' з '+it.length+' виконано':''].filter(Boolean).join(' · ');
-  return `<div class="pkg ${op?'open':''}"><button class="pkh" data-pkt="${esc(p.id)}" aria-expanded="${op}"><b>Пакет послуг</b><span>${esc(sumTxt)}</span><svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+  return `<div class="pkg ${op?'open':''}"><button class="pkh" data-pkt="${esc(p.id)}" aria-expanded="${op}"><b>Пакет послуг</b><span>${p.tariff?'Тариф «'+esc(p.tariff)+'» · ':''}${esc(sumTxt)}</span><svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
   ${op?`<div class="pkb">
    <div class="pkprice"><label>Ціна пакета<div class="pkpi"><input data-pk="fee" inputmode="decimal" maxlength="12" value="${esc(p.fee)}" placeholder="напр. 15000"><span>₴</span></div></label>
    <label>Як часто<select data-pk="payPer">${Object.entries(PER).map(([k,v])=>`<option value="${k}" ${per===k?'selected':''}>${cap(v)}</option>`).join('')}</select></label>
@@ -788,6 +805,68 @@ $('#view').addEventListener('input',ev=>{const t=ev.target;const p=P(curProj);if
   if(t.dataset.pkf==='done'){x.done=t.checked;w.classList.toggle('done',x.done);save(true);return}
   x[t.dataset.pkf]=t.value;clearTimeout(iT);iT=setTimeout(()=>save(true),400)});
 $('#view').addEventListener('change',ev=>{const t=ev.target;if(t.dataset.pk==='payPer'||t.dataset.pk==='payDate'||t.dataset.pkf==='type'||t.dataset.pkf==='qty'||t.dataset.pk==='fee'){clearTimeout(iT);save()}});
+
+const GR=['linear-gradient(135deg,#c21a5a 0%,#ff7a45 100%)','linear-gradient(135deg,#5f3dc4 0%,#1c7ed6 100%)','linear-gradient(135deg,#087f5b 0%,#37b24d 100%)','linear-gradient(135deg,#2a0a1d 0%,#c21a5a 100%)','linear-gradient(135deg,#d9480f 0%,#f08c00 100%)','linear-gradient(135deg,#1864ab 0%,#0c8599 100%)','linear-gradient(135deg,#862e9c 0%,#e64980 100%)','linear-gradient(135deg,#212529 0%,#495057 100%)'];
+const TPER={m:'/ місяць',y:'/ рік',once:'разово'};
+const tPrice=x=>Math.round(num(x.price)*(1-Math.min(90,Math.max(0,num(x.disc)))/100));
+const TAR_EX=[{name:'Старт',price:'6000',per:'m',disc:0,grad:5,items:'8 сторіс на тиждень\n4 пости\nКонтент-план на місяць'},
+  {name:'Стандарт',price:'12000',per:'m',disc:10,grad:0,feat:true,items:'Сторіс щодня\n8 рілс\n4 каруселі\n1 зйомка на місяць\nКонтент-план і аналітика'},
+  {name:'Преміум',price:'20000',per:'m',disc:0,grad:1,items:'Сторіс щодня\n12 рілс\n6 каруселей\n2 зйомки на місяць\nВедення реклами\nЩотижневий звіт'}];
+function tarCard(x,ro){const d=Math.min(90,Math.max(0,num(x.disc)));const it=String(x.items||'').split('\n').map(v=>v.trim()).filter(Boolean);
+  return `<div class="tar ${x.feat?'feat':''}" style="background:${GR[x.grad||0]||GR[0]}">${x.feat?'<span class="tfeat">Популярний</span>':''}
+   <h3>${esc(x.name||'Без назви')}</h3>
+   <div class="tpr">${d?`<s>${esc(money(num(x.price)))}</s>`:''}<strong>${esc(money(tPrice(x)))}</strong><span>${esc(TPER[x.per||'m'])}</span>${d?`<em>−${d}%</em>`:''}</div>
+   <ul>${it.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>
+   ${ro?'':`<div class="tact"><button class="btn sm tbw" data-tedit="${esc(x.id)}">Змінити</button><button class="btn sm tbg" data-tapply="${esc(x.id)}">Застосувати до проєкту</button></div>`}</div>`}
+function tariffs(){const l=S.tariffs||[];
+  return `<div class="bar"><button class="btn main sm" data-act="tadd">+ Тариф</button>${l.length?'<button class="btn sm" data-act="tshare">Поділитися з клієнтом</button>':''}</div>
+  ${l.length?`<div class="tgrid">${l.map(x=>tarCard(x)).join('')}</div>`:`<div class="empty"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M12 30l24-18 24 18v28a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z"/><path d="M28 44h16M36 36v16"/></svg><h3>Створи свої тарифи</h3><p>Назва, що входить і ціна. Знижку можна дати кнопкою, а тарифи надіслати клієнту одним посиланням.</p><p><button class="btn main" data-act="tadd">+ Тариф</button> <button class="btn" data-act="tex">Створити приклад</button></p></div>`}`}
+function tarForm(x={}){const isNew=!x.id;let g=x.grad||0;const d0=num(x.disc);
+  openDlg(`<h3>${isNew?'Новий тариф':'Тариф'}</h3><form id="fm">
+  <div class="tprev" id="tprev"></div>
+  <div class="f"><label for="tn">Назва тарифу</label><input id="tn" required maxlength="40" value="${esc(x.name)}" placeholder="Старт, Стандарт, Преміум…"></div>
+  <div class="two"><div class="f"><label for="tp">Ціна, ₴</label><input id="tp" required inputmode="decimal" maxlength="12" value="${esc(x.price)}"></div>
+  <div class="f"><label for="tpe">Як часто</label><select id="tpe"><option value="m" ${(x.per||'m')==='m'?'selected':''}>Щомісяця</option><option value="once" ${x.per==='once'?'selected':''}>Разово</option><option value="y" ${x.per==='y'?'selected':''}>Щороку</option></select></div></div>
+  <div class="f"><label>Знижка</label><div class="seg dseg">${[0,10,20,30].map(v=>`<label><input type="radio" name="dsc" value="${v}" ${d0===v?'checked':''}><span>${v?v+'%':'Без знижки'}</span></label>`).join('')}<label><input type="radio" name="dsc" value="c" ${[0,10,20,30].includes(d0)?'':'checked'}><span>Своя</span></label></div>
+   <div class="dcus" id="dcus" ${[0,10,20,30].includes(d0)?'hidden':''}><input id="tdc" inputmode="numeric" maxlength="2" value="${[0,10,20,30].includes(d0)?'':esc(d0)}" placeholder="напр. 15"><span>%</span></div></div>
+  <div class="f"><label for="ti">Що входить (кожен пункт з нового рядка)</label><textarea id="ti" rows="5" maxlength="2000" placeholder="Сторіс щодня&#10;8 рілс&#10;1 зйомка на місяць">${esc(x.items)}</textarea></div>
+  <div class="f"><label>Колір картки</label><div class="grads">${GR.map((v,i)=>`<button type="button" data-g="${i}" class="${i===g?'on':''}" style="background:${v}" aria-label="Градієнт ${i+1}"></button>`).join('')}</div></div>
+  <label class="tg" style="padding-top:0"><input type="checkbox" id="tf" ${x.feat?'checked':''}><span>Позначити як «Популярний»</span></label>
+  <div class="dact">${isNew?'':'<button type="button" class="btn danger" id="del">Видалити</button>'}<span class="sp"></span><button type="button" class="btn ghost" id="cx">Скасувати</button><button class="btn main">Зберегти</button></div></form>`);
+  const disc=()=>{const v=dlg.querySelector('input[name=dsc]:checked').value;return v==='c'?Math.min(90,Math.max(0,num($('#tdc').value))):+v};
+  const cur=()=>({name:$('#tn').value.trim(),price:$('#tp').value.trim(),per:$('#tpe').value,disc:disc(),items:$('#ti').value,grad:g,feat:$('#tf').checked});
+  const prev=()=>{$('#tprev').innerHTML=tarCard(cur(),true)};prev();
+  $('#fm').addEventListener('input',prev);$('#fm').addEventListener('change',()=>{$('#dcus').hidden=dlg.querySelector('input[name=dsc]:checked').value!=='c';prev()});
+  dlg.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{g=+b.dataset.g;dlg.querySelectorAll('[data-g]').forEach(z=>z.classList.toggle('on',z===b));prev()});
+  $('#cx').onclick=closeDlg;
+  if(!isNew)$('#del').onclick=()=>{const i=S.tariffs.findIndex(v=>v.id===x.id);const old=S.tariffs[i];S.tariffs.splice(i,1);closeDlg();save();toast('Тариф видалено',()=>{S.tariffs.splice(i,0,old);save()})};
+  $('#fm').onsubmit=ev=>{ev.preventDefault();const o={...x,...cur(),id:x.id||uid()};if(!o.name||!num(o.price)){toast('Вкажи назву й ціну');return}
+    S.tariffs=S.tariffs||[];if(isNew)S.tariffs.push(o);else S.tariffs[S.tariffs.findIndex(v=>v.id===x.id)]=o;closeDlg();save();toast('Тариф збережено')};
+}
+function tarApply(id){const x=(S.tariffs||[]).find(v=>v.id===id);if(!x)return;
+  if(!S.projects.length){toast('Спершу створи проєкт');return}
+  openDlg(`<h3>Застосувати «${esc(x.name)}»</h3><p class="dq">Ціна ${esc(money(tPrice(x)))} ${esc(TPER[x.per||'m'])} і склад тарифу перейдуть у «Пакет послуг» проєкту. Попередній склад пакета буде замінено.</p>
+  <div class="f"><label for="tap">Проєкт</label><select id="tap">${S.projects.map(p=>`<option value="${esc(p.id)}" ${p.id===curProj?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
+  <div class="dact"><span class="sp"></span><button type="button" class="btn ghost" id="cx">Скасувати</button><button type="button" class="btn main" id="tok">Застосувати</button></div>`);
+  $('#cx').onclick=closeDlg;
+  $('#tok').onclick=()=>{const p=P($('#tap').value);const snap=JSON.stringify(p);
+    p.fee=String(tPrice(x));p.payPer=x.per||'m';p.tariff=x.name;p.pkg={items:String(x.items||'').split('\n').map(v=>v.trim()).filter(Boolean).map(t=>{const m=t.match(/^(\d+)\s+(.+)$/);const ty=m?TYPES.find(T=>m[2].toLowerCase().startsWith(T.toLowerCase().slice(0,4))):'';return {id:uid(),text:m&&ty?ty:t,qty:m&&ty?m[1]:'',type:ty||'',done:false}})};
+    closeDlg();save();toast('Тариф застосовано до «'+p.name+'»',()=>{Object.assign(p,JSON.parse(snap));if(!JSON.parse(snap).pkg)delete p.pkg;save()})};
+}
+async function tarShare(){const l=S.tariffs||[];
+  const link=SHARE_BASE+'#share='+await pack({v:1,k:'tar',t:key(new Date()),i:l.map(x=>[x.name,tPrice(x),num(x.price),x.per||'m',num(x.disc),x.grad||0,x.feat?1:0,String(x.items||'')])});
+  openDlg(`<h3>Поділитися тарифами</h3><p class="dq">Клієнт побачить усі ${l.length} ${plural(l.length,'тариф','тарифи','тарифів')} з цінами, знижками й складом.</p>
+  <div class="f"><label for="shl">Посилання</label><textarea id="shl" readonly rows="3" style="font-size:13px;min-height:70px">${esc(link)}</textarea></div>
+  <div class="dact"><a class="btn ghost" href="${esc(link)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Переглянути</a><span class="sp"></span>${navigator.share?'<button type="button" class="btn" id="shs">Надіслати</button>':''}<button type="button" class="btn main" id="shc">Копіювати</button></div>`);
+  $('#shl').onclick=()=>$('#shl').select();
+  $('#shc').onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('Посилання скопійовано')}catch(e){$('#shl').select();toast('Виділила посилання: скопіюй його вручну')}};
+  if($('#shs'))$('#shs').onclick=async()=>{try{await navigator.share({title:'Тарифи',url:link})}catch(e){}};
+}
+function tarView(d){const sv=$('#sv');
+  const l=(d.i||[]).map(a=>({name:a[0],price:a[2],disc:a[4],per:a[3],grad:a[5],feat:a[6],items:a[7]}));
+  document.title='Тарифи';
+  sv.innerHTML=`<section class="hero svh"><span class="blob b1"></span><span class="blob b2"></span><div class="wrap"><div class="copy"><span class="kick">Тарифи</span><h1>Оберіть свій формат співпраці</h1><p>${d.t?'Актуально на '+esc(parse(d.t).toLocaleDateString('uk-UA',{day:'numeric',month:'long',year:'numeric'})):''}</p></div></div></section>
+  <div class="wrap content pkv"><div class="tgrid">${l.map(x=>tarCard(x,true)).join('')}</div><p class="note" style="margin:26px 0 40px;text-align:center">Напишіть, який тариф вам підходить, і ми почнемо.</p></div>`}
 function plan(){
   const p=P(curProj);if(!p){view='projects';return projects()}
   const mk=planM.getFullYear()+'-'+pad(planM.getMonth()+1);
@@ -894,7 +973,7 @@ function render(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===(view==='project'?'projects':view)));
   moveInd();
   const focused=document.activeElement?.id==='q',pos=focused?document.activeElement.selectionStart:0;
-  $('#view').innerHTML=view==='agenda'?agenda():view==='cal'?cal():view==='clients'?clients():view==='project'?plan():view==='money'?finance():projects();
+  $('#view').innerHTML=view==='agenda'?agenda():view==='cal'?cal():view==='clients'?clients():view==='project'?plan():view==='money'?finance():view==='tariffs'?tariffs():projects();
   if(focused){const i=$('#q');i.focus();i.setSelectionRange(pos,pos)}
   document.querySelectorAll('#view .itx,#view .ipr').forEach(autosize);
   const v=$('#view');v.classList.remove('anim');
@@ -1054,6 +1133,11 @@ $('#view').addEventListener('click',e=>{
   else if(d.act==='back'){view='projects';animNext=true;render()}
   else if(d.act==='share')shareDlg();
   else if(d.act==='sub')subForm();
+  else if(d.act==='tadd')tarForm();
+  else if(d.act==='tex'){S.tariffs=TAR_EX.map(x=>({...x,id:uid()}));save();toast('Створено приклад: зміни під себе')}
+  else if(d.tedit)tarForm((S.tariffs||[]).find(v=>v.id===d.tedit));
+  else if(d.tapply)tarApply(d.tapply);
+  else if(d.act==='tshare')tarShare();
   else if(d.pkt){pkgOpen.has(d.pkt)?pkgOpen.delete(d.pkt):pkgOpen.add(d.pkt);render()}
   else if(d.pkadd){const p=P(d.pkadd);p.pkg=p.pkg||{items:[]};const x={id:uid(),text:'',qty:'',type:'',done:false};p.pkg.items.push(x);save();const el=document.querySelector(`.pki[data-pkid="${x.id}"] .pkt`);el&&el.focus()}
   else if(d.pkex){const p=P(d.pkex);p.pkg={items:PKG_EX.map(([a,b,c])=>({id:uid(),text:a,qty:b,type:c,done:false}))};save();toast('Додано приклад: зміни під себе')}
@@ -1121,6 +1205,7 @@ async function viewer(){
   document.body.classList.add('viewer');const sv=$('#sv');sv.hidden=false;
   let d;try{d=await unpack(h.slice(7))}catch(e){sv.innerHTML='<div class="wrap"><div class="empty" style="margin-top:40px"><h3>Посилання пошкоджене</h3><p>Попроси надіслати його ще раз.</p></div></div>';return true}
   if(d.k==='pkg'){pkgView(d);return true}
+  if(d.k==='tar'){tarView(d);return true}
   if(d.k||!(d.i||[]).every(a=>Array.isArray(a)&&/^\d{4}-\d{2}-\d{2}$/.test(a[0]))){sv.innerHTML='<div class="wrap"><div class="empty" style="margin-top:40px"><h3>Оновлюю сторінку…</h3><p>Посилання створене в новішій версії планера.</p><p><button class="btn main" onclick="location.reload()">Оновити</button></p></div></div>';setTimeout(()=>{let r='';try{r=sessionStorage.getItem('rl')}catch(e){}if(!r){try{sessionStorage.setItem('rl','1')}catch(e){}location.reload()}},2500);return true}
   const it=(d.i||[]).map(a=>({date:a[0],time:a[1],type:a[2],title:a[3],notes:a[4],status:a[5],ap:a[6],link:safeUrl(a[7]),done:!!a[8],pub:!!a[9]}));
   if(d.r){report(d,it);return true}
@@ -1178,7 +1263,7 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
   let waiting=null;let show=w=>{waiting=w;$('#upd').classList.add('show')};
   $('#updBtn').onclick=()=>{if(waiting)waiting.postMessage('skip');else location.reload()};
-  let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});
+  let reloaded=false;const hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtl&&!reloaded){reloaded=true;location.reload()}});
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
     const isV=location.hash.startsWith('#share=');if(isV)show=w=>w.postMessage('skip');if(reg.waiting&&navigator.serviceWorker.controller)show(reg.waiting);if(isV)reg.update().catch(()=>{});
     reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)show(w)})});

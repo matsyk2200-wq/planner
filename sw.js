@@ -1,5 +1,5 @@
 // Контент-планер: офлайн-кеш. Версія змінюється при кожній збірці.
-const CACHE = 'planer-0588e4d0c2';
+const CACHE = 'planer-b539145468';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   'fonts/manrope-cyrillic-400-normal.woff2', 'fonts/manrope-cyrillic-500-normal.woff2', 'fonts/manrope-cyrillic-700-normal.woff2',
   'fonts/manrope-latin-400-normal.woff2', 'fonts/manrope-latin-500-normal.woff2', 'fonts/manrope-latin-700-normal.woff2',
