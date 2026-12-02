@@ -396,6 +396,29 @@ span.pubb{cursor:default;display:inline-block;line-height:22px}
 .pchip.ok{background:color-mix(in srgb,#2bb673 16%,transparent);color:light-dark(#1d7a4c,#6fe0a6)}.pchip.late{background:color-mix(in srgb,#ff6b2c 16%,transparent);color:light-dark(#c2410c,#ffb07c)}
 .paychip .pct{flex:1 1 auto;min-width:0}
 @media(max-width:600px){.payrow .lnk{flex-basis:100%;order:3}.frow .btn.ghost{display:none}}
+.pkg{margin-top:14px;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.pkh{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.pkh:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}.pkh b{font-family:Unbounded,sans-serif;font-weight:500;font-size:15px;white-space:nowrap}.pkh span{flex:1;min-width:0;font-size:13px;color:var(--mute)}
+.pkh .chev{color:var(--mute);transition:transform .3s;flex:none}.pkg.open .pkh .chev{transform:rotate(180deg)}.pkg.open .pkh{border-bottom:1px solid var(--line)}
+.pkb{padding:14px 16px 16px}
+.pkprice{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}.pkprice label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700}
+.pkprice input,.pkprice select{min-height:42px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);font-size:16px}
+.pkpi{display:flex;align-items:center;gap:6px}.pkpi input{width:140px}.pkprice .hint2{flex:1 1 220px}
+.pkl{display:flex;flex-direction:column;gap:6px}
+.pki{display:grid;grid-template-columns:24px minmax(0,1fr) 70px 130px 118px 36px;gap:8px;align-items:center;padding:6px 8px;border-radius:12px;background:var(--soft)}
+.pki input[type=checkbox]{width:20px;height:20px;accent-color:#2bb673}
+.pki .pkt,.pki .pkq,.pki .pks{border:1px solid transparent;border-radius:9px;background:transparent;min-height:38px;padding:0 8px;font-size:15px;width:100%}
+.pki .pkt:focus,.pki .pkq:focus,.pki .pks:focus{outline:0;border-color:var(--berry);background:var(--bg)}
+.pki .pkt{font-weight:600}.pki.done .pkt{text-decoration:line-through;color:var(--mute)}
+.pkp{font-size:12px;font-weight:700;white-space:nowrap;color:light-dark(#8a6400,#ffd45c);background:color-mix(in srgb,#f2b705 16%,transparent);border-radius:7px;padding:3px 8px}.pkp{justify-self:start}.pkp.ok{color:light-dark(#1d7a4c,#6fe0a6);background:color-mix(in srgb,#2bb673 16%,transparent)}
+.pka{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:700px){.pkp0{display:none}.pki{grid-template-columns:24px minmax(0,1fr) 36px;grid-template-areas:"c t d" ". q q" ". p p"}.pki input[type=checkbox]{grid-area:c}.pki .pkt{grid-area:t}.pki .btn{grid-area:d}
+ .pki .pkq,.pki .pks{grid-area:q}.pki .pkq{width:72px}.pki .pks{margin-left:80px;width:calc(100% - 80px)}.pki .pkp{grid-area:p;justify-self:start}}
+.pkgprice{font-size:18px!important}.pkgprice strong{font-family:Unbounded,sans-serif;font-weight:500;font-size:clamp(28px,5vw,40px);color:var(--lime);margin-right:6px}
+.pkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.pkc{padding:16px;border-radius:18px;background:color-mix(in srgb,var(--tc) 12%,var(--card));border:1px solid color-mix(in srgb,var(--tc) 28%,var(--line))}.pkc b{display:block;font-family:Unbounded,sans-serif;font-weight:500;font-size:32px;color:var(--tc)}.pkc span{font-weight:600}
+.pkr .rt{order:0!important;flex:1 1 auto!important}.pkv{padding-top:40px}.pkv>.rh:first-child{margin-top:0}
+.pkr .ck{width:24px;height:24px;border-radius:7px;background:#2bb673;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
 .notice{display:flex;align-items:center;gap:8px;width:100%;margin-top:14px;padding:12px 16px;border-radius:14px;border:1px solid color-mix(in srgb,#ff9f1c 35%,transparent);background:color-mix(in srgb,#ff9f1c 8%,transparent);font-size:14px;font-weight:600;text-align:left}
 .notice u{margin-left:auto;text-underline-offset:3px}
 .debt{color:light-dark(#b04a00,#ffb26b);font-weight:700}
@@ -511,7 +534,7 @@ const LS='content-planner-v1';
 
 let S={projects:[],clients:[],events:[],subs:[],pays:[]};
 let view='agenda',fProj='',q='',showPast=false,calM=new Date(),selDay=key(new Date());
-const openRows=new Set(),openAg=new Set();let ptab='plan',iFmt='',lastBand='',animNext=true,sumM=new Date(),curProj='',planM=new Date(),pType='',scT=null;
+const pkgOpen=new Set(),openRows=new Set(),openAg=new Set();let ptab='plan',iFmt='',lastBand='',animNext=true,sumM=new Date(),curProj='',planM=new Date(),pType='',scT=null;
 let mode='local',ref=null,lastJson='',writing=false,pending=false,wTimer=null;
 
 function norm(o){const n={projects:Array.isArray(o?.projects)?o.projects:[],clients:Array.isArray(o?.clients)?o.clients:[],events:Array.isArray(o?.events)?o.events:[],subs:Array.isArray(o?.subs)?o.subs:[],pays:Array.isArray(o?.pays)?o.pays:[]};
@@ -712,6 +735,28 @@ function payPopup(){
   $('#cx').onclick=closeDlg;
   dlg.querySelectorAll('[data-ppay]').forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.ppay.split('~');setPaid(k,id,true);save();b.replaceWith(Object.assign(document.createElement('span'),{className:'okp',textContent:'отримано'}))});
 }
+
+const PKG_EX=[['Бриф: цілі, аудиторія, стиль','',''],['Договір і передоплата','',''],['Доступи до акаунтів','',''],['Погодити контент-план на місяць','',''],['Рілс','8','Рілс'],['Сторіс','20','Сторіс'],['Карусель','4','Карусель'],['Зйомка','2','Зйомка']];
+function pkgCard(p,mk){
+  const it=p.pkg?.items||[];const op=pkgOpen.has(p.id);const dn=it.filter(x=>x.done).length;const per=p.payPer||'m';
+  const mshort=planM.toLocaleDateString('uk-UA',{month:'long'});
+  const prog=x=>{if(!x.type||!num(x.qty))return'<span class="pkp0"></span>';const n=S.events.filter(e=>e.projectId===p.id&&e.type===x.type&&e.date&&e.date.slice(0,7)===mk).length;return `<span class="pkp ${n>=num(x.qty)?'ok':''}">${n} з ${num(x.qty)} у ${esc(mshort)}</span>`};
+  const sumTxt=[num(p.fee)?money(num(p.fee))+(per==='m'?' / місяць':per==='y'?' / рік':''):'',it.length?it.length+' '+plural(it.length,'пункт','пункти','пунктів'):'порожній',it.length?dn+' з '+it.length+' виконано':''].filter(Boolean).join(' · ');
+  return `<div class="pkg ${op?'open':''}"><button class="pkh" data-pkt="${esc(p.id)}" aria-expanded="${op}"><b>Пакет послуг</b><span>${esc(sumTxt)}</span><svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+  ${op?`<div class="pkb">
+   <div class="pkprice"><label>Ціна пакета<div class="pkpi"><input data-pk="fee" inputmode="decimal" maxlength="12" value="${esc(p.fee)}" placeholder="напр. 15000"><span>₴</span></div></label>
+   <label>Як часто<select data-pk="payPer">${Object.entries(PER).map(([k,v])=>`<option value="${k}" ${per===k?'selected':''}>${cap(v)}</option>`).join('')}</select></label>
+   <span class="hint2">Це та сама сума, що й регулярна оплата в налаштуваннях. Дату оплати можна вказати там.</span></div>
+   <div class="pkl">${it.map(x=>`<div class="pki ${x.done?'done':''}" data-pkid="${esc(x.id)}"><input type="checkbox" data-pkf="done" ${x.done?'checked':''} aria-label="Виконано"><input class="pkt" data-pkf="text" maxlength="160" value="${esc(x.text)}" placeholder="Що входить у пакет"><input class="pkq" data-pkf="qty" inputmode="numeric" maxlength="4" value="${esc(x.qty)}" placeholder="к-сть" aria-label="Кількість"><select class="pks" data-pkf="type" aria-label="Формат"><option value="">формат —</option>${TYPES.map(t=>`<option ${t===x.type?'selected':''}>${t}</option>`).join('')}</select>${prog(x)}<button type="button" class="btn sm ghost ico" data-pkdel="${esc(x.id)}" aria-label="Видалити пункт"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div>`).join('')||'<p class="note">Опиши, що входить у співпрацю: етапи перед стартом і скільки контенту щомісяця. Для форматів вкажи кількість, і планер рахуватиме, скільки вже заплановано.</p>'}</div>
+   <div class="pka"><button type="button" class="btn sm" data-pkadd="${esc(p.id)}">+ Пункт пакета</button>${it.length?'':`<button type="button" class="btn sm ghost" data-pkex="${esc(p.id)}">Заповнити прикладом</button>`}${it.length?'<button type="button" class="btn sm ghost" data-act="sharepkg">Надіслати клієнту</button>':''}</div>
+  </div>`:''}</div>`;
+}
+$('#view').addEventListener('input',ev=>{const t=ev.target;const p=P(curProj);if(!p)return;
+  if(t.dataset.pk){p[t.dataset.pk]=t.value;clearTimeout(iT);iT=setTimeout(()=>save(true),400);return}
+  if(!t.dataset.pkf)return;const w=t.closest('.pki');const x=(p.pkg?.items||[]).find(i=>i.id===w?.dataset.pkid);if(!x)return;
+  if(t.dataset.pkf==='done'){x.done=t.checked;w.classList.toggle('done',x.done);save(true);return}
+  x[t.dataset.pkf]=t.value;clearTimeout(iT);iT=setTimeout(()=>save(true),400)});
+$('#view').addEventListener('change',ev=>{const t=ev.target;if(t.dataset.pk==='payPer'||t.dataset.pkf==='type'||t.dataset.pkf==='qty'||t.dataset.pk==='fee'){clearTimeout(iT);save()}});
 function plan(){
   const p=P(curProj);if(!p){view='projects';return projects()}
   const mk=planM.getFullYear()+'-'+pad(planM.getMonth()+1);
@@ -725,8 +770,9 @@ function plan(){
   const hd=`<div class="ihd"><span>Дата</span><span>Формат</span><span>Опис / сценарій ідеї</span><span>Посилання на ідею</span><span>Статус</span><span>Реквізит</span><span></span></div>`;
   let prev='';
   const rows=list=>list.map(e=>{const same=e.date&&e.date===prev;prev=e.date;return prow(e,p,same)}).join('');
-  return `<div class="ph"><button class="btn sm ghost" data-act="back">‹ Проєкти</button><h2><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.name)}</h2><button class="btn sm ghost" data-ep="${esc(p.id)}">Налаштування</button><button class="btn sm ghost" data-act="paste">Вставити з таблиці</button><button class="btn sm ghost" data-addpayp="${esc(p.id)}">+ Оплата</button>${inM.length?'<button class="btn sm" data-act="share">Поділитися з клієнтом</button>':''}<button class="btn sm main" data-act="addplan">+ Пункт</button></div>
+  return `<div class="ph"><button class="btn sm ghost" data-act="back">‹ Проєкти</button><h2><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.name)}</h2><button class="btn sm ghost" data-ep="${esc(p.id)}">Налаштування</button><button class="btn sm ghost" data-act="paste">Вставити з таблиці</button><button class="btn sm ghost" data-addpayp="${esc(p.id)}">+ Оплата</button>${inM.length||p.pkg?.items?.length?'<button class="btn sm" data-act="share">Поділитися з клієнтом</button>':''}<button class="btn sm main" data-act="addplan">+ Пункт</button></div>
   ${(()=>{const l=moneyItems().filter(o=>o.pid===p.id&&o.d).sort((a,b)=>a.d.localeCompare(b.d));const tt=key(new Date());const show=l.filter(o=>!o.paid).concat(l.filter(o=>o.paid).slice(-2));if(!show.length)return'';return `<div class="pstrip"><span class="lb">Оплати</span>${show.map(o=>`<button class="pchip ${o.paid?'ok':o.d<tt?'late':''}" data-mopen="${esc(o.kind)}~${esc(o.id)}">${esc(money(o.amt))} · ${o.paid?'оплачено':'до '+esc(dsh(o.d))}</button>`).join('')}</div>`})()}
+  ${pkgCard(p,mk)}
   <div class="calhead"><button class="btn sm" data-pm="-1" aria-label="Попередній місяць">‹</button><h3>${esc(cap(planM.toLocaleDateString('uk-UA',{month:'long',year:'numeric'})))}</h3><span class="sub">${inM.length?ready+' з '+inM.length+' готово':''}</span><button class="btn sm" data-pm="1" aria-label="Наступний місяць">›</button></div>
   ${types.length>1?`<div class="bar" style="padding-top:0"><button class="chip ${pType?'':'on'}" data-ptype="">Усе</button>${types.map(t=>`<button class="chip ${pType===t?'on':''}" data-ptype="${esc(t)}"><span class="dot" style="background:${TC[t]}"></span>${esc(t)} · ${inM.concat(und).filter(e=>e.type===t).length}</button>`).join('')}</div>`:''}
   <div class="itable">${items.length?hd+rows(items):`<div class="empty" style="margin-top:4px"><h3>У цьому місяці ще нічого не заплановано</h3><p>Додай рядок або постав дату ідеї нижче.</p></div>`}</div>
@@ -982,6 +1028,11 @@ $('#view').addEventListener('click',e=>{
   else if(d.act==='back'){view='projects';animNext=true;render()}
   else if(d.act==='share')shareDlg();
   else if(d.act==='sub')subForm();
+  else if(d.pkt){pkgOpen.has(d.pkt)?pkgOpen.delete(d.pkt):pkgOpen.add(d.pkt);render()}
+  else if(d.pkadd){const p=P(d.pkadd);p.pkg=p.pkg||{items:[]};const x={id:uid(),text:'',qty:'',type:'',done:false};p.pkg.items.push(x);save();const el=document.querySelector(`.pki[data-pkid="${x.id}"] .pkt`);el&&el.focus()}
+  else if(d.pkex){const p=P(d.pkex);p.pkg={items:PKG_EX.map(([a,b,c])=>({id:uid(),text:a,qty:b,type:c,done:false}))};save();toast('Додано приклад: зміни під себе')}
+  else if(d.pkdel){const p=P(curProj);const l=p.pkg.items;const i=l.findIndex(x=>x.id===d.pkdel);const old=l[i];l.splice(i,1);save();toast('Пункт видалено',()=>{l.splice(i,0,old);save()})}
+  else if(d.act==='sharepkg')shareDlg('pkg');
   else if(d.act==='addpay')payForm({});
   else if('addpayp' in d)payForm({projectId:d.addpayp});
   else if(d.mon){const [k,id]=d.mon.split('~');const v=!isPaid(k,id);setPaid(k,id,v);save();toast(v?'Оплату отримано':'Позначено як неоплачене',()=>{setPaid(k,id,!v);save()})}
@@ -1014,32 +1065,35 @@ async function pack(o){const j=new TextEncoder().encode(JSON.stringify(o));
 async function unpack(s){let b=ub64(s.slice(1));
   if(s[0]==='1')b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
   return JSON.parse(new TextDecoder().decode(b))}
+async function pkgLink(){const p=P(curProj);return SHARE_BASE+'#share='+await pack({v:1,k:'pkg',n:p.name,c:p.color,fee:num(p.fee)||0,per:p.payPer||'m',t:key(new Date()),i:(p.pkg?.items||[]).filter(x=>x.text).map(x=>[x.text,num(x.qty)||0,x.type||''])})}
 async function shareLink(notes,rep){
   const p=P(curProj),mk=planM.getFullYear()+'-'+pad(planM.getMonth()+1);
   const it=S.events.filter(e=>e.projectId===p.id&&e.date.slice(0,7)===mk).sort(byTime)
     .map(e=>[e.date,e.time||'',e.type||'Інше',e.title,notes?e.notes||'':'',e.status||'plan',p.approval&&AP.includes(e.type)&&apS(e)!=='none'?(e.approved?1:0):-1,safeUrl(e.link),e.done?1:0,e.pub?1:0]);
   return SHARE_BASE+'#share='+await pack({v:1,r:rep?1:0,n:p.name,c:p.color,m:mk,t:key(new Date()),i:it})}
-function shareDlg(){
+function shareDlg(start){
   const mn=cap(planM.toLocaleDateString('uk-UA',{month:'long',year:'numeric'}));
-  openDlg(`<h3>Поділитися з клієнтом</h3><div class="seg" role="radiogroup"><label><input type="radio" name="shm" value="plan" checked><span>План</span></label><label><input type="radio" name="shm" value="rep"><span>Звіт за місяць</span></label></div>
+  openDlg(`<h3>Поділитися з клієнтом</h3><div class="seg" role="radiogroup"><label><input type="radio" name="shm" value="plan" ${start==='pkg'?'':'checked'}><span>План</span></label><label><input type="radio" name="shm" value="rep"><span>Звіт</span></label><label><input type="radio" name="shm" value="pkg" ${start==='pkg'?'checked':''}><span>Пакет послуг</span></label></div>
   <p class="dq" id="shd"></p>
   <label class="tg" style="padding-top:0"><input type="checkbox" id="shn" checked><span>Показувати нотатки</span></label>
   <div class="f"><label for="shl">Посилання</label><textarea id="shl" readonly rows="3" style="font-size:13px;min-height:70px"></textarea></div>
   <p class="sub dq">Це знімок плану на зараз. Якщо щось зміниться, надішли посилання ще раз.</p>
   <div class="dact"><a class="btn ghost" id="shv" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Переглянути</a><span class="sp"></span>${navigator.share?'<button type="button" class="btn" id="shs">Надіслати</button>':''}<button type="button" class="btn main" id="shc">Копіювати</button></div>`);
   let link='';
-  const rep=()=>dlg.querySelector('input[name=shm]:checked').value==='rep';
-  const upd=async()=>{$('#shd').textContent=rep()?`Клієнт побачить підсумки за ${mn.toLowerCase()}: скільки зроблено й що в роботі, розбивку за форматами й посилання на готовий контент.`:`Клієнт побачить план на ${mn.toLowerCase()}: описи, статуси${P(curProj)?.approval?', узгодження':''} й посилання. Ціни, клієнти й сценарії не показуються, і змінити нічого не можна.`;
+  const mode=()=>dlg.querySelector('input[name=shm]:checked').value;const rep=()=>mode()==='rep';
+  const upd=async()=>{$('#shn').closest('label').hidden=mode()==='pkg';if(mode()==='pkg'){$('#shd').textContent='Клієнт побачить ваш пакет послуг: що входить у співпрацю, кількість контенту та ціну. Відмітки «виконано» не показуються.';link=await pkgLink();$('#shl').value=link;$('#shv').href=link;return}
+    $('#shd').textContent=rep()?`Клієнт побачить підсумки за ${mn.toLowerCase()}: скільки зроблено й що в роботі, розбивку за форматами й посилання на готовий контент.`:`Клієнт побачить план на ${mn.toLowerCase()}: описи, статуси${P(curProj)?.approval?', узгодження':''} й посилання. Ціни, клієнти й сценарії не показуються, і змінити нічого не можна.`;
     link=await shareLink($('#shn').checked,rep());$('#shl').value=link;$('#shv').href=link};
   upd();$('#shn').onchange=upd;dlg.querySelectorAll('input[name=shm]').forEach(x=>x.onchange=upd);
   $('#shl').onclick=()=>$('#shl').select();
   $('#shc').onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('Посилання скопійовано')}catch(e){$('#shl').select();toast('Виділила посилання: скопіюй його вручну')}};
-  if($('#shs'))$('#shs').onclick=async()=>{try{await navigator.share({title:(rep()?'Звіт: ':'Контент-план: ')+P(curProj).name,url:link})}catch(e){}};
+  if($('#shs'))$('#shs').onclick=async()=>{try{await navigator.share({title:(mode()==='pkg'?'Пакет послуг: ':rep()?'Звіт: ':'Контент-план: ')+P(curProj).name,url:link})}catch(e){}};
 }
 async function viewer(){
   const h=location.hash;if(!h.startsWith('#share='))return false;
   document.body.classList.add('viewer');const sv=$('#sv');sv.hidden=false;
   let d;try{d=await unpack(h.slice(7))}catch(e){sv.innerHTML='<div class="wrap"><div class="empty" style="margin-top:40px"><h3>Посилання пошкоджене</h3><p>Попроси надіслати його ще раз.</p></div></div>';return true}
+  if(d.k==='pkg'){pkgView(d);return true}
   const it=(d.i||[]).map(a=>({date:a[0],time:a[1],type:a[2],title:a[3],notes:a[4],status:a[5],ap:a[6],link:safeUrl(a[7]),done:!!a[8],pub:!!a[9]}));
   if(d.r){report(d,it);return true}
   const types=TYPES.filter(t=>it.some(e=>e.type===t));const ready=it.filter(e=>e.status==='ready').length;const wa=it.some(e=>e.ap>=0);
@@ -1057,6 +1111,16 @@ async function viewer(){
    ${it.length?`<div class="ptable ${wa?'wa':''}"><div class="phd"><span>Дата</span><span>Тип</span><span>Що</span><span>${wa?'Статус і узгодження':'Статус'}</span><span></span></div>${rows}</div>`:'<div class="empty"><h3>План поки порожній</h3></div>'}
    <p class="note" style="margin:26px 0 40px;text-align:center">Це знімок плану на момент надсилання. Якщо щось зміниться, ви отримаєте нове посилання.</p></div>`;
   return true;
+}
+function pkgView(d){
+  const sv=$('#sv');const col=/^#[0-9a-f]{6}$/i.test(d.c)?d.c:'#c21a5a';const it=(d.i||[]).map(a=>({text:a[0],qty:+a[1]||0,type:a[2]||''}));
+  const fmt=it.filter(x=>x.qty&&x.type),other=it.filter(x=>!(x.qty&&x.type));
+  document.title='Пакет послуг: '+(d.n||'');
+  sv.innerHTML=`<section class="hero svh"><span class="blob b1"></span><span class="blob b2"></span><div class="wrap"><div class="copy"><span class="kick">Пакет послуг</span><h1><span class="dot" style="background:${esc(col)}"></span>${esc(d.n||'')}</h1>
+   ${d.fee?`<p class="pkgprice"><strong>${esc(money(d.fee))}</strong>${d.per==='m'?' на місяць':d.per==='y'?' на рік':''}</p>`:''}</div></div></section>
+   <div class="wrap content pkv">${fmt.length?`<h3 class="rh">Контент ${d.per==='m'?'щомісяця':''}</h3><div class="pkgrid">${fmt.map(x=>`<div class="pkc" style="--tc:${TC[x.type]||'#999'}"><b>${x.qty}</b><span>${esc(x.text)}</span></div>`).join('')}</div>`:''}
+   ${other.length?`<h3 class="rh">Що входить</h3><div class="rl">${other.map(x=>`<div class="rr pkr"><span class="ck">✓</span><span class="rt">${esc(x.text)}${x.qty?' · '+x.qty:''}</span></div>`).join('')}</div>`:''}
+   <p class="note" style="margin:26px 0 40px;text-align:center">${d.t?'Актуально на '+esc(parse(d.t).toLocaleDateString('uk-UA',{day:'numeric',month:'long',year:'numeric'})):''}</p></div>`;
 }
 function report(d,it){
   const sv=$('#sv');const [y,m]=String(d.m||'').split('-').map(Number);const mn=y?new Date(y,m-1,1).toLocaleDateString('uk-UA',{month:'long',year:'numeric'}):'';
