@@ -457,6 +457,9 @@ span.pubb{cursor:default;display:inline-block;line-height:22px}
 @media(max-width:600px){.vgrid{grid-template-columns:1fr}.vlock{padding:18px}}
 .usd{display:block;font-family:Manrope,sans-serif;font-size:13px;font-weight:600;color:var(--mute);margin-top:1px}.rr .am .usd{font-size:12px;text-align:right}
 .tusd{font-size:15px;font-weight:600;opacity:.85}.tusd s{opacity:.7;margin-left:4px}.pkgprice .usd{display:inline;font-size:16px;color:inherit;opacity:.75}
+.usdh{display:block;font-size:12.5px;font-weight:500;color:var(--mute);margin-top:4px;min-height:1em}.usdin{all:unset;cursor:pointer;color:var(--berry);font-weight:700;text-decoration:underline;text-underline-offset:2px}.usdin:focus-visible{outline:2px solid var(--lime)}
+.usdw{display:inline-flex;align-items:center;gap:4px;margin-right:4px}.usdw b{color:var(--ink)}.usdi{width:90px;min-height:34px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);font-size:16px;margin-right:6px}
+.conv{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.conv b{flex:1 1 100%;font-size:14px}.conv label{display:flex;align-items:center;gap:6px;flex:1 1 120px}.conv input{width:100%;min-width:0;min-height:42px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);font-size:16px}.conv label span{font-weight:700}.cvx{color:var(--mute);font-weight:700}.conv small{flex:1 1 100%;color:var(--mute);font-size:12.5px}
 .rate{margin:10px 0 0;font-size:13px;color:var(--mute);text-align:right}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:8px;align-items:stretch}
 .tar{position:relative;color:#fff;border-radius:26px;padding:24px 22px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 48px -24px rgba(40,10,30,.55);overflow:hidden;isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
@@ -786,7 +789,7 @@ function finance(){
    <div class="sumn"><div><span>Заплановано</span><strong>${esc(money(plan))}</strong>${usdS(plan)}</div><div><span>Отримано</span><strong>${esc(money(got))}</strong>${usdS(got)}</div><div><span>Очікується</span><strong>${esc(money(plan-got))}</strong>${usdS(plan-got)}</div></div>
    <div class="meter"><i style="width:${plan?Math.round(got/plan*100):0}%"></i></div>
    <div class="sumn s2"><div><span>Підписки за місяць</span><strong class="neg">−${esc(money(spend))}</strong>${usdS(-spend)}</div><div><span>Чистий дохід</span><strong>${esc(money(got-spend))}</strong>${usdS(got-spend)}</div></div>${bi.length?`<p class="barsum"><span class="barc">бартер</span> ${bi.length} ${plural(bi.length,'угода','угоди','угод')}${bv?' на ≈ '+esc(money(bv)):''} · отримано ${bi.filter(o=>o.paid).length} з ${bi.length} <small>(не входить у суми вище)</small></p>`:''}</div>
-  ${usdR?`<p class="rate">Курс НБУ: 1 $ = ${esc(usdR.toFixed(2).replace('.',','))} ₴ · ${usdD===key(new Date())?'оновлено сьогодні':'на '+esc(dsh(usdD))}</p>`:''}
+  ${usdR?`<div class="conv"><b>Конвертер</b><label><input id="cvu" inputmode="decimal" maxlength="12" placeholder="1000" aria-label="Сума в гривнях"><span>₴</span></label><span class="cvx">⇄</span><label><input id="cvd" inputmode="decimal" maxlength="12" placeholder="${esc(usd(1000).replace('$',''))}" aria-label="Сума в доларах"><span>$</span></label><small>Курс НБУ: 1 $ = ${esc(usdR.toFixed(2).replace('.',','))} ₴ · ${usdD===key(new Date())?'оновлено сьогодні':'на '+esc(dsh(usdD))}</small></div>`:`<p class="rate">Курс долара з'явиться, коли планер буде онлайн.</p>`}
   <div class="ideas-h"><h3>Оплати по проєктах</h3><span class="sub">за датою оплати</span><button class="btn sm main" data-act="addpay">+ Оплата</button></div>
   ${byP.length?byP.map(({p,l})=>{const lm=l.filter(o=>!o.bar);const tot=lm.reduce((a,o)=>a+o.amt,0),ok=lm.filter(o=>o.paid).reduce((a,o)=>a+o.amt,0);return `<div class="pgrp"><div class="frow"><span><i style="background:${esc(p.color)}"></i>${esc(p.name)}</span><div class="meter"><i style="width:${tot?Math.round(ok/tot*100):(l.every(o=>o.paid)?100:0)}%;background:${esc(p.color)}"></i></div><b>${tot?esc(money(ok))+' з '+esc(money(tot)):'бартер'}</b></div><div class="rl">${l.map(row).join('')}</div></div>`}).join(''):'<p class="note">У цьому місяці немає оплат по проєктах. Додай оплату кнопкою «+ Оплата»: проєкт, сума й дата, коли клієнт має заплатити.</p>'}
   <div class="ideas-h"><h3>Разові роботи</h3><span class="sub">без проєкту</span><button class="btn sm" data-addpayp="">+ Разова оплата</button></div>
@@ -801,7 +804,7 @@ function payForm(x={}){
   <div class="f"><label for="yt">За що</label><input id="yt" maxlength="120" value="${esc(x.title)}" placeholder="Аванс за грудень, зйомка лукбуку…"></div>
   <div class="f"><label>Як оплачує</label><div class="seg"><label><input type="radio" name="ybk" value="" ${x.bar?'':'checked'}><span>Гроші</span></label><label><input type="radio" name="ybk" value="1" ${x.bar?'checked':''}><span>Бартер</span></label></div></div>
   <div class="f" id="ybw" ${x.bar?'':'hidden'}><label for="ybt">Що отримуєш</label><input id="ybt" maxlength="160" value="${esc(x.barW)}" placeholder="Косметика бренду, вечеря на двох, сертифікат…"></div>
-  <div class="two"><div class="f"><label for="ya" id="yal">${x.bar?'Орієнтовна вартість, ₴':'Сума, ₴'}</label><input id="ya" inputmode="decimal" maxlength="12" value="${esc(x.amount)}" ${x.bar?'placeholder="необов\'язково"':''}></div>
+  <div class="two"><div class="f"><label for="ya" id="yal">${x.bar?'Орієнтовна вартість, ₴':'Сума, ₴'}</label><input id="ya" data-usd inputmode="decimal" maxlength="12" value="${esc(x.amount)}" ${x.bar?'placeholder="необов\'язково"':''}><small class="usdh"></small></div>
   <div class="f"><label for="yd">Дата оплати</label><input id="yd" type="date" required value="${esc(x.date||key(new Date()))}"></div></div>
   <label class="tg" style="padding-top:0"><input type="checkbox" id="ypd" ${x.paid?'checked':''}><span>Вже оплачено / отримано</span></label>
   <div class="dact">${isNew?'':'<button type="button" class="btn danger" id="del">Видалити</button>'}<span class="sp"></span><button type="button" class="btn ghost" id="cx">Скасувати</button><button class="btn main">Зберегти</button></div></form>`);
@@ -816,7 +819,7 @@ function subForm(x={}){
   const isNew=!x.id;
   openDlg(`<h3>${isNew?'Нова підписка':'Підписка'}</h3><form id="fm">
   <div class="f"><label for="sn">Сервіс</label><input id="sn" required maxlength="60" value="${esc(x.name)}" placeholder="Canva, CapCut…"></div>
-  <div class="two"><div class="f"><label for="sa">Сума, ₴</label><input id="sa" required inputmode="decimal" maxlength="12" value="${esc(x.amount)}"></div>
+  <div class="two"><div class="f"><label for="sa">Сума, ₴</label><input id="sa" data-usd required inputmode="decimal" maxlength="12" value="${esc(x.amount)}"><small class="usdh"></small></div>
   <div class="f"><label for="sp">Як часто</label><select id="sp"><option value="m" ${(x.per||'m')==='m'?'selected':''}>Щомісяця</option><option value="y" ${x.per==='y'?'selected':''}>Щороку</option></select></div></div>
   <div class="f"><label for="sd">Дата оплати</label><input id="sd" type="date" required value="${esc(x.date)}"></div>
   <div class="dact">${isNew?'':'<button type="button" class="btn danger" id="del">Видалити</button>'}<span class="sp"></span><button type="button" class="btn ghost" id="cx">Скасувати</button><button class="btn main">Зберегти</button></div></form>`);
@@ -846,7 +849,7 @@ function pkgCard(p,mk){
   const sumTxt=[num(p.fee)?money(num(p.fee))+(usd(num(p.fee))?' ('+usd(num(p.fee))+')':'')+(per==='m'?' / місяць':per==='y'?' / рік':''):'',p.barter?(num(p.fee)?'+ ':'')+'бартер':'',it.length?it.length+' '+plural(it.length,'пункт','пункти','пунктів'):'порожній',it.length?dn+' з '+it.length+' виконано':''].filter(Boolean).join(' · ');
   return `<div class="pkg ${op?'open':''}"><button class="pkh" data-pkt="${esc(p.id)}" aria-expanded="${op}"><b>Пакет послуг</b><span>${p.tariff?'Тариф «'+esc(p.tariff)+'» · ':''}${esc(sumTxt)}</span><svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
   ${op?`<div class="pkb">
-   <div class="pkprice"><label>Ціна пакета<div class="pkpi"><input data-pk="fee" inputmode="decimal" maxlength="12" value="${esc(p.fee)}" placeholder="напр. 15000"><span>₴</span></div></label>
+   <div class="pkprice"><label>Ціна пакета<div class="pkpi"><input data-pk="fee" data-usd inputmode="decimal" maxlength="12" value="${esc(p.fee)}" placeholder="напр. 15000"><span>₴</span></div><small class="usdh"></small></label>
    <label>Як часто<select data-pk="payPer">${Object.entries(PER).map(([k,v])=>`<option value="${k}" ${per===k?'selected':''}>${cap(v)}</option>`).join('')}</select></label>
    <label>Дата оплати<input type="date" data-pk="payDate" value="${esc(p.payDate)}"></label>
    <label class="pkbar">Бартер <small>(якщо клієнт розраховується продукцією чи послугами)</small><input data-pk="barter" maxlength="160" value="${esc(p.barter)}" placeholder="напр. продукція бренду, абонемент у зал"></label></div>
@@ -950,7 +953,7 @@ function tarForm(x={}){const isNew=!x.id;let g=x.grad||0;const d0=num(x.disc);
   <div class="f"><label for="tn">Назва тарифу</label><input id="tn" required maxlength="40" value="${esc(x.name)}" placeholder="Старт, Стандарт, Преміум…"></div>
   <div class="f"><label>Оплата</label><div class="seg tpm">${[['m','Гроші'],['b','Бартер'],['mb','Гроші або бартер']].map(([k,v])=>`<label><input type="radio" name="tpm" value="${k}" ${(x.pm||'m')===k?'checked':''}><span>${v}</span></label>`).join('')}</div></div>
   <div class="f" id="tbw" ${(x.pm||'m')==='m'?'hidden':''}><label for="tbt">Умови бартеру</label><input id="tbt" maxlength="160" value="${esc(x.barter)}" placeholder="Продукція бренду на суму від 10 000 ₴"></div>
-  <div class="two"><div class="f" id="tpw"><label for="tp">Ціна, ₴</label><input id="tp" inputmode="decimal" maxlength="12" value="${esc(x.price)}"></div>
+  <div class="two"><div class="f" id="tpw"><label for="tp">Ціна, ₴</label><input id="tp" data-usd inputmode="decimal" maxlength="12" value="${esc(x.price)}"><small class="usdh"></small></div>
   <div class="f"><label for="tpe">Як часто</label><select id="tpe"><option value="m" ${(x.per||'m')==='m'?'selected':''}>Щомісяця</option><option value="once" ${x.per==='once'?'selected':''}>Разово</option><option value="y" ${x.per==='y'?'selected':''}>Щороку</option></select></div></div>
   <div class="f" id="tdw"><label>Знижка</label><div class="seg dseg">${[0,10,20,30].map(v=>`<label><input type="radio" name="dsc" value="${v}" ${d0===v?'checked':''}><span>${v?v+'%':'Без знижки'}</span></label>`).join('')}<label><input type="radio" name="dsc" value="c" ${[0,10,20,30].includes(d0)?'':'checked'}><span>Своя</span></label></div>
    <div class="dcus" id="dcus" ${[0,10,20,30].includes(d0)?'hidden':''}><input id="tdc" inputmode="numeric" maxlength="2" value="${[0,10,20,30].includes(d0)?'':esc(d0)}" placeholder="напр. 15"><span>%</span></div></div>
@@ -1150,7 +1153,7 @@ function evForm(e={}){
   <div class="f"><label for="flk">Посилання на готовий контент</label><input id="flk" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="500" value="${esc(e.link)}" placeholder="https://drive.google.com/…"></div>
   <div class="f"><label for="fc">Клієнт</label><select id="fc">${opts(S.clients,e.clientId,'Без клієнта')}<option value="__new">+ Новий клієнт…</option></select></div>
   <div class="f" id="fnw" hidden><label for="fcn">Ім'я нового клієнта</label><input id="fcn" maxlength="80"></div>
-  <div class="two"><div class="f"><label for="fpr">Оплата, ₴</label><input id="fpr" inputmode="decimal" maxlength="12" value="${esc(e.price)}" placeholder="необов'язково"></div>
+  <div class="two"><div class="f"><label for="fpr">Оплата, ₴</label><input id="fpr" data-usd inputmode="decimal" maxlength="12" value="${esc(e.price)}" placeholder="необов'язково"><small class="usdh"></small></div>
   <div class="f"><label for="fpdt">Дата оплати</label><input id="fpdt" type="date" value="${esc(e.payDate)}"></div></div>
   <label class="tg" style="padding-top:0"><input type="checkbox" id="fpd" ${e.paid?'checked':''}><span>Вже оплачено</span></label>
   ${isNew?`<div class="f"><label for="frp">Повторювати</label><select id="frp"><option value="">Не повторювати</option><option value="w4">Щотижня, 4 рази</option><option value="w8">Щотижня, 8 разів</option><option value="m3">Щомісяця, 3 рази</option><option value="m6">Щомісяця, 6 разів</option></select></div>`:''}
@@ -1401,6 +1404,13 @@ function report(d,it){
 viewer();
 addEventListener('hashchange',()=>{if(document.body.classList.contains('viewer')||location.hash.startsWith('#share='))location.reload()});
 setStatus('local','Збережено на телефоні');
+document.addEventListener('input',ev=>{const t=ev.target;
+  if(t.id==='cvu'||t.id==='cvd'){const v=num(t.value),o=$(t.id==='cvu'?'#cvd':'#cvu');if(!usdR||!o)return;o.value=t.value.trim()?(t.id==='cvu'?(v/usdR).toFixed(2).replace(/\.00$/,''):String(Math.round(v*usdR))):'';return}
+  if(t.classList.contains('usdi')){const m=t.closest('.f,label')?.querySelector('[data-usd]');if(m&&usdR){m.value=t.value.trim()?String(Math.round(num(t.value)*usdR)):'';m.dispatchEvent(new Event('input',{bubbles:true}))}return}
+  if(t.matches('[data-usd]'))usdHint(t)});
+function usdHint(t){const h=t.closest('.f,label')?.querySelector('.usdh');if(!h||h.querySelector('.usdi'))return;if(!usdR){h.textContent='';return}const u=usd(num(t.value));h.innerHTML=(u?'≈ '+esc(u)+' · ':'')+'<button type="button" class="usdin">ввести в $</button>'}
+document.addEventListener('click',ev=>{const b=ev.target.closest('.usdin');if(!b)return;const h=b.parentElement;const m=h.closest('.f,label')?.querySelector('[data-usd]');h.innerHTML='<span class="usdw"><b>$</b><input class="usdi" inputmode="decimal" maxlength="10" placeholder="0" aria-label="Сума в доларах"></span> → ₴ за курсом НБУ';const i=h.querySelector('.usdi');if(m&&num(m.value))i.value=(num(m.value)/usdR).toFixed(0);i.focus()});
+new MutationObserver(()=>document.querySelectorAll('[data-usd]').forEach(t=>{const h=t.closest('.f,label')?.querySelector('.usdh');if(h&&!h.dataset.init){h.dataset.init=1;usdHint(t)}})).observe(document.body,{childList:true,subtree:true});
 render();
 usdFetch();document.addEventListener('visibilitychange',()=>{if(!document.hidden)usdFetch()});
 setTimeout(payPopup,1500);
