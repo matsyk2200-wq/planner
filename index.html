@@ -1094,6 +1094,7 @@ async function viewer(){
   document.body.classList.add('viewer');const sv=$('#sv');sv.hidden=false;
   let d;try{d=await unpack(h.slice(7))}catch(e){sv.innerHTML='<div class="wrap"><div class="empty" style="margin-top:40px"><h3>Посилання пошкоджене</h3><p>Попроси надіслати його ще раз.</p></div></div>';return true}
   if(d.k==='pkg'){pkgView(d);return true}
+  if(d.k||!(d.i||[]).every(a=>Array.isArray(a)&&/^\d{4}-\d{2}-\d{2}$/.test(a[0]))){sv.innerHTML='<div class="wrap"><div class="empty" style="margin-top:40px"><h3>Оновлюю сторінку…</h3><p>Посилання створене в новішій версії планера.</p><p><button class="btn main" onclick="location.reload()">Оновити</button></p></div></div>';setTimeout(()=>{let r='';try{r=sessionStorage.getItem('rl')}catch(e){}if(!r){try{sessionStorage.setItem('rl','1')}catch(e){}location.reload()}},2500);return true}
   const it=(d.i||[]).map(a=>({date:a[0],time:a[1],type:a[2],title:a[3],notes:a[4],status:a[5],ap:a[6],link:safeUrl(a[7]),done:!!a[8],pub:!!a[9]}));
   if(d.r){report(d,it);return true}
   const types=TYPES.filter(t=>it.some(e=>e.type===t));const ready=it.filter(e=>e.status==='ready').length;const wa=it.some(e=>e.ap>=0);
@@ -1148,11 +1149,11 @@ setInterval(()=>{if(!ov.classList.contains('open')&&!document.activeElement?.clo
 /* offline + updates */
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
-  let waiting=null;const show=w=>{waiting=w;$('#upd').classList.add('show')};
+  let waiting=null;let show=w=>{waiting=w;$('#upd').classList.add('show')};
   $('#updBtn').onclick=()=>{if(waiting)waiting.postMessage('skip');else location.reload()};
   let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
-    if(reg.waiting&&navigator.serviceWorker.controller)show(reg.waiting);
+    const isV=location.hash.startsWith('#share=');if(isV)show=w=>w.postMessage('skip');if(reg.waiting&&navigator.serviceWorker.controller)show(reg.waiting);if(isV)reg.update().catch(()=>{});
     reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)show(w)})});
     const chk=()=>reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});setInterval(chk,30*60*1000);
   }).catch(()=>{});

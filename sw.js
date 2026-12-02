@@ -1,11 +1,11 @@
 // Контент-планер: офлайн-кеш. Версія змінюється при кожній збірці.
-const CACHE = 'planer-1515b5f070';
+const CACHE = 'planer-cdb9cfcd0d';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   'fonts/manrope-cyrillic-400-normal.woff2', 'fonts/manrope-cyrillic-500-normal.woff2', 'fonts/manrope-cyrillic-700-normal.woff2',
   'fonts/manrope-latin-400-normal.woff2', 'fonts/manrope-latin-500-normal.woff2', 'fonts/manrope-latin-700-normal.woff2',
   'fonts/unbounded-cyrillic-500-normal.woff2', 'fonts/unbounded-cyrillic-600-normal.woff2',
   'fonts/unbounded-latin-500-normal.woff2', 'fonts/unbounded-latin-600-normal.woff2'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(u => new Request(u, { cache: 'reload' }))))); });
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('planer-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
