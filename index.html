@@ -165,9 +165,9 @@ nav.tabs button.on{color:#fff}
 .cell .ds{display:flex;flex-wrap:wrap;gap:3px}
 .cell .ds .dot{width:8px;height:8px}
 .pvs{display:inline-flex;gap:2px;padding:3px;border-radius:12px;background:var(--soft);border:1px solid var(--line);margin:0 0 12px}.pvs button{border:0;background:none;min-height:34px;padding:0 14px;border-radius:9px;font-weight:700;font-size:14px;color:var(--mute)}.pvs button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
-.pgrid .pcell{min-height:104px}.pcell .ds{display:none}.pcl{display:flex;flex-direction:column;gap:3px;min-width:0}
-.pce{display:block;font-size:12px;line-height:1.3;padding:2px 6px;border-radius:6px;background:color-mix(in srgb,var(--tc) 16%,transparent);border-left:3px solid var(--tc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.pce b{font-weight:700}
-.pce.dn{--tc:var(--line);color:var(--mute);text-decoration:line-through}.pcm{font-size:12px;color:var(--mute);font-weight:700;padding-left:4px}.pcell.alld .n{color:var(--mute)}
+.pgrid .pcell{min-height:104px;min-width:0;overflow:hidden;align-items:stretch}.pcell .n{align-self:flex-start}.pcell .ds{display:none}.pcl{display:flex;flex-direction:column;gap:3px;min-width:0;width:100%;max-width:100%}
+.pce{display:block;box-sizing:border-box;max-width:100%;min-width:0;font-size:12px;line-height:1.3;padding:2px 6px;border-radius:6px;background:color-mix(in srgb,var(--tc) 16%,transparent);border-left:3px solid var(--tc);white-space:normal;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;color:var(--ink)}.pce b{display:block}.pce b{font-weight:700}
+.pce.dn{--tc:var(--line);color:var(--mute);text-decoration:line-through}.pcm{font-size:12px;color:var(--mute);font-weight:700;padding-left:4px}.pcell.alld:not(.today) .n{color:var(--mute)}
 @media(max-width:760px){.pgrid .pcell{min-height:54px}.pcell .ds{display:flex}.pcl{display:none}}
 @media(max-width:600px){.cell{min-height:54px;padding:5px;border-radius:10px}.grid{gap:3px}}
 
