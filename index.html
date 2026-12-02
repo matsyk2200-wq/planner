@@ -552,7 +552,7 @@ footer .wrap{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
     <button data-v="projects">Проєкти</button>
     <button data-v="money">Фінанси</button>
     <button data-v="tariffs">Тарифи</button>
-    <button data-v="docs">Документи</button>
+    <button data-v="docs" hidden>Документи</button>
     <button data-v="mine">Моє</button>
   </nav>
   <div id="view"></div>
@@ -996,6 +996,8 @@ $('#view').addEventListener('click',async ev=>{const b=ev.target.closest('[data-
   else if(d.vedit){const x=vData?.find(v=>v.id===d.vedit);if(x)vForm(x)}
   else if('vadd' in d){vForm({projectId:d.vadd})}});
 /* Документи ФОП: рахунок, акт, договір, реєстр доходів */
+/* ХОЛОДНИЙ РЕЗЕРВ: вкладка «Документи» вимкнена. Щоб увімкнути, постав FEAT_DOCS=true (код і дані збережені). */
+const FEAT_DOCS=false;
 const DOCT={inv:'Рахунок на оплату',act:'Акт наданих послуг',ctr:'Договір про надання послуг'};
 const MONTHS_GEN=['січень','лютий','березень','квітень','травень','червень','липень','серпень','вересень','жовтень','листопад','грудень'];
 function propis(sum){const n=Math.floor(Math.abs(sum)),k=Math.round((Math.abs(sum)-n)*100);
@@ -1316,10 +1318,11 @@ function scriptsDlg(id){
 }
 function render(){
   band();
+  {const db=document.querySelector('#tabs [data-v=docs]');if(db)db.hidden=!FEAT_DOCS;if(view==='docs'&&!FEAT_DOCS)view='agenda'}
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===(view==='project'?'projects':view)));
   moveInd();
   const focused=document.activeElement?.id==='q',pos=focused?document.activeElement.selectionStart:0;
-  $('#view').innerHTML=view==='agenda'?agenda():view==='cal'?cal():view==='clients'?clients():view==='project'?plan():view==='money'?finance():view==='tariffs'?tariffs():view==='mine'?mine():view==='docs'?docs():projects();
+  $('#view').innerHTML=view==='agenda'?agenda():view==='cal'?cal():view==='clients'?clients():view==='project'?plan():view==='money'?finance():view==='tariffs'?tariffs():view==='mine'?mine():view==='docs'&&FEAT_DOCS?docs():projects();
   if(focused){const i=$('#q');i.focus();i.setSelectionRange(pos,pos)}
   document.querySelectorAll('#view .itx,#view .ipr').forEach(autosize);
   const v=$('#view');v.classList.remove('anim');
