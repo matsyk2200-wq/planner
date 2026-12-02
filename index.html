@@ -387,6 +387,15 @@ span.pubb{cursor:default;display:inline-block;line-height:22px}
 .subr{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}.subr .sub2{font-size:13px;color:var(--mute)}.subr .nx{font-size:13px;color:var(--mute);white-space:nowrap}.subr .nx.soon{color:light-dark(#c2410c,#ffb07c);font-weight:700}
 .rr .am{font-family:Unbounded,sans-serif;font-weight:500;font-size:15px;white-space:nowrap;margin-left:auto}
 @media(max-width:600px){.subr .rt{order:0!important;flex:1 1 100%!important}.frow{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.frow .meter{grid-column:1/-1;order:3}.frow .btn,.frow .okp{grid-column:1/-1;order:4;justify-self:start}}
+.pgrp{margin-bottom:16px}.pgrp .frow{margin-bottom:8px}
+.payrow b:first-child{font-family:Unbounded,sans-serif;font-weight:500;font-size:14px;min-width:46px}
+.payrow .lnk{all:unset;cursor:pointer;flex:1 1 160px;min-width:0;font-weight:600;overflow-wrap:anywhere}.payrow .lnk:focus-visible{outline:3px solid var(--lime)}
+.payrow.ok{opacity:.7}.payrow.late .pay{background:color-mix(in srgb,#ff6b2c 16%,transparent);color:light-dark(#c2410c,#ffb07c)}
+.pstrip{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}.pstrip .lb{font-size:13px;font-weight:700;color:var(--mute);margin-right:4px}
+.pchip{border:0;border-radius:9px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;background:color-mix(in srgb,#f2b705 18%,transparent);color:light-dark(#8a6400,#ffd45c)}
+.pchip.ok{background:color-mix(in srgb,#2bb673 16%,transparent);color:light-dark(#1d7a4c,#6fe0a6)}.pchip.late{background:color-mix(in srgb,#ff6b2c 16%,transparent);color:light-dark(#c2410c,#ffb07c)}
+.paychip .pct{flex:1 1 auto;min-width:0}
+@media(max-width:600px){.payrow .lnk{flex-basis:100%;order:3}.frow .btn.ghost{display:none}}
 .notice{display:flex;align-items:center;gap:8px;width:100%;margin-top:14px;padding:12px 16px;border-radius:14px;border:1px solid color-mix(in srgb,#ff9f1c 35%,transparent);background:color-mix(in srgb,#ff9f1c 8%,transparent);font-size:14px;font-weight:600;text-align:left}
 .notice u{margin-left:auto;text-underline-offset:3px}
 .debt{color:light-dark(#b04a00,#ffb26b);font-weight:700}
@@ -484,18 +493,28 @@ function payDue(p){if(!num(p.fee)||!p.payDate)return null;const per=p.payPer||'m
   let i=0;while(key(occAt(p.payDate,per,i))<t&&i<1200)i++;
   for(let j=Math.max(0,i-3);j<=i+1;j++){const d=key(occAt(p.payDate,per,j));const k=payKey(p,d);if(!paid.includes(k))return{d,k}}
   return null}
+function moneyItems(){const out=[];
+  S.projects.forEach(p=>{const pd=payDue(p);if(pd)out.push({kind:'fee',id:p.id+'|'+pd.k,pid:p.id,name:p.name,what:'регулярна оплата',amt:num(p.fee),d:pd.d,col:p.color,paid:false})});
+  (S.pays||[]).forEach(x=>{const p=P(x.projectId);out.push({kind:'pay',id:x.id,pid:p?p.id:'',name:p?p.name:(x.title||'Разова робота'),what:p?(x.title||'оплата'):'разова робота',amt:num(x.amount),d:x.date||'',col:p?.color||'#868e96',paid:!!x.paid})});
+  S.events.forEach(e=>{if(!num(e.price))return;const p=P(e.projectId);out.push({kind:'ev',id:e.id,pid:p?p.id:'',name:p?p.name:e.title,what:p?e.title:'разова робота',amt:num(e.price),d:e.payDate||e.date||'',col:p?.color||'#868e96',paid:!!e.paid})});
+  return out}
+const moneyDue=upTo=>moneyItems().filter(o=>!o.paid&&o.d&&o.d<=upTo).sort((a,b)=>a.d.localeCompare(b.d));
+function setPaid(kind,id,v){if(kind==='fee'){const [pid,k]=id.split('|');const p=P(pid);if(!p)return;p.paidK=(p.paidK||[]).filter(x=>x!==k);if(v)p.paidK.push(k)}
+  else if(kind==='pay'){const x=(S.pays||[]).find(o=>o.id===id);if(x)x.paid=v}else{const e=S.events.find(o=>o.id===id);if(e)e.paid=v}}
+function isPaid(k,id){if(k==='fee'){const [pid,kk]=id.split('|');return (P(pid)?.paidK||[]).includes(kk)}if(k==='pay')return !!(S.pays||[]).find(o=>o.id===id)?.paid;return !!S.events.find(o=>o.id===id)?.paid}
+function openMoney(kind,id){if(kind==='fee'){const p=P(id.split('|')[0]);if(p)projForm(p)}else if(kind==='pay'){const x=(S.pays||[]).find(o=>o.id===id);if(x)payForm(x)}else{const e=S.events.find(o=>o.id===id);if(e)evForm(e)}}
 const ST={plan:'Заплановано',work:'В розробці',shot:'Знято',edited:'Змонтовано',ready:'Готово'},STN={plan:'work',work:'shot',shot:'edited',edited:'ready',ready:'plan'};
 const safeUrl=u=>{u=String(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;return /^https:\/\/[^\s<>"']+$/i.test(u)?u:''};
 const LINKI='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
 const COLORS=['#b0164f','#e8590c','#f2b705','#2bb673','#1c7ed6','#7048e8','#d6336c','#495057'];
 const LS='content-planner-v1';
 
-let S={projects:[],clients:[],events:[],subs:[]};
+let S={projects:[],clients:[],events:[],subs:[],pays:[]};
 let view='agenda',fProj='',q='',showPast=false,calM=new Date(),selDay=key(new Date());
 const openRows=new Set(),openAg=new Set();let ptab='plan',iFmt='',lastBand='',animNext=true,sumM=new Date(),curProj='',planM=new Date(),pType='',scT=null;
 let mode='local',ref=null,lastJson='',writing=false,pending=false,wTimer=null;
 
-function norm(o){const n={projects:Array.isArray(o?.projects)?o.projects:[],clients:Array.isArray(o?.clients)?o.clients:[],events:Array.isArray(o?.events)?o.events:[],subs:Array.isArray(o?.subs)?o.subs:[]};
+function norm(o){const n={projects:Array.isArray(o?.projects)?o.projects:[],clients:Array.isArray(o?.clients)?o.clients:[],events:Array.isArray(o?.events)?o.events:[],subs:Array.isArray(o?.subs)?o.subs:[],pays:Array.isArray(o?.pays)?o.pays:[]};
   const sm={'Заплановано':'plan','Знято':'shot','Змонтовано':'edited','Опубліковано':'ready'};
   n.projects.forEach(p=>{if(Array.isArray(p.ideas)&&p.ideas.length){p.ideas.forEach(x=>{const lines=String(x.text||'').split('\n');const i=lines.findIndex(l=>l.trim());
     n.events.push({id:x.id||Math.random().toString(36).slice(2),title:(i<0?(x.format||'Ідея'):lines[i].trim()).slice(0,140),notes:i<0?'':lines.slice(i+1).join('\n').trim(),date:'',time:'',projectId:p.id,clientId:'',type:x.format==='Відео'?'Рілс':(x.format||'Інше'),status:sm[x.status]||'plan',refs:x.links||'',props:x.props||'',done:false})})}
@@ -527,7 +546,7 @@ function band(){
   const t=key(new Date()),tm=key(addD(new Date(),1));
   const und=e=>e.date&&!e.done;
   const ent=[];S.events.forEach(e=>{if(und(e))ent.push({e,d:e.date});stages(e).forEach(st=>ent.push({e,d:st.d,st}))});
-  S.projects.forEach(p=>{const pd=payDue(p);if(pd&&pd.d<=tm)ent.push({pay:p,d:pd.d,k:pd.k})});
+  moneyDue(tm).forEach(o=>ent.push({mon:o,d:o.d}));
   (S.subs||[]).forEach(x=>{const d=nextOcc(x.date,x.per||'m',t);if(d&&d<=tm)ent.push({sub:x,d})});
   const sk=x=>x.d+(x.e?(x.st?'1':(x.e.time||'99')):'0');
   ent.sort((a,b)=>sk(a).localeCompare(sk(b)));
@@ -537,8 +556,10 @@ function band(){
   updBadge(hot);
   const dshort=k=>{const d=parse(k);return pad(d.getDate())+'.'+pad(d.getMonth()+1)};
   const item=(x,showDate)=>{
-    if(x.pay||x.sub){const o=x.pay||x.sub,isP=!!x.pay;
-      return `<div class="tki">${isP?`<button class="tkc" data-hpay="${esc(o.id)}:${esc(x.k)}" aria-label="Позначити оплаченим" title="Оплачено"></button>`:'<span class="tkc tkn" aria-hidden="true"></span>'}<button class="tkb" ${isP?`data-hproj="${esc(o.id)}"`:`data-hsub="${esc(o.id)}"`}><b class="${showDate?'':'nt'}">${showDate?esc(dshort(x.d)):isP?'оплата':'списання'}</b><span><em class="tks ${isP?'tkp':'tku'}">${isP?'Оплата':'Підписка'}</em> ${esc(o.name)} · ${esc(money(num(isP?o.fee:o.amount)))}<small>${isP?'клієнт має оплатити':'автосписання'}${showDate?'':' · '+esc(dshort(x.d))}</small></span></button></div>`}
+    if(x.mon){const o=x.mon;
+      return `<div class="tki"><button class="tkc" data-hmon="${esc(o.kind)}~${esc(o.id)}" aria-label="Позначити оплаченим" title="Оплачено"></button><button class="tkb" data-hmopen="${esc(o.kind)}~${esc(o.id)}"><b class="${showDate?'':'nt'}">${showDate?esc(dshort(x.d)):'оплата'}</b><span><em class="tks tkp">Оплата</em> ${esc(o.name)} · ${esc(money(o.amt))}<small>${esc(o.what)}${showDate?'':' · '+esc(dshort(x.d))}</small></span></button></div>`}
+    if(x.sub){const o=x.sub;
+      return `<div class="tki"><span class="tkc tkn" aria-hidden="true"></span><button class="tkb" data-hsub="${esc(o.id)}"><b class="${showDate?'':'nt'}">${showDate?esc(dshort(x.d)):'списання'}</b><span><em class="tks tku">Підписка</em> ${esc(o.name)} · ${esc(money(num(o.amount)))}<small>автосписання${showDate?'':' · '+esc(dshort(x.d))}</small></span></button></div>`}
     const e=x.e,p=P(e.projectId),st=x.st;
     return `<div class="tki"><button class="tkc" ${st?`data-hstage="${esc(e.id)}:${st.k}"`:`data-hdone="${esc(e.id)}"`} aria-label="${st?st.v+': позначити виконаним':'Позначити виконаним'}" title="Виконано"></button><button class="tkb" data-hedit="${esc(e.id)}"><b class="${!showDate&&(st||!e.time)?'nt':''}">${showDate?esc(dshort(x.d)):st?'дедлайн':e.time?esc(e.time):'весь<br>день'}</b><span>${st?`<em class="tks">${esc(st.v)}</em> `:''}${esc(e.title||'Без назви')}<small>${esc([e.type,p?.name].filter(Boolean).join(' · '))}${st?' · публікація '+esc(e.date?dshort(e.date):'без дати'):''}</small></span></button></div>`};
   const groups=[['Прострочено',over,'od',true,2],['Сьогодні',tod,'',false,3],['Завтра',tom,'',false,2]].filter(g=>g[1].length);
@@ -551,8 +572,8 @@ function band(){
 }
 function updBadge(n){try{if(!('setAppBadge' in navigator))return;(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}catch(e){}}
 $('#band').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.hpay){const [id,k]=d.hpay.split(':');const p=P(id);if(!p)return;p.paidK=(p.paidK||[]).concat(k);save();toast('Оплату від «'+p.name+'» отримано',()=>{p.paidK=p.paidK.filter(x=>x!==k);save()})}
-  else if(d.hproj){const p=P(d.hproj);if(p)projForm(p)}
+  if(d.hmon){const [k,id]=d.hmon.split('~');setPaid(k,id,true);save();toast('Оплату отримано',()=>{setPaid(k,id,false);save()})}
+  else if(d.hmopen){const [k,id]=d.hmopen.split('~');openMoney(k,id)}
   else if(d.hsub){const x=(S.subs||[]).find(v=>v.id===d.hsub);if(x)subForm(x)}
   else if(d.hstage){const [id,k]=d.hstage.split(':');const x=S.events.find(v=>v.id===id);if(!x)return;const old=x.status;x.status=k;save();toast((k==='shot'?'Знято: ':'Змонтовано: ')+(x.title||''),()=>{x.status=old;save()})}
   else if(d.hdone){const x=S.events.find(v=>v.id===d.hdone);if(!x)return;x.done=true;save();toast('Виконано: '+(x.title||''),()=>{x.done=false;save()})}
@@ -625,29 +646,46 @@ function projects(){
   const sum=`<div class="sum"><div class="sumh"><button class="btn sm ghost" data-sm="-1" aria-label="Попередній місяць">‹</button><b>${esc(cap(sumM.toLocaleDateString('uk-UA',{month:'long',year:'numeric'})))}</b><button class="btn sm ghost" data-sm="1" aria-label="Наступний місяць">›</button></div>
    ${plan?`<div class="sumn"><div><span>Заплановано</span><strong>${esc(money(plan))}</strong></div><div><span>Оплачено</span><strong>${esc(money(paid))}</strong></div><div><span>Очікується</span><strong>${esc(money(plan-paid))}</strong></div></div><div class="meter"><i style="width:${Math.round(paid/plan*100)}%"></i></div>`:'<div class="sub">У цьому місяці ще немає подій з оплатою.</div>'}</div>`;
   return `<div class="bar"><button class="btn main sm" data-act="proj">+ Проєкт</button></div>`+(S.projects.length?`<div class="cards">${S.projects.map(p=>{const up=S.events.filter(e=>e.projectId===p.id&&e.date>=t&&!e.done).length;const cl=S.clients.filter(c=>c.projectId===p.id).length;
-    return `<div class="card" style="--pc:${esc(p.color)}"><h4 class="op" data-open="${esc(p.id)}"><span class="dot" style="background:${esc(p.color)};width:14px;height:14px"></span>${esc(p.name)}</h4>${p.notes?`<div class="sub">${esc(p.notes)}</div>`:''}<div class="sub">${up} ${plural(up,'запланована подія','заплановані події','запланованих подій')} · ${cl} ${plural(cl,'клієнт','клієнти','клієнтів')}</div>${pm(p.id)?`<div class="sub">За місяць: ${esc(money(pm(p.id)))}</div>`:''}${(()=>{const pd=payDue(p);if(!pd)return'';const late=pd.d<t;return `<div class="paychip ${late?'late':pd.d===t?'today':''}"><span>₴</span>${esc(money(num(p.fee)))} · ${late?'прострочено з ':pd.d===t?'сьогодні, ':''}${esc(dsh(pd.d))}<button type="button" class="btn sm" data-hpay2="${esc(p.id)}:${esc(pd.k)}">Оплачено</button></div>`})()}
+    return `<div class="card" style="--pc:${esc(p.color)}"><h4 class="op" data-open="${esc(p.id)}"><span class="dot" style="background:${esc(p.color)};width:14px;height:14px"></span>${esc(p.name)}</h4>${p.notes?`<div class="sub">${esc(p.notes)}</div>`:''}<div class="sub">${up} ${plural(up,'запланована подія','заплановані події','запланованих подій')} · ${cl} ${plural(cl,'клієнт','клієнти','клієнтів')}</div>${pm(p.id)?`<div class="sub">За місяць: ${esc(money(pm(p.id)))}</div>`:''}${(()=>{const l=moneyItems().filter(o=>o.pid===p.id&&!o.paid&&o.d).sort((a,b)=>a.d.localeCompare(b.d));if(!l.length)return'';const o=l[0],late=o.d<t;return `<div class="paychip ${late?'late':o.d===t?'today':''}"><span>₴</span><span class="pct">${esc(money(o.amt))} · ${late?'прострочено з ':o.d===t?'сьогодні, ':'до '}${esc(dsh(o.d))}${l.length>1?` · ще ${l.length-1}`:''}</span><button type="button" class="btn sm" data-mon="${esc(o.kind)}~${esc(o.id)}">Оплачено</button></div>`})()}
     <div class="row"><button class="btn sm main" data-open="${esc(p.id)}">Відкрити план</button><button class="btn sm ghost" data-ep="${esc(p.id)}">Змінити</button></div></div>`}).join('')}</div>`
     :`<div class="empty"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="8" y="14" width="56" height="50" rx="10"/><path d="M8 28h56M22 8v12M50 8v12"/><path d="M28 44l6 6 12-12"/></svg><h3>Створи свої проєкти</h3><p>Наприклад: блог, SMM для кав'ярні, весільні зйомки. Кожен отримає свій колір.</p></div>`);
 }
 function finance(){
   const t=key(new Date()),mk=sumM.getFullYear()+'-'+pad(sumM.getMonth()+1);
-  const evs=S.events.filter(e=>e.date&&e.date.slice(0,7)===mk&&num(e.price));
-  const fees=[];S.projects.forEach(p=>{if(!num(p.fee))return;const d=occInMonth(p.payDate,p.payPer||'m',mk);if(d)fees.push({p,d,k:payKey(p,d),paid:(p.paidK||[]).includes(payKey(p,d))})});
+  const items=moneyItems().filter(o=>o.kind!=='fee'&&o.d&&o.d.slice(0,7)===mk);
+  S.projects.forEach(p=>{if(!num(p.fee))return;const d=occInMonth(p.payDate,p.payPer||'m',mk);if(d){const k=payKey(p,d);items.push({kind:'fee',id:p.id+'|'+k,pid:p.id,name:p.name,what:'регулярна оплата',amt:num(p.fee),d,col:p.color,paid:(p.paidK||[]).includes(k)})}});
+  items.sort((a,b)=>a.d.localeCompare(b.d));
   const subs=(S.subs||[]).map(x=>({x,d:occInMonth(x.date,x.per||'m',mk)})).filter(o=>o.d);
-  const plan=evs.reduce((a,e)=>a+num(e.price),0)+fees.reduce((a,f)=>a+num(f.p.fee),0);
-  const got=evs.filter(e=>e.paid).reduce((a,e)=>a+num(e.price),0)+fees.filter(f=>f.paid).reduce((a,f)=>a+num(f.p.fee),0);
+  const plan=items.reduce((a,o)=>a+o.amt,0),got=items.filter(o=>o.paid).reduce((a,o)=>a+o.amt,0);
   const spend=subs.reduce((a,o)=>a+num(o.x.amount),0);
-  const rows=S.projects.map(p=>{const pe=evs.filter(e=>e.projectId===p.id),f=fees.find(f=>f.p===p);const tot=pe.reduce((a,e)=>a+num(e.price),0)+(f?num(p.fee):0);const ok=pe.filter(e=>e.paid).reduce((a,e)=>a+num(e.price),0)+(f&&f.paid?num(p.fee):0);return {p,f,tot,ok}}).filter(r=>r.tot);
-  const one=evs.filter(e=>!P(e.projectId)).sort(byTime);
   const monthly=(S.subs||[]).reduce((a,x)=>a+num(x.amount)/((x.per||'m')==='y'?12:1),0);
+  const row=o=>`<div class="rr payrow ${o.paid?'ok':''} ${!o.paid&&o.d<t?'late':''}" style="--tc:${esc(o.col)}"><b>${esc(dsh(o.d))}</b><button class="rt lnk" data-mopen="${esc(o.kind)}~${esc(o.id)}">${esc(o.kind==='ev'&&o.pid?o.what:o.kind==='fee'?'Регулярна оплата':o.pid?o.what:o.name)}${!o.pid&&o.kind==='pay'?'':''}</button><b class="am">${esc(money(o.amt))}</b><button class="pay ${o.paid?'ok':''}" data-mon="${esc(o.kind)}~${esc(o.id)}">${o.paid?'оплачено':!o.paid&&o.d<t?'прострочено':'чекаю оплату'}</button></div>`;
+  const byP=S.projects.map(p=>({p,l:items.filter(o=>o.pid===p.id)})).filter(g=>g.l.length);
+  const one=items.filter(o=>!o.pid);
   return `<div class="sum fin"><div class="sumh"><button class="btn sm ghost" data-sm="-1" aria-label="Попередній місяць">‹</button><b>${esc(cap(sumM.toLocaleDateString('uk-UA',{month:'long',year:'numeric'})))}</b><button class="btn sm ghost" data-sm="1" aria-label="Наступний місяць">›</button></div>
    <div class="sumn"><div><span>Заплановано</span><strong>${esc(money(plan))}</strong></div><div><span>Отримано</span><strong>${esc(money(got))}</strong></div><div><span>Очікується</span><strong>${esc(money(plan-got))}</strong></div></div>
    <div class="meter"><i style="width:${plan?Math.round(got/plan*100):0}%"></i></div>
    <div class="sumn s2"><div><span>Підписки за місяць</span><strong class="neg">−${esc(money(spend))}</strong></div><div><span>Чистий дохід</span><strong>${esc(money(got-spend))}</strong></div></div></div>
-  <h3 class="rh">За проєктами</h3>${rows.length?`<div class="rf">${rows.map(r=>`<div class="frow"><span><i style="background:${esc(r.p.color)}"></i>${esc(r.p.name)}</span><div class="meter"><i style="width:${Math.round(r.ok/r.tot*100)}%;background:${esc(r.p.color)}"></i></div><b>${esc(money(r.ok))} з ${esc(money(r.tot))}</b>${r.f&&!r.f.paid?`<button class="btn sm" data-hpay2="${esc(r.p.id)}:${esc(r.f.k)}">Оплата ${esc(dsh(r.f.d))} отримана</button>`:r.f?'<span class="okp">оплата отримана</span>':''}</div>`).join('')}</div>`:'<p class="note">У цьому місяці немає оплат по проєктах. Суму й дату оплати клієнта можна вказати в налаштуваннях проєкту.</p>'}
-  <h3 class="rh">Разові роботи</h3>${one.length?`<div class="rl">${one.map(e=>`<div class="rr" style="--tc:${TC[e.type]||'#999'}"><b>${esc(dsh(e.date))}</b><span class="rt">${esc(e.title)}</span><button class="pay ${e.paid?'ok':''}" data-pay="${esc(e.id)}">${esc(money(num(e.price)))} · ${e.paid?'оплачено':'чекаю оплату'}</button></div>`).join('')}</div>`:'<p class="note">Подія без проєкту, але з сумою, рахується тут як разова робота.</p>'}
+  <div class="ideas-h"><h3>Оплати по проєктах</h3><span class="sub">за датою оплати</span><button class="btn sm main" data-act="addpay">+ Оплата</button></div>
+  ${byP.length?byP.map(({p,l})=>{const tot=l.reduce((a,o)=>a+o.amt,0),ok=l.filter(o=>o.paid).reduce((a,o)=>a+o.amt,0);return `<div class="pgrp"><div class="frow"><span><i style="background:${esc(p.color)}"></i>${esc(p.name)}</span><div class="meter"><i style="width:${Math.round(ok/tot*100)}%;background:${esc(p.color)}"></i></div><b>${esc(money(ok))} з ${esc(money(tot))}</b><button class="btn sm ghost" data-addpayp="${esc(p.id)}">+ Оплата</button></div><div class="rl">${l.map(row).join('')}</div></div>`}).join(''):'<p class="note">У цьому місяці немає оплат по проєктах. Додай оплату кнопкою «+ Оплата»: проєкт, сума й дата, коли клієнт має заплатити.</p>'}
+  <div class="ideas-h"><h3>Разові роботи</h3><span class="sub">без проєкту</span><button class="btn sm" data-addpayp="">+ Разова оплата</button></div>
+  ${one.length?`<div class="rl">${one.map(row).join('')}</div>`:'<p class="note">Тут будуть оплати за роботи без проєкту, кожна зі своєю датою.</p>'}
   <div class="ideas-h"><h3>Підписки для роботи</h3><span class="sub">${S.subs?.length?'≈ '+esc(money(monthly))+' на місяць':''}</span><button class="btn sm" data-act="sub">+ Підписка</button></div>
   ${S.subs?.length?`<div class="rl">${S.subs.slice().sort((a,b)=>nextOcc(a.date,a.per||'m',t).localeCompare(nextOcc(b.date,b.per||'m',t))).map(x=>{const n=nextOcc(x.date,x.per||'m',t);const soon=n<=key(addD(new Date(),3));return `<button class="rr subr" data-esub="${esc(x.id)}" style="--tc:#7048e8"><span class="rt">${esc(x.name)}</span><span class="sub2">${esc(PER[x.per||'m'])}</span><span class="nx ${soon?'soon':''}">наступна ${esc(dsh(n))}</span><b class="am">${esc(money(num(x.amount)))}</b></button>`}).join('')}</div>`:'<p class="note">Додай Canva, CapCut та інші сервіси: планер нагадає про списання за день і порахує витрати.</p>'}`;
+}
+function payForm(x={}){
+  const isNew=!x.id;
+  openDlg(`<h3>${isNew?'Нова оплата':'Оплата'}</h3><form id="fm">
+  <div class="f"><label for="yp">Проєкт</label><select id="yp"><option value="">Разова робота (без проєкту)</option>${S.projects.map(p=>`<option value="${esc(p.id)}" ${p.id===x.projectId?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
+  <div class="f"><label for="yt">За що</label><input id="yt" maxlength="120" value="${esc(x.title)}" placeholder="Аванс за грудень, зйомка лукбуку…"></div>
+  <div class="two"><div class="f"><label for="ya">Сума, ₴</label><input id="ya" required inputmode="decimal" maxlength="12" value="${esc(x.amount)}"></div>
+  <div class="f"><label for="yd">Дата оплати</label><input id="yd" type="date" required value="${esc(x.date||key(new Date()))}"></div></div>
+  <label class="tg" style="padding-top:0"><input type="checkbox" id="ypd" ${x.paid?'checked':''}><span>Вже оплачено</span></label>
+  <div class="dact">${isNew?'':'<button type="button" class="btn danger" id="del">Видалити</button>'}<span class="sp"></span><button type="button" class="btn ghost" id="cx">Скасувати</button><button class="btn main">Зберегти</button></div></form>`);
+  $('#cx').onclick=closeDlg;
+  if(!isNew)$('#del').onclick=()=>{const i=S.pays.findIndex(v=>v.id===x.id);const old=S.pays[i];S.pays.splice(i,1);closeDlg();save();toast('Оплату видалено',()=>{S.pays.splice(i,0,old);save()})};
+  $('#fm').onsubmit=ev=>{ev.preventDefault();const o={...x,id:x.id||uid(),projectId:$('#yp').value,title:$('#yt').value.trim(),amount:$('#ya').value.trim(),date:$('#yd').value,paid:$('#ypd').checked};if(!num(o.amount)||!o.date){toast('Вкажи суму й дату');return}
+    S.pays=S.pays||[];if(isNew)S.pays.push(o);else S.pays[S.pays.findIndex(v=>v.id===x.id)]=o;closeDlg();save();toast('Оплату збережено')};
 }
 function subForm(x={}){
   const isNew=!x.id;
@@ -665,14 +703,14 @@ function subForm(x={}){
 function payPopup(){
   if(document.body.classList.contains('viewer'))return;
   const t=key(new Date());let seen='';try{seen=localStorage.getItem('pay-popup')||''}catch(e){}
-  const due=S.projects.map(p=>({p,pd:payDue(p)})).filter(o=>o.pd&&o.pd.d<=t);
+  const due=moneyDue(t);
   if(!due.length||seen===t||ov.classList.contains('open'))return;
   try{localStorage.setItem('pay-popup',t)}catch(e){}
   openDlg(`<h3>Нагадування про оплату</h3><p class="dq">Час отримати оплату:</p>
-  <div class="rl">${due.map(({p,pd})=>`<div class="rr" style="--tc:${esc(p.color)}"><span class="rt">${esc(p.name)}<small class="sub" style="display:block">${pd.d<t?'прострочено з '+esc(dsh(pd.d)):'сьогодні'}</small></span><b class="am">${esc(money(num(p.fee)))}</b><button class="btn sm" data-ppay="${esc(p.id)}:${esc(pd.k)}">Оплачено</button></div>`).join('')}</div>
+  <div class="rl">${due.map(o=>`<div class="rr" style="--tc:${esc(o.col)}"><span class="rt">${esc(o.name)}<small class="sub" style="display:block">${esc(o.what)} · ${o.d<t?'прострочено з '+esc(dsh(o.d)):'сьогодні'}</small></span><b class="am">${esc(money(o.amt))}</b><button class="btn sm" data-ppay="${esc(o.kind)}~${esc(o.id)}">Оплачено</button></div>`).join('')}</div>
   <div class="dact"><span class="sp"></span><button type="button" class="btn main" id="cx">Зрозуміло</button></div>`);
   $('#cx').onclick=closeDlg;
-  dlg.querySelectorAll('[data-ppay]').forEach(b=>b.onclick=()=>{const [id,k]=b.dataset.ppay.split(':');const p=P(id);p.paidK=(p.paidK||[]).concat(k);save();b.replaceWith(Object.assign(document.createElement('span'),{className:'okp',textContent:'отримано'}))});
+  dlg.querySelectorAll('[data-ppay]').forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.ppay.split('~');setPaid(k,id,true);save();b.replaceWith(Object.assign(document.createElement('span'),{className:'okp',textContent:'отримано'}))});
 }
 function plan(){
   const p=P(curProj);if(!p){view='projects';return projects()}
@@ -687,7 +725,8 @@ function plan(){
   const hd=`<div class="ihd"><span>Дата</span><span>Формат</span><span>Опис / сценарій ідеї</span><span>Посилання на ідею</span><span>Статус</span><span>Реквізит</span><span></span></div>`;
   let prev='';
   const rows=list=>list.map(e=>{const same=e.date&&e.date===prev;prev=e.date;return prow(e,p,same)}).join('');
-  return `<div class="ph"><button class="btn sm ghost" data-act="back">‹ Проєкти</button><h2><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.name)}</h2><button class="btn sm ghost" data-ep="${esc(p.id)}">Налаштування</button><button class="btn sm ghost" data-act="paste">Вставити з таблиці</button>${inM.length?'<button class="btn sm" data-act="share">Поділитися з клієнтом</button>':''}<button class="btn sm main" data-act="addplan">+ Пункт</button></div>
+  return `<div class="ph"><button class="btn sm ghost" data-act="back">‹ Проєкти</button><h2><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.name)}</h2><button class="btn sm ghost" data-ep="${esc(p.id)}">Налаштування</button><button class="btn sm ghost" data-act="paste">Вставити з таблиці</button><button class="btn sm ghost" data-addpayp="${esc(p.id)}">+ Оплата</button>${inM.length?'<button class="btn sm" data-act="share">Поділитися з клієнтом</button>':''}<button class="btn sm main" data-act="addplan">+ Пункт</button></div>
+  ${(()=>{const l=moneyItems().filter(o=>o.pid===p.id&&o.d).sort((a,b)=>a.d.localeCompare(b.d));const tt=key(new Date());const show=l.filter(o=>!o.paid).concat(l.filter(o=>o.paid).slice(-2));if(!show.length)return'';return `<div class="pstrip"><span class="lb">Оплати</span>${show.map(o=>`<button class="pchip ${o.paid?'ok':o.d<tt?'late':''}" data-mopen="${esc(o.kind)}~${esc(o.id)}">${esc(money(o.amt))} · ${o.paid?'оплачено':'до '+esc(dsh(o.d))}</button>`).join('')}</div>`})()}
   <div class="calhead"><button class="btn sm" data-pm="-1" aria-label="Попередній місяць">‹</button><h3>${esc(cap(planM.toLocaleDateString('uk-UA',{month:'long',year:'numeric'})))}</h3><span class="sub">${inM.length?ready+' з '+inM.length+' готово':''}</span><button class="btn sm" data-pm="1" aria-label="Наступний місяць">›</button></div>
   ${types.length>1?`<div class="bar" style="padding-top:0"><button class="chip ${pType?'':'on'}" data-ptype="">Усе</button>${types.map(t=>`<button class="chip ${pType===t?'on':''}" data-ptype="${esc(t)}"><span class="dot" style="background:${TC[t]}"></span>${esc(t)} · ${inM.concat(und).filter(e=>e.type===t).length}</button>`).join('')}</div>`:''}
   <div class="itable">${items.length?hd+rows(items):`<div class="empty" style="margin-top:4px"><h3>У цьому місяці ще нічого не заплановано</h3><p>Додай рядок або постав дату ідеї нижче.</p></div>`}</div>
@@ -815,7 +854,8 @@ function evForm(e={}){
   <div class="f"><label for="fc">Клієнт</label><select id="fc">${opts(S.clients,e.clientId,'Без клієнта')}<option value="__new">+ Новий клієнт…</option></select></div>
   <div class="f" id="fnw" hidden><label for="fcn">Ім'я нового клієнта</label><input id="fcn" maxlength="80"></div>
   <div class="two"><div class="f"><label for="fpr">Оплата, ₴</label><input id="fpr" inputmode="decimal" maxlength="12" value="${esc(e.price)}" placeholder="необов'язково"></div>
-  <label class="tg"><input type="checkbox" id="fpd" ${e.paid?'checked':''}><span>Вже оплачено</span></label></div>
+  <div class="f"><label for="fpdt">Дата оплати</label><input id="fpdt" type="date" value="${esc(e.payDate)}"></div></div>
+  <label class="tg" style="padding-top:0"><input type="checkbox" id="fpd" ${e.paid?'checked':''}><span>Вже оплачено</span></label>
   ${isNew?`<div class="f"><label for="frp">Повторювати</label><select id="frp"><option value="">Не повторювати</option><option value="w4">Щотижня, 4 рази</option><option value="w8">Щотижня, 8 разів</option><option value="m3">Щомісяця, 3 рази</option><option value="m6">Щомісяця, 6 разів</option></select></div>`:''}
   <div class="f"><label for="fn">Нотатки</label><textarea id="fn" maxlength="1000" placeholder="Локація, референси, що взяти">${esc(e.notes)}</textarea></div>
   <div class="dact">${isNew?'':'<button type="button" class="btn danger" id="del">Видалити</button><button type="button" class="btn ghost" id="dup">Дублювати</button>'}${!isNew&&e.type==='Зйомка'?'<button type="button" class="btn ghost" id="toSc">Сценарії</button>':''}<span class="sp"></span><button type="button" class="btn ghost" id="cn">Скасувати</button><button class="btn main">Зберегти</button></div></form>`);
@@ -829,7 +869,7 @@ function evForm(e={}){
   $('#fm').onsubmit=ev=>{ev.preventDefault();
     let cid=$('#fc').value;
     if(cid==='__new'){const n=$('#fcn').value.trim();if(n){cid=uid();S.clients.push({id:cid,name:n,contact:'',projectId:$('#fp').value,notes:''})}else cid=''}
-    const o={...e,id:e.id||uid(),title:$('#ft').value.trim(),date:$('#fd').value,time:$('#fh').value,timeEnd:$('#fh').value?$('#fe').value:'',projectId:$('#fp').value,type:$('#fty').value,clientId:cid,price:$('#fpr').value.trim(),paid:$('#fpd').checked,notes:$('#fn').value.trim(),done:!!e.done,status:$('#fst').value,approved:$('#fap').value==='ok',needAp:$('#fap').value!=='none',link:$('#flk').value.trim(),pub:$('#fpub').checked,refs:$('#frf').value.trim(),props:$('#fpp').value.trim(),dShot:$('#fds').value,dEdit:$('#fde').value};
+    const o={...e,id:e.id||uid(),title:$('#ft').value.trim(),date:$('#fd').value,time:$('#fh').value,timeEnd:$('#fh').value?$('#fe').value:'',projectId:$('#fp').value,type:$('#fty').value,clientId:cid,price:$('#fpr').value.trim(),paid:$('#fpd').checked,payDate:$('#fpdt').value,notes:$('#fn').value.trim(),done:!!e.done,status:$('#fst').value,approved:$('#fap').value==='ok',needAp:$('#fap').value!=='none',link:$('#flk').value.trim(),pub:$('#fpub').checked,refs:$('#frf').value.trim(),props:$('#fpp').value.trim(),dShot:$('#fds').value,dEdit:$('#fde').value};
     if(isNew)delete o.series;
     if(!o.title)return;
     let extra=0;
@@ -942,6 +982,10 @@ $('#view').addEventListener('click',e=>{
   else if(d.act==='back'){view='projects';animNext=true;render()}
   else if(d.act==='share')shareDlg();
   else if(d.act==='sub')subForm();
+  else if(d.act==='addpay')payForm({});
+  else if('addpayp' in d)payForm({projectId:d.addpayp});
+  else if(d.mon){const [k,id]=d.mon.split('~');const v=!isPaid(k,id);setPaid(k,id,v);save();toast(v?'Оплату отримано':'Позначено як неоплачене',()=>{setPaid(k,id,!v);save()})}
+  else if(d.mopen){const [k,id]=d.mopen.split('~');openMoney(k,id)}
   else if(d.esub)subForm((S.subs||[]).find(v=>v.id===d.esub));
   else if(d.hpay2){const [id,k]=d.hpay2.split(':');const p=P(id);if(!p)return;p.paidK=(p.paidK||[]).concat(k);save();toast('Оплату від «'+p.name+'» отримано',()=>{p.paidK=p.paidK.filter(x=>x!==k);save()})}
   else if(d.atog){const w=b.closest('.ev');const o=!openAg.has(d.atog);o?openAg.add(d.atog):openAg.delete(d.atog);w.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
