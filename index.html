@@ -464,6 +464,18 @@ span.pubb{cursor:default;display:inline-block;line-height:22px}
 .payrow .rmd{min-height:32px;padding:0 10px}.rmb{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.rmb .btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
 .apfix{display:inline-block;max-width:100%;font-size:12.5px;font-weight:600;color:light-dark(#c2410c,#ffb07c);background:color-mix(in srgb,#ff6b2c 14%,transparent);border-radius:8px;padding:3px 8px;overflow-wrap:anywhere}
 .cap{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;width:100%}.cap textarea{width:100%;min-height:60px;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;font-size:15px;background:var(--bg)}.cap .capd{font-size:13px;font-weight:700;color:#2b8a3e}.cap .capf{font-size:13px;color:light-dark(#c2410c,#ffb07c);overflow-wrap:anywhere}
+.dkcard{border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--sh);margin-bottom:16px;overflow:hidden}.dkh{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:14px 18px;flex-wrap:wrap}.dkh b{font-size:16px}.dkh span{flex:1;color:var(--mute);font-size:14px;min-width:0;overflow-wrap:anywhere}.dkh .chev{color:var(--mute);transition:transform .3s}.dkcard.open .chev{transform:rotate(180deg)}.dkh:focus-visible{outline:3px solid var(--lime)}
+.dkb{display:none;grid-template-columns:1fr 1fr;gap:10px 14px;padding:4px 18px 18px}.dkcard.open .dkb{display:grid}.dkb label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700}.dkb label.full{grid-column:1/-1}.dkb input:not([type=checkbox]){min-height:42px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);font-size:16px;font-weight:500}
+.dknew{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:8px}.dkn{all:unset;box-sizing:border-box;cursor:pointer;border-radius:18px;padding:16px 18px;color:#fff;display:flex;flex-direction:column;gap:4px;min-height:96px;box-shadow:var(--sh);transition:transform .2s}.dkn:hover{transform:translateY(-2px)}.dkn:focus-visible{outline:3px solid var(--lime)}.dkn b{font-size:16px}.dkn span{font-size:13px;opacity:.88}
+.dk-inv{background:linear-gradient(135deg,#5f3dc4,#1c7ed6)}.dk-act{background:linear-gradient(135deg,#087f5b,#37b24d)}.dk-ctr{background:linear-gradient(135deg,#c21a5a,#ff7a45)}.dk-reg{background:linear-gradient(135deg,#212529,#495057)}
+.dkr{flex-wrap:wrap}.dkbad{font-size:12px;font-weight:700;color:#fff;border-radius:999px;padding:3px 10px;white-space:nowrap}.dka{display:flex;gap:6px;margin-left:auto}
+.dkfs{border:1px solid var(--line);border-radius:14px;padding:6px 14px 4px;margin:0 0 12px}.dkfs legend{font-weight:700;font-size:13px;padding:0 6px}
+.dln{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.dlr{display:grid;grid-template-columns:minmax(0,1fr) 56px 82px 96px auto;gap:6px}.dlr input{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 8px;background:var(--bg);font-size:15px;min-width:0}
+.dktot{text-align:right;margin:4px 0 0}.dktot small{color:var(--mute)}
+.dkprev{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;max-height:58vh;overflow:auto;margin-bottom:12px}
+#printArea{display:none}
+@media print{body.printing>*:not(#printArea){display:none!important}body.printing #printArea{display:block}body.printing{background:#fff}}
+@media(max-width:600px){.dkb{grid-template-columns:1fr}.dlr{grid-template-columns:1fr 1fr 1fr auto}.dlr input[data-l=n]{grid-column:1/-1}.dka{width:100%;justify-content:flex-end}.dkprev{padding:10px}.dkprev .doc{font-size:10.5pt}.dkprev .doc th,.dkprev .doc td{font-size:8.5pt;padding:2pt 3pt}.dkprev .doc h1{font-size:13pt}}
 .rate{margin:10px 0 0;font-size:13px;color:var(--mute);text-align:right}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:8px;align-items:stretch}
 .tar{position:relative;color:#fff;border-radius:26px;padding:24px 22px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 48px -24px rgba(40,10,30,.55);overflow:hidden;isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
@@ -539,6 +551,7 @@ footer .wrap{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
     <button data-v="projects">Проєкти</button>
     <button data-v="money">Фінанси</button>
     <button data-v="tariffs">Тарифи</button>
+    <button data-v="docs">Документи</button>
     <button data-v="mine">Моє</button>
   </nav>
   <div id="view"></div>
@@ -614,7 +627,7 @@ let view='agenda',fProj='',q='',showPast=false,calM=new Date(),selDay=key(new Da
 const openGrp=new Set(),pkgOpen=new Set(),openRows=new Set(),openAg=new Set();let hotAll=false,ptab='plan',iFmt='',lastBand='',animNext=true,sumM=new Date(),curProj='',planM=new Date(),pType='',scT=null;
 let mode='local',ref=null,lastJson='',writing=false,pending=false,wTimer=null;
 
-function norm(o){const n={projects:Array.isArray(o?.projects)?o.projects:[],clients:Array.isArray(o?.clients)?o.clients:[],events:Array.isArray(o?.events)?o.events:[],subs:Array.isArray(o?.subs)?o.subs:[],pays:Array.isArray(o?.pays)?o.pays:[],tariffs:Array.isArray(o?.tariffs)?o.tariffs:[]};if(o?.vault&&typeof o.vault.ct==='string')n.vault=o.vault;if(o?.reps&&typeof o.reps==='object'&&!Array.isArray(o.reps))n.reps=o.reps;if(Array.isArray(o?.shares))n.shares=o.shares;if(o?.cfg&&typeof o.cfg==='object')n.cfg=o.cfg;
+function norm(o){const n={projects:Array.isArray(o?.projects)?o.projects:[],clients:Array.isArray(o?.clients)?o.clients:[],events:Array.isArray(o?.events)?o.events:[],subs:Array.isArray(o?.subs)?o.subs:[],pays:Array.isArray(o?.pays)?o.pays:[],tariffs:Array.isArray(o?.tariffs)?o.tariffs:[]};if(o?.vault&&typeof o.vault.ct==='string')n.vault=o.vault;if(o?.reps&&typeof o.reps==='object'&&!Array.isArray(o.reps))n.reps=o.reps;if(Array.isArray(o?.shares))n.shares=o.shares;if(o?.cfg&&typeof o.cfg==='object')n.cfg=o.cfg;if(Array.isArray(o?.docs))n.docs=o.docs;
   const sm={'Заплановано':'plan','Знято':'shot','Змонтовано':'edited','Опубліковано':'ready'};
   n.projects.forEach(p=>{if(Array.isArray(p.ideas)&&p.ideas.length){p.ideas.forEach(x=>{const lines=String(x.text||'').split('\n');const i=lines.findIndex(l=>l.trim());
     n.events.push({id:x.id||Math.random().toString(36).slice(2),title:(i<0?(x.format||'Ідея'):lines[i].trim()).slice(0,140),notes:i<0?'':lines.slice(i+1).join('\n').trim(),date:'',time:'',projectId:p.id,clientId:'',type:x.format==='Відео'?'Рілс':(x.format||'Інше'),status:sm[x.status]||'plan',refs:x.links||'',props:x.props||'',done:false})})}
@@ -981,6 +994,146 @@ $('#view').addEventListener('click',async ev=>{const b=ev.target.closest('[data-
   else if(d.veye){vShow.has(d.veye)?vShow.delete(d.veye):vShow.add(d.veye);render()}
   else if(d.vedit){const x=vData?.find(v=>v.id===d.vedit);if(x)vForm(x)}
   else if('vadd' in d){vForm({projectId:d.vadd})}});
+/* Документи ФОП: рахунок, акт, договір, реєстр доходів */
+const DOCT={inv:'Рахунок на оплату',act:'Акт наданих послуг',ctr:'Договір про надання послуг'};
+const MONTHS_GEN=['січень','лютий','березень','квітень','травень','червень','липень','серпень','вересень','жовтень','листопад','грудень'];
+function propis(sum){const n=Math.floor(Math.abs(sum)),k=Math.round((Math.abs(sum)-n)*100);
+  const u=[['','один','два','три','чотири','п\'ять','шість','сім','вісім','дев\'ять'],['','одна','дві','три','чотири','п\'ять','шість','сім','вісім','дев\'ять']];
+  const teens=['десять','одинадцять','дванадцять','тринадцять','чотирнадцять','п\'ятнадцять','шістнадцять','сімнадцять','вісімнадцять','дев\'ятнадцять'];
+  const tens=['','','двадцять','тридцять','сорок','п\'ятдесят','шістдесят','сімдесят','вісімдесят','дев\'яносто'];
+  const hund=['','сто','двісті','триста','чотириста','п\'ятсот','шістсот','сімсот','вісімсот','дев\'ятсот'];
+  const form=(x,f)=>{const a=x%100,b=x%10;return a>10&&a<20?f[2]:b===1?f[0]:b>=2&&b<=4?f[1]:f[2]};
+  const tri=(x,fem)=>{const h=Math.floor(x/100),t=Math.floor(x%100/10),o=x%10,w=[hund[h]];if(t===1)w.push(teens[o]);else{w.push(tens[t]);w.push(u[fem?1:0][o])}return w.filter(Boolean).join(' ')};
+  const parts=[];const g=[[1e9,0,['мільярд','мільярди','мільярдів']],[1e6,0,['мільйон','мільйони','мільйонів']],[1e3,1,['тисяча','тисячі','тисяч']]];let r=n;
+  g.forEach(([d,fem,f])=>{const x=Math.floor(r/d);if(x){parts.push(tri(x,fem)+' '+form(x,f));r%=d}});
+  if(r||!parts.length)parts.push(r?tri(r,1):'нуль');
+  const s=parts.join(' ').replace(/\s+/g,' ').trim();
+  return s.charAt(0).toUpperCase()+s.slice(1)+' '+form(n,['гривня','гривні','гривень'])+' '+String(k).padStart(2,'0')+' '+form(k,['копійка','копійки','копійок'])}
+const m2=n=>(Math.round(n*100)/100).toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dLong=k=>{if(!k)return'';const d=parse(k);return d.toLocaleDateString('uk-UA',{day:'numeric',month:'long',year:'numeric'}).replace(/\s*р\.?$/,'')+' р.'};
+const perTxt=m=>{if(!m)return'';const [y,mo]=m.split('-').map(Number);return MONTHS_GEN[mo-1]+' '+y+' р.'};
+const fopCfg=()=>((S.cfg=S.cfg||{}).fop=S.cfg.fop||{nds:false});
+function docNext(t){const n=(S.cfg?.no?.[t]||0)+1;return String(n)}
+function monthLines(pid,mk){const out=[];const p=P(pid);if(!p)return out;
+  if(num(p.fee)){const d=occInMonth(p.payDate,p.payPer||'m',mk)||(!p.payDate?mk+'-01':null);if(d)out.push({n:(p.tariff?'Послуги за тарифом «'+p.tariff+'»':'Послуги зі створення контенту та ведення соціальних мереж')+' за '+perTxt(mk),q:1,u:'послуга',pr:num(p.fee)})}
+  (S.pays||[]).forEach(x=>{if(x.projectId===pid&&!x.bar&&x.date&&x.date.slice(0,7)===mk&&num(x.amount))out.push({n:x.title||'Послуги',q:1,u:'послуга',pr:num(x.amount)})});
+  S.events.forEach(e=>{if(e.projectId===pid&&num(e.price)&&(e.payDate||e.date||'').slice(0,7)===mk)out.push({n:(e.type?e.type+': ':'')+(e.title||''),q:1,u:'послуга',pr:num(e.price)})});
+  return out}
+function docs(){const f=fopCfg(),ready=f.name&&f.code&&f.iban;const L=(S.docs||[]).slice().reverse();
+  const fld=(k,l,ph,full)=>`<label class="${full?'full':''}">${l}<input data-fop="${k}" value="${esc(f[k]||'')}" placeholder="${esc(ph||'')}" maxlength="200" autocomplete="off"></label>`;
+  return `<div class="dkcard ${ready?'':'open'}"><button class="dkh" data-dkt="1" aria-expanded="${!ready}"><b>Мої дані ФОП</b><span>${ready?esc(f.name)+' · '+esc(f.iban.slice(0,8))+'…':'заповни один раз, і вони підставлятимуться в усі документи'}</span><svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+   <div class="dkb">${fld('name','ПІБ','Іваненко Марія Петрівна',1)}${fld('code','РНОКПП (ІПН)','10 цифр')}${fld('grp','Група єдиного податку','2 або 3')}${fld('addr','Адреса','м. Київ, вул. …, буд. …',1)}${fld('iban','IBAN','UA00 0000 0000 0000 0000 0000 000',1)}${fld('bank','Банк','АТ «…»')}${fld('city','Місто для документів','Київ')}${fld('phone','Телефон','+380…')}${fld('mail','Пошта','')}
+   <label class="tg full" style="padding:0"><input type="checkbox" data-fop="nds" ${f.nds?'checked':''}><span>Я платниця ПДВ</span></label></div></div>
+  <div class="dknew">${Object.entries(DOCT).map(([t,n])=>`<button class="dkn dk-${t}" data-dnew="${t}"><b>${esc(n)}</b><span>${t==='inv'?'клієнту для оплати':t==='act'?'підтвердження наданих послуг за місяць':'шаблон договору з клієнтом'}</span></button>`).join('')}
+   <button class="dkn dk-reg" data-dreg="1"><b>Реєстр доходів</b><span>отримані оплати за квартал чи рік</span></button></div>
+  <h3 class="rh">Створені документи${L.length?' · '+L.length:''}</h3>
+  ${L.length?`<div class="rl">${L.map(d=>`<div class="rr dkr"><span class="dkbad dk-${esc(d.t)}">${d.t==='inv'?'Рахунок':d.t==='act'?'Акт':'Договір'} № ${esc(d.no)}</span><span class="rt">${esc(d.cli?.name||P(d.pid)?.name||'')}<small class="sub" style="display:block">${esc(dsh(d.date))}${d.per?' · за '+esc(perTxt(d.per)):''}</small></span>${d.total?`<b class="am">${esc(money(d.total))}</b>`:''}<span class="dka"><button class="btn sm" data-dopen="${esc(d.id)}">Відкрити</button><button class="btn sm ghost" data-dcopy="${esc(d.id)}">Копія</button><button class="btn sm ghost ico" data-ddel="${esc(d.id)}" aria-label="Видалити">✕</button></span></div>`).join('')}</div>`:'<p class="note">Тут зберігатимуться всі рахунки, акти й договори. Їх можна відкрити знову, роздрукувати або зберегти в PDF.</p>'}
+  <p class="note" style="margin-top:22px">Шаблони містять обов'язкові реквізити первинного документа. Умови договору загальні, тож перед підписанням великих угод варто показати його юристу чи бухгалтеру.</p>`}
+function docForm(t,src,editId){const f=fopCfg();if(!(f.name&&f.code&&f.iban)){toast('Спершу заповни «Мої дані ФОП»: ПІБ, РНОКПП і IBAN');return}
+  const t0=key(new Date()),mk=t0.slice(0,7);const d=src?JSON.parse(JSON.stringify(src)):{t,date:t0,per:mk,pid:curProj||S.projects[0]?.id||'',lines:[]};
+  if(src){d.id='';d.no=editId?src.no:docNext(t);d.date=editId?src.date:t0}else d.no=docNext(t);
+  const pr=()=>P($('#dpj').value);
+  const cliOf=p=>({name:'',code:'',addr:'',sign:'',ctrNo:'',ctrDate:'',...(p?.cli||{})});
+  let cli=src?{...cliOf(P(d.pid)),...d.cli}:cliOf(P(d.pid));
+  if(t==='ctr'&&!src){d.subj='послуги зі створення контенту (фото, відео, тексти) та ведення сторінок Замовника в соціальних мережах';d.fee=String(num(P(d.pid)?.fee)||'');d.payDay=P(d.pid)?.payDate?String(parse(P(d.pid).payDate).getDate()):'5';d.until=t0.slice(0,4)+'-12-31'}
+  if(t!=='ctr'&&!src&&!d.lines.length)d.lines=monthLines(d.pid,mk);
+  openDlg(`<h3>${esc(DOCT[t])}</h3><form id="fm" class="dkf">
+  <div class="two"><div class="f"><label for="dno">${t==='ctr'?'№ договору':'Номер'}</label><input id="dno" maxlength="20" value="${esc(d.no)}"></div><div class="f"><label for="ddt">Дата</label><input id="ddt" type="date" value="${esc(d.date)}"></div></div>
+  <div class="f"><label for="dpj">Проєкт</label><select id="dpj">${opts(S.projects,d.pid,'Без проєкту')}</select></div>
+  <fieldset class="dkfs"><legend>Клієнт (замовник)</legend>
+   <div class="f"><label for="dcn">Назва або ПІБ</label><input id="dcn" maxlength="200" value="${esc(cli.name)}" placeholder="ТОВ «…» або ФОП Петренко О. О."></div>
+   <div class="two"><div class="f"><label for="dcc">ЄДРПОУ / РНОКПП</label><input id="dcc" maxlength="20" value="${esc(cli.code)}"></div><div class="f"><label for="dcs">Хто підписує</label><input id="dcs" maxlength="120" value="${esc(cli.sign)}" placeholder="директор Петренко О. О."></div></div>
+   <div class="f"><label for="dca">Адреса</label><input id="dca" maxlength="200" value="${esc(cli.addr)}"></div>
+   ${t==='ctr'?'':`<div class="two"><div class="f"><label for="dkn">Договір №</label><input id="dkn" maxlength="20" value="${esc(cli.ctrNo)}" placeholder="необов'язково"></div><div class="f"><label for="dkd">від</label><input id="dkd" type="date" value="${esc(cli.ctrDate)}"></div></div>`}
+  </fieldset>
+  ${t==='ctr'?`<div class="f"><label for="dsj">Предмет договору</label><textarea id="dsj" rows="3" maxlength="600">${esc(d.subj)}</textarea></div>
+   <div class="two"><div class="f"><label for="dfe">Вартість на місяць, ₴</label><input id="dfe" data-usd inputmode="decimal" maxlength="12" value="${esc(d.fee)}"><small class="usdh"></small></div><div class="f"><label for="dpd">Оплата до числа</label><input id="dpd" inputmode="numeric" maxlength="2" value="${esc(d.payDay)}"></div></div>
+   <div class="f"><label for="dun">Діє до</label><input id="dun" type="date" value="${esc(d.until)}"></div>`
+  :`<div class="f"><label for="dpr">Період надання послуг</label><input id="dpr" type="month" value="${esc(d.per)}"></div>
+   <div class="f"><label>Послуги</label><div id="dln" class="dln"></div><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" id="dla">+ Рядок</button><button type="button" class="btn sm ghost" id="dlf">Заповнити з оплат за період</button></div></div>
+   <p class="dktot" id="dtot"></p>`}
+  <div class="dact"><span class="sp"></span><button type="button" class="btn ghost" id="cx">Скасувати</button><button class="btn main">Сформувати</button></div></form>`);
+  const drawL=()=>{const box=$('#dln');if(!box)return;box.innerHTML=d.lines.map((l,i)=>`<div class="dlr" data-i="${i}"><input data-l="n" value="${esc(l.n)}" placeholder="Назва послуги" maxlength="300"><input data-l="q" inputmode="decimal" value="${esc(l.q)}" aria-label="Кількість"><input data-l="u" value="${esc(l.u)}" aria-label="Одиниця" maxlength="12"><input data-l="pr" inputmode="decimal" value="${esc(l.pr)}" aria-label="Ціна, ₴"><button type="button" class="btn sm ghost ico" data-lx="${i}" aria-label="Прибрати рядок">✕</button></div>`).join('')||'<p class="note" style="margin:0">Додай хоча б одну послугу.</p>';tot()};
+  const tot=()=>{const s=d.lines.reduce((a,l)=>a+num(l.q)*num(l.pr),0);if($('#dtot'))$('#dtot').innerHTML=s?`Разом: <b>${esc(m2(s))} ₴</b><br><small>${esc(propis(s))}</small>`:''};
+  drawL();
+  $('#cx').onclick=closeDlg;
+  $('#dpj').onchange=()=>{const c=cliOf(pr());['dcn:name','dcc:code','dcs:sign','dca:addr','dkn:ctrNo','dkd:ctrDate'].forEach(x=>{const [id,k]=x.split(':');if($('#'+id))$('#'+id).value=c[k]||''});if(t!=='ctr'){d.lines=monthLines($('#dpj').value,$('#dpr').value);drawL()}else if(pr()&&num(pr().fee))$('#dfe').value=num(pr().fee)};
+  if($('#dla'))$('#dla').onclick=()=>{d.lines.push({n:'',q:1,u:'послуга',pr:''});drawL();$('#dln .dlr:last-child input').focus()};
+  if($('#dlf'))$('#dlf').onclick=()=>{d.lines=monthLines($('#dpj').value,$('#dpr').value);drawL();if(!d.lines.length)toast('За цей період оплат не знайдено')};
+  if($('#dln')){$('#dln').addEventListener('input',e=>{const r=e.target.closest('.dlr');if(!r)return;d.lines[+r.dataset.i][e.target.dataset.l]=e.target.value;tot()});$('#dln').addEventListener('click',e=>{const x=e.target.closest('[data-lx]');if(x){d.lines.splice(+x.dataset.lx,1);drawL()}})}
+  $('#fm').onsubmit=ev=>{ev.preventDefault();
+    const o={id:editId||uid(),t,no:$('#dno').value.trim()||docNext(t),date:$('#ddt').value||t0,pid:$('#dpj').value,
+      cli:{name:$('#dcn').value.trim(),code:$('#dcc').value.trim(),addr:$('#dca').value.trim(),sign:$('#dcs').value.trim(),ctrNo:$('#dkn')?.value.trim()||'',ctrDate:$('#dkd')?.value||''}};
+    if(!o.cli.name){toast('Вкажи назву клієнта');return}
+    if(t==='ctr'){Object.assign(o,{subj:$('#dsj').value.trim(),fee:$('#dfe').value.trim(),payDay:$('#dpd').value.trim(),until:$('#dun').value,total:num($('#dfe').value)})}
+    else{o.per=$('#dpr').value;o.lines=d.lines.filter(l=>l.n.trim()&&num(l.pr)).map(l=>({n:l.n.trim(),q:num(l.q)||1,u:l.u||'послуга',pr:num(l.pr)}));if(!o.lines.length){toast('Додай послугу з ціною');return}o.total=o.lines.reduce((a,l)=>a+l.q*l.pr,0)}
+    const p=P(o.pid);if(p){const c={...o.cli};if(t==='ctr'){c.ctrNo=o.no;c.ctrDate=o.date}p.cli={...(p.cli||{}),...c}}
+    S.cfg=S.cfg||{};S.cfg.no={...(S.cfg.no||{})};const nn=parseInt(o.no,10);if(nn>(S.cfg.no[t]||0))S.cfg.no[t]=nn;
+    S.docs=S.docs||[];const ei=editId?S.docs.findIndex(x=>x.id===editId):-1;if(ei>=0)S.docs[ei]=o;else S.docs=S.docs.concat(o).slice(-200);save();closeDlg();docView(o)};
+}
+function docHTML(o){const f=fopCfg(),c=o.cli||{};const nds=f.nds?'':'Без ПДВ'+(f.grp?` (платник єдиного податку ${esc(f.grp)} групи)`:'');
+  const me=`ФОП ${esc(f.name)}<br>РНОКПП ${esc(f.code)}${f.addr?'<br>'+esc(f.addr):''}<br>IBAN ${esc(f.iban)}${f.bank?' в '+esc(f.bank):''}${f.phone?'<br>тел. '+esc(f.phone):''}${f.mail?'<br>'+esc(f.mail):''}`;
+  const them=`${esc(c.name)}${c.code?'<br>'+(/^\d{8}$/.test(c.code)?'ЄДРПОУ ':'РНОКПП ')+esc(c.code):''}${c.addr?'<br>'+esc(c.addr):''}`;
+  const ctr=c.ctrNo?` згідно з договором № ${esc(c.ctrNo)}${c.ctrDate?' від '+esc(dLong(c.ctrDate)):''}`:'';
+  const tbl=()=>`<table><thead><tr><th>№</th><th>Найменування послуги</th><th>Од.</th><th>К-сть</th><th>Ціна, грн</th><th>Сума, грн</th></tr></thead><tbody>${o.lines.map((l,i)=>`<tr><td>${i+1}</td><td>${esc(l.n)}</td><td>${esc(l.u)}</td><td class="r">${esc(String(l.q).replace('.',','))}</td><td class="r">${m2(l.pr)}</td><td class="r">${m2(l.q*l.pr)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="5" class="r"><b>Разом${f.nds?' з ПДВ':''}:</b></td><td class="r"><b>${m2(o.total)}</b></td></tr></tfoot></table>`;
+  const sig=(who,name)=>`<div class="sg"><b>${who}</b><div class="ln"></div><small>${esc(name||'')}</small></div>`;
+  let body='';
+  if(o.t==='inv')body=`<h1>Рахунок на оплату № ${esc(o.no)}</h1><p class="c">від ${esc(dLong(o.date))}</p>
+   <table class="pt"><tr><td>Постачальник:</td><td>${me}</td></tr><tr><td>Платник:</td><td>${them}</td></tr></table>
+   ${tbl()}<p><b>Всього до сплати:</b> ${esc(propis(o.total))}. ${nds}</p>
+   <p><b>Призначення платежу:</b> Оплата за послуги${o.per?' за '+esc(perTxt(o.per)):''} згідно з рахунком № ${esc(o.no)} від ${esc(dsh(o.date))}.${o.date?'':''}</p>
+   <div class="sgs">${sig('Постачальник','ФОП '+f.name)}</div>`;
+  else if(o.t==='act')body=`<h1>Акт № ${esc(o.no)}<br><span>приймання-передачі наданих послуг</span></h1><p class="row2"><span>м. ${esc(f.city||'Київ')}</span><span>${esc(dLong(o.date))}</span></p>
+   <p>Виконавець: ${me.replace(/<br>/g,', ')}.</p><p>Замовник: ${them.replace(/<br>/g,', ')}${c.sign?', в особі '+esc(c.sign):''}.</p>
+   <p>Склали цей акт про те, що Виконавець надав, а Замовник прийняв такі послуги${ctr}.</p>
+   <p><b>Період надання послуг:</b> ${esc(perTxt(o.per))}</p>${tbl()}
+   <p><b>Загальна вартість послуг:</b> ${esc(propis(o.total))}. ${nds}</p>
+   <p>Послуги надані в повному обсязі, якісно та своєчасно. Сторони претензій одна до одної не мають.</p>
+   <div class="sgs">${sig('Виконавець','ФОП '+f.name)}${sig('Замовник',c.sign||c.name)}</div>`;
+  else{const fee=num(o.fee);body=`<h1>Договір № ${esc(o.no)}<br><span>про надання послуг</span></h1><p class="row2"><span>м. ${esc(f.city||'Київ')}</span><span>${esc(dLong(o.date))}</span></p>
+   <p><b>${esc(c.name)}</b>${c.sign?', в особі '+esc(c.sign):''} (далі — Замовник), з однієї сторони, і <b>фізична особа-підприємець ${esc(f.name)}</b> (далі — Виконавець), з іншої сторони, уклали цей договір про таке:</p>
+   <h2>1. Предмет договору</h2><p>1.1. Виконавець зобов'язується надавати Замовнику ${esc(o.subj)}, а Замовник — приймати та оплачувати ці послуги.</p><p>1.2. Обсяг, формати та строки контенту погоджуються Сторонами в контент-плані на кожен місяць.</p>
+   <h2>2. Вартість і порядок розрахунків</h2><p>2.1. Вартість послуг становить ${fee?esc(m2(fee))+' грн ('+esc(propis(fee))+')':'_________ грн'} на місяць. ${nds}.</p><p>2.2. Замовник оплачує послуги щомісяця до ${esc(o.payDay||'5')} числа на рахунок Виконавця на підставі рахунку.</p><p>2.3. Додаткові послуги понад погоджений обсяг оплачуються окремо за домовленістю Сторін.</p>
+   <h2>3. Права та обов'язки</h2><p>3.1. Виконавець зобов'язується надавати послуги якісно та в погоджені строки, враховувати обґрунтовані побажання Замовника.</p><p>3.2. Замовник зобов'язується своєчасно надавати інформацію, матеріали та доступи, потрібні для надання послуг, і своєчасно оплачувати послуги.</p><p>3.3. Сторони зберігають конфіденційність отриманої інформації, зокрема доступів до акаунтів, і не передають її третім особам.</p>
+   <h2>4. Приймання послуг</h2><p>4.1. Факт надання послуг за місяць підтверджується актом приймання-передачі наданих послуг, у якому зазначено період їх надання.</p><p>4.2. Замовник протягом 5 робочих днів після отримання акта підписує його або надає вмотивовані письмові заперечення. Сторони погодили, що акт є чинним і без підпису Замовника, якщо в ньому зазначено дату або період надання послуг, а Замовник у цей строк не надав вмотивованих заперечень.</p>
+   <h2>5. Відповідальність і вирішення спорів</h2><p>5.1. За невиконання чи неналежне виконання договору Сторони відповідають згідно з чинним законодавством України.</p><p>5.2. Спори вирішуються шляхом переговорів, а в разі недосягнення згоди — у судовому порядку.</p>
+   <h2>6. Строк дії договору</h2><p>6.1. Договір набирає чинності з дати підписання і діє до ${esc(dLong(o.until)||'_________')}. Якщо жодна зі Сторін за 10 днів до закінчення строку не повідомила про припинення, договір вважається продовженим на той самий строк.</p><p>6.2. Кожна Сторона може розірвати договір, письмово повідомивши іншу Сторону за 14 днів, за умови оплати фактично наданих послуг.</p><p>6.3. Договір укладено у двох примірниках, що мають однакову юридичну силу. Сторони можуть обмінюватися документами в електронній формі.</p>
+   <h2>7. Реквізити та підписи Сторін</h2><table class="pt two"><tr><td><b>Виконавець</b><br>${me}</td><td><b>Замовник</b><br>${them}</td></tr></table>
+   <div class="sgs">${sig('Виконавець','ФОП '+f.name)}${sig('Замовник',c.sign||c.name)}</div>`}
+  return `<div class="doc">${body}</div>`}
+const DOC_CSS=`.doc{font-family:"Times New Roman",Times,serif;color:#000;background:#fff;font-size:12.5pt;line-height:1.4;max-width:180mm;margin:0 auto}.doc h1,.doc h2,.doc b,.doc th{font-family:inherit;letter-spacing:0}.doc h1{font-size:15pt;text-align:center;margin:0 0 4pt;text-transform:uppercase}.doc h1 span{font-size:12pt;text-transform:none;font-weight:600}.doc h2{font-size:12.5pt;margin:12pt 0 4pt}.doc p{margin:5pt 0}.doc .c{text-align:center}.doc .row2{display:flex;justify-content:space-between}.doc table{width:100%;border-collapse:collapse;margin:8pt 0}.doc th,.doc td{border:1px solid #000;padding:3pt 5pt;vertical-align:top;font-size:11.5pt}.doc th{background:#f0f0f0}.doc .r{text-align:right;white-space:nowrap}.doc .pt td{border:0;padding:3pt 0}.doc .pt td:first-child{width:28%;font-weight:700}.doc .pt.two td{width:50%;padding-right:12pt;font-weight:400}.doc .sgs{display:flex;gap:30pt;margin-top:26pt}.doc .sg{flex:1}.doc .sg .ln{border-bottom:1px solid #000;height:26pt}.doc .sg small{font-size:10pt}`;
+function docView(o){const html=docHTML(o);
+  openDlg(`<h3>${esc(DOCT[o.t])} № ${esc(o.no)}</h3><div class="dkprev"><style>${DOC_CSS}</style>${html}</div>
+  <div class="dact"><button type="button" class="btn ghost" id="ded">Редагувати</button><span class="sp"></span><button type="button" class="btn ghost" id="cx">Закрити</button><button type="button" class="btn main" id="dpr">Друк / PDF</button></div>`);
+  $('#cx').onclick=closeDlg;
+  $('#ded').onclick=()=>{closeDlg();docForm(o.t,o,o.id)};
+  $('#dpr').onclick=()=>docPrint(html,o)}
+function docPrint(html,o){let pa=$('#printArea');if(!pa){pa=document.createElement('div');pa.id='printArea';document.body.appendChild(pa)}
+  pa.innerHTML=`<style>${DOC_CSS}@page{size:A4;margin:16mm 15mm}</style>${html}`;document.body.classList.add('printing');
+  const t=document.title;document.title=(o.t==='inv'?'Рахунок':o.t==='act'?'Акт':'Договір')+' № '+o.no+' '+(o.cli?.name||'');
+  setTimeout(()=>{window.print();setTimeout(()=>{document.body.classList.remove('printing');document.title=t},500)},60)}
+function regDlg(){const y=new Date().getFullYear(),q=Math.floor(new Date().getMonth()/3);
+  openDlg(`<h3>Реєстр отриманих доходів</h3><p class="dq">Оплати, позначені як отримані. Дата — день оплати з планера.</p>
+  <div class="two"><div class="f"><label for="ryr">Рік</label><input id="ryr" inputmode="numeric" maxlength="4" value="${y}"></div><div class="f"><label for="rqq">Період</label><select id="rqq"><option value="0">I квартал</option><option value="1">II квартал</option><option value="2">III квартал</option><option value="3">IV квартал</option><option value="y">Увесь рік</option></select></div></div>
+  <div id="rgo"></div><div class="dact"><span class="sp"></span><button type="button" class="btn ghost" id="cx">Закрити</button><button type="button" class="btn main" id="rpr">Друк / PDF</button></div>`);
+  $('#rqq').value=String(q);
+  const rows=()=>{const yr=$('#ryr').value,qq=$('#rqq').value;const from=qq==='y'?yr+'-01-01':yr+'-'+pad(+qq*3+1)+'-01',to=qq==='y'?yr+'-12-31':key(new Date(+yr,+qq*3+3,0));const out=[];
+    S.projects.forEach(p=>{if(!num(p.fee)||!p.payDate)return;for(let i=0;i<400;i++){const d=occAt(p.payDate,p.payPer||'m',i);const k=key(d);if(k>to)break;if(k>=from&&(p.paidK||[]).includes(payKey(p,k)))out.push({d:k,w:p.name+(p.tariff?' · тариф «'+p.tariff+'»':''),a:num(p.fee)});if((p.payPer||'m')==='once')break}});
+    (S.pays||[]).forEach(x=>{if(x.paid&&!x.bar&&x.date>=from&&x.date<=to)out.push({d:x.date,w:(P(x.projectId)?.name||'Разова робота')+(x.title?' · '+x.title:''),a:num(x.amount)})});
+    S.events.forEach(e=>{const d=e.payDate||e.date;if(e.paid&&num(e.price)&&d>=from&&d<=to)out.push({d,w:(P(e.projectId)?.name?P(e.projectId).name+' · ':'')+(e.title||''),a:num(e.price)})});
+    return {out:out.sort((a,b)=>a.d.localeCompare(b.d)),from,to}};
+  const html=()=>{const {out,from,to}=rows(),s=out.reduce((a,o)=>a+o.a,0),f=fopCfg();return `<div class="doc"><h1>Реєстр отриманих доходів</h1><p class="c">ФОП ${esc(f.name||'')}${f.code?', РНОКПП '+esc(f.code):''}<br>за період з ${esc(dsh(from))}.${from.slice(0,4)} по ${esc(dsh(to))}.${to.slice(0,4)}</p><table><thead><tr><th>№</th><th>Дата</th><th>Від кого / за що</th><th>Сума, грн</th></tr></thead><tbody>${out.map((o,i)=>`<tr><td>${i+1}</td><td>${esc(dsh(o.d))}.${o.d.slice(2,4)}</td><td>${esc(o.w)}</td><td class="r">${m2(o.a)}</td></tr>`).join('')||'<tr><td colspan="4">За цей період отриманих оплат немає</td></tr>'}</tbody><tfoot><tr><td colspan="3" class="r"><b>Разом:</b></td><td class="r"><b>${m2(s)}</b></td></tr></tfoot></table><p>${esc(propis(s))}</p></div>`};
+  const draw=()=>{$('#rgo').innerHTML=`<div class="dkprev"><style>${DOC_CSS}</style>${html()}</div>`};draw();
+  $('#ryr').oninput=draw;$('#rqq').onchange=draw;$('#cx').onclick=closeDlg;
+  $('#rpr').onclick=()=>docPrint(html(),{t:'reg',no:$('#rqq').value==='y'?$('#ryr').value:($('#rqq').selectedOptions[0].text+' '+$('#ryr').value)})}
+$('#view').addEventListener('input',e=>{const t=e.target;if(!t.dataset||!('fop' in t.dataset)||view!=='docs')return;const f=fopCfg();f[t.dataset.fop]=t.type==='checkbox'?t.checked:t.value.trim();clearTimeout(iT);iT=setTimeout(()=>save(true),400)});
+$('#view').addEventListener('click',e=>{if(view!=='docs')return;const b=e.target.closest('[data-dkt],[data-dnew],[data-dreg],[data-dopen],[data-dcopy],[data-ddel]');if(!b)return;const d=b.dataset;
+  if(d.dkt){const c=b.closest('.dkcard');c.classList.toggle('open');b.setAttribute('aria-expanded',c.classList.contains('open'))}
+  else if(d.dnew)docForm(d.dnew);
+  else if(d.dreg)regDlg();
+  else if(d.dopen){const o=(S.docs||[]).find(x=>x.id===d.dopen);if(o)docView(o)}
+  else if(d.dcopy){const o=(S.docs||[]).find(x=>x.id===d.dcopy);if(o)docForm(o.t,{...o,per:o.t==='ctr'?o.per:key(new Date()).slice(0,7)})}
+  else if(d.ddel){const i=(S.docs||[]).findIndex(x=>x.id===d.ddel);if(i<0)return;const old=S.docs[i];S.docs.splice(i,1);save();toast('Документ видалено',()=>{S.docs.splice(i,0,old);save()})}});
 function tariffs(){const l=S.tariffs||[];
   return `<div class="bar"><button class="btn main sm" data-act="tadd">+ Тариф</button>${l.length?'<button class="btn sm" data-act="tshare">Поділитися з клієнтом</button>':''}</div>
   ${l.length?`<div class="tgrid">${l.map(x=>tarCard(x)).join('')}</div>`:`<div class="empty"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M12 30l24-18 24 18v28a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z"/><path d="M28 44h16M36 36v16"/></svg><h3>Створи свої тарифи</h3><p>Назва, що входить і ціна. Знижку можна дати кнопкою, а тарифи надіслати клієнту одним посиланням.</p><p><button class="btn main" data-act="tadd">+ Тариф</button> <button class="btn" data-act="tex">Створити приклад</button></p></div>`}`}
@@ -1154,7 +1307,7 @@ function render(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===(view==='project'?'projects':view)));
   moveInd();
   const focused=document.activeElement?.id==='q',pos=focused?document.activeElement.selectionStart:0;
-  $('#view').innerHTML=view==='agenda'?agenda():view==='cal'?cal():view==='clients'?clients():view==='project'?plan():view==='money'?finance():view==='tariffs'?tariffs():view==='mine'?mine():projects();
+  $('#view').innerHTML=view==='agenda'?agenda():view==='cal'?cal():view==='clients'?clients():view==='project'?plan():view==='money'?finance():view==='tariffs'?tariffs():view==='mine'?mine():view==='docs'?docs():projects();
   if(focused){const i=$('#q');i.focus();i.setSelectionRange(pos,pos)}
   document.querySelectorAll('#view .itx,#view .ipr').forEach(autosize);
   const v=$('#view');v.classList.remove('anim');
@@ -1487,7 +1640,7 @@ function fbInit(){if(fbReady)return fbReady;fbReady=(async()=>{await fbLoad();
   await new Promise(res=>{let once=true;FB.onAuthStateChanged(fbAuth,u=>{fbUser=u;if(u)fbStart(u);else fbStop();if(once){once=false;res()}})});
 })();fbReady.catch(()=>{fbReady=null});return fbReady}
 const cnt=o=>(o.events||[]).length+(o.projects||[]).length+(o.clients||[]).length+(o.pays||[]).length;
-function merge(a,b){const o={};['projects','clients','events','subs','pays','tariffs'].forEach(k=>{const m=new Map();(a[k]||[]).forEach(x=>m.set(x.id,x));(b[k]||[]).forEach(x=>{if(!m.has(x.id))m.set(x.id,x)});o[k]=[...m.values()]});if(a.vault||b.vault)o.vault=a.vault||b.vault;if(a.reps||b.reps)o.reps={...(b.reps||{}),...(a.reps||{})};if(a.shares||b.shares){const m=new Map();(b.shares||[]).concat(a.shares||[]).forEach(x=>m.set(x.id,x));o.shares=[...m.values()]}if(a.cfg||b.cfg)o.cfg={...(b.cfg||{}),...(a.cfg||{})};return o}
+function merge(a,b){const o={};['projects','clients','events','subs','pays','tariffs'].forEach(k=>{const m=new Map();(a[k]||[]).forEach(x=>m.set(x.id,x));(b[k]||[]).forEach(x=>{if(!m.has(x.id))m.set(x.id,x)});o[k]=[...m.values()]});if(a.vault||b.vault)o.vault=a.vault||b.vault;if(a.reps||b.reps)o.reps={...(b.reps||{}),...(a.reps||{})};if(a.shares||b.shares){const m=new Map();(b.shares||[]).concat(a.shares||[]).forEach(x=>m.set(x.id,x));o.shares=[...m.values()]}if(a.cfg||b.cfg)o.cfg={...(b.cfg||{}),...(a.cfg||{})};if(a.docs||b.docs){const m=new Map();(b.docs||[]).concat(a.docs||[]).forEach(x=>m.set(x.id,x));o.docs=[...m.values()]}return o}
 function apply(j){try{S=norm(JSON.parse(j));lastJson=j;lss(LS,j);render()}catch(e){}}
 function fbStart(u){
   if(fbUnsub)fbUnsub();
