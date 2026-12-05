@@ -477,6 +477,9 @@ span.pubb{cursor:default;display:inline-block;line-height:22px}
 #printArea{display:none}
 @media print{body.printing>*:not(#printArea){display:none!important}body.printing #printArea{display:block}body.printing{background:#fff}}
 @media(max-width:600px){.dkb{grid-template-columns:1fr}.dlr{grid-template-columns:1fr 1fr 1fr auto}.dlr input[data-l=n]{grid-column:1/-1}.dka{width:100%;justify-content:flex-end}.dkprev{padding:10px}.dkprev .doc{font-size:10.5pt}.dkprev .doc th,.dkprev .doc td{font-size:8.5pt;padding:2pt 3pt}.dkprev .doc h1{font-size:13pt}}
+.dprog{margin:10px 0 14px}.dpl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;font-weight:600;opacity:.92;margin-bottom:7px}.dpl b{font-family:Unbounded,Manrope,sans-serif;font-size:16px}
+.dpt{height:10px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}.dpt i{display:block;height:100%;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,#ffd43b,#c3fa5a);box-shadow:0 0 12px rgba(195,250,90,.55);animation:dpgrow .9s cubic-bezier(.2,.8,.2,1) both}
+.dprog.full .dpt i{background:linear-gradient(90deg,#69db7c,#c3fa5a)}@keyframes dpgrow{from{width:var(--f,0%)}}@media (prefers-reduced-motion: reduce){.dpt i{animation:none}}
 .rate{margin:10px 0 0;font-size:13px;color:var(--mute);text-align:right}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:8px;align-items:stretch}
 .tar{position:relative;color:#fff;border-radius:26px;padding:24px 22px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 48px -24px rgba(40,10,30,.55);overflow:hidden;isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
@@ -691,7 +694,10 @@ function band(){
   const body=(groups.length?groups.map(([n,l,c,sd])=>{const sh=l.slice(0,Math.max(0,left));left-=sh.length;hidden+=l.length-sh.length;return sh.length?`<div class="tkg ${c}">${n} · ${l.length}</div>${sh.map(e=>item(e,sd)).join('')}`:''}).join('')+(hidden||hotAll&&hot>4?`<button class="tkm" data-hall="1">${hotAll?'Згорнути':'Показати всі · ще '+hidden}</button>`:'')
     :`<div class="free">Нічого не горить: ні прострочених, ні термінових задач. Можна видихнути або взяти нового клієнта.</div>`)+(window.bandExtra?bandExtra():'')+((()=>{let lb='';try{lb=localStorage.getItem('last-backup')||''}catch(e){}const need=(S.events.length+S.projects.length)>3&&(!lb||lb<key(addD(new Date(),-14)));return need?`<button class="tkap tkbk" data-hbackup="1"><span class="dot"></span>${lb?'Остання резервна копія '+esc(dsh(lb)):'Ще не було резервної копії'} · Зробити<span>›</span></button>`:''})())+(appr.length?`<button class="tkap" data-hmore="apv"><span class="dot"></span>Чекає узгодження клієнта · ${appr.length}<span>›</span></button>`:'');
   const canBadge='setAppBadge' in navigator&&'Notification' in window&&Notification.permission==='default'&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone);
-  const h=`<div class="lbl"><span>Гаряче</span><span>${esc(fmtShort(t))}</span></div><h2>${hot?hot+' '+plural(hot,'гаряча задача','гарячі задачі','гарячих задач'):'Усе спокійно'}</h2><div class="perf"></div>
+  const dayL=S.events.filter(e=>e.date===t),dDone=dayL.filter(e=>e.done).length,dPct=dayL.length?Math.round(dDone/dayL.length*100):0;
+  const prog=dayL.length?`<div class="dprog ${dPct===100?'full':''}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${dPct}" aria-label="Виконано задач сьогодні"><div class="dpl"><span>${dPct===100?'Усі задачі на сьогодні виконано 🎉':'Сьогодні виконано '+dDone+' з '+dayL.length}</span><b>${dPct}%</b></div><div class="dpt"><i style="--w:${dPct}%;--f:${window._dpf??0}%"></i></div></div>`:'';
+  setTimeout(()=>{window._dpf=dPct},0);
+  const h=`<div class="lbl"><span>Гаряче</span><span>${esc(fmtShort(t))}</span></div><h2>${hot?hot+' '+plural(hot,'гаряча задача','гарячі задачі','гарячих задач'):'Усе спокійно'}</h2>${prog}<div class="perf"></div>
   <div class="tk">${body}</div>${canBadge?'<button class="tkbadge" data-hbadge="1">Показувати кількість на іконці</button>':''}`;
   if(h!==lastBand){lastBand=h;$('#band').innerHTML=h;$('#band').querySelectorAll('.tki').forEach((el,i)=>el.style.animationDelay=(i*70+150)+'ms')}
 }
@@ -1627,6 +1633,7 @@ new MutationObserver(()=>document.querySelectorAll('[data-usd]').forEach(t=>{con
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rmd]');if(!b)return;ev.stopPropagation();const [k,id,d]=b.dataset.rmd.split('~');remindDlg(k,id,d)},true);
 if(extendSeries())try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
 setInterval(()=>{if(extendSeries())save(true)},3600*1000);
+let dayNow=key(new Date());setInterval(()=>{const k=key(new Date());if(k!==dayNow){dayNow=k;extendSeries();render()}},60000);
 render();
 usdFetch();document.addEventListener('visibilitychange',()=>{if(!document.hidden)usdFetch()});
 setTimeout(payPopup,1500);
